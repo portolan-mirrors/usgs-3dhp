@@ -1,0 +1,136 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+ ],
+ "id": "alaska",
+ "collection": "reachcode-locations",
+ "geometry": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      172.64938,
+      51.386528
+     ],
+     [
+      180,
+      51.386528
+     ],
+     [
+      180,
+      71.337883
+     ],
+     [
+      172.64938,
+      71.337883
+     ],
+     [
+      172.64938,
+      51.386528
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -180,
+      51.386528
+     ],
+     [
+      -130.002792,
+      51.386528
+     ],
+     [
+      -130.002792,
+      71.337883
+     ],
+     [
+      -180,
+      71.337883
+     ],
+     [
+      -180,
+      51.386528
+     ]
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  172.64938,
+  51.386528,
+  -130.002792,
+  71.337883
+ ],
+ "properties": {
+  "title": "Reach code and external connection hydrolocations, Alaska",
+  "description": "Every 3DHP reach code and external connection hydrolocations feature of the Alaska GeoPackage, from the FY26 release, in NAD83 / Alaska Albers (EPSG:3338).",
+  "datetime": null,
+  "start_datetime": "2023-09-14T00:00:00Z",
+  "end_datetime": "2025-09-12T23:59:59Z",
+  "proj:code": "EPSG:3338",
+  "table:row_count": 5215815,
+  "version": "FY26",
+  "updated": "2026-12-25T07:55:27Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./alaska.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Reach code and external connection hydrolocations, Alaska, GeoParquet",
+   "description": "Every source attribute plus the added huc2, huc12 columns; Hilbert-sorted, with a bbox covering column. Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 144669021,
+   "file:checksum": "1220dbe9dc1fae5703aa42996c3c2ea5ce5cef089becb974982e9203d6f1ade1ebca",
+   "table:row_count": 5215815,
+   "table:primary_geometry": "geometry",
+   "proj:code": "EPSG:3338",
+   "proj:bbox": [
+    -2157222.72,
+    416942.83,
+    1491309.429,
+    2372884.519
+   ]
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/reachcode-locations/alaska/alaska.json",
+   "type": "application/json",
+   "title": "Reach code and external connection hydrolocations, Alaska"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (original source)"
+  }
+ ]
+}

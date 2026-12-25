@@ -1,0 +1,50 @@
+{
+ "version": 8,
+ "name": "3DHP network hydrolocations: source",
+ "metadata": {
+  "portolan:collection": "network-locations",
+  "description": "Grey: imported from the retired National Hydrography Dataset (workunitid 'NHD'). Red: loaded from Elevation-Derived Hydrography (EDH), which carries 3DEP elevations and, on flowlines, the network attributes."
+ },
+ "sources": {
+  "network-locations": {
+   "type": "vector",
+   "url": "pmtiles://../network-locations.pmtiles",
+   "attribution": "USGS 3D Hydrography Program (3DHP)"
+  }
+ },
+ "layers": [
+  {
+   "source": "network-locations",
+   "source-layer": "network-locations",
+   "id": "network-locations-source",
+   "type": "circle",
+   "paint": {
+    "circle-color": [
+     "match",
+     [
+      "get",
+      "workunitid"
+     ],
+     "NHD",
+     "#9e9e9e",
+     "#d6604d"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     4,
+     1.5,
+     10,
+     3,
+     14,
+     5
+    ]
+   }
+  }
+ ]
+}

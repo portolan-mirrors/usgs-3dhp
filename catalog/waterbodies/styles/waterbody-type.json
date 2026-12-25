@@ -1,0 +1,53 @@
+{
+ "version": 8,
+ "name": "3DHP waterbodies: waterbody type",
+ "metadata": {
+  "portolan:collection": "waterbodies",
+  "description": "Fill by featuretypelabel."
+ },
+ "sources": {
+  "waterbodies": {
+   "type": "vector",
+   "url": "pmtiles://../waterbodies.pmtiles",
+   "attribution": "USGS 3D Hydrography Program (3DHP)"
+  }
+ },
+ "layers": [
+  {
+   "source": "waterbodies",
+   "source-layer": "waterbodies",
+   "id": "waterbodies-type",
+   "type": "fill",
+   "paint": {
+    "fill-color": [
+     "match",
+     [
+      "get",
+      "featuretypelabel"
+     ],
+     "River",
+     "#4f8fd6",
+     "Canal",
+     "#c4458a",
+     "Lake",
+     "#1d4e89",
+     "Ocean or Great Lake",
+     "#9ecae1",
+     "#cccccc"
+    ],
+    "fill-opacity": 0.85
+   }
+  },
+  {
+   "source": "waterbodies",
+   "source-layer": "waterbodies",
+   "id": "waterbodies-outline",
+   "type": "line",
+   "minzoom": 10,
+   "paint": {
+    "line-color": "#0b2c4d",
+    "line-width": 0.4
+   }
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+ ],
+ "id": "alaska",
+ "collection": "landscape-locations",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -166.970234,
+     54.071339
+    ],
+    [
+     -134.258518,
+     54.071339
+    ],
+    [
+     -134.258518,
+     70.68186
+    ],
+    [
+     -166.970234,
+     70.68186
+    ],
+    [
+     -166.970234,
+     54.071339
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -166.970234,
+  54.071339,
+  -134.258518,
+  70.68186
+ ],
+ "properties": {
+  "title": "Landscape hydrolocations, Alaska",
+  "description": "Every 3DHP landscape hydrolocations feature of the Alaska GeoPackage, from the FY26 release, in NAD83 / Alaska Albers (EPSG:3338).",
+  "datetime": null,
+  "start_datetime": "2023-09-14T00:00:00Z",
+  "end_datetime": "2025-09-12T23:59:59Z",
+  "proj:code": "EPSG:3338",
+  "table:row_count": 2284,
+  "version": "FY26",
+  "updated": "2026-12-25T07:55:27Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./alaska.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Landscape hydrolocations, Alaska, GeoParquet",
+   "description": "Every source attribute plus the added huc2, huc12 columns; Hilbert-sorted, with a bbox covering column. Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 104678,
+   "file:checksum": "1220a4668d8a0c65790197cdd33668d2ca9610b134839c3d036d7ee2ca4dd866f423",
+   "table:row_count": 2284,
+   "table:primary_geometry": "geometry",
+   "proj:code": "EPSG:3338",
+   "proj:bbox": [
+    -785249.143,
+    522214.925,
+    1138128.846,
+    2299499.496
+   ]
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP landscape hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP landscape hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/landscape-locations/alaska/alaska.json",
+   "type": "application/json",
+   "title": "Landscape hydrolocations, Alaska"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (original source)"
+  }
+ ]
+}

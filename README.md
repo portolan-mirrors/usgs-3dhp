@@ -1,97 +1,49 @@
-# Portolan Catalog Template
+# USGS 3D Hydrography Program (3DHP): Portolan mirror
 
-A starting point for a [Portolan](https://www.portolan-sdi.org/) catalog whose
-metadata lives in git. Click **Use this template**, work through
-[SETUP.md](SETUP.md), and you have a repository whose CI validates every change
-before it publishes.
+A [Portolan](https://www.portolan-sdi.org/) catalog of the USGS [3D Hydrography Program (3DHP)](https://www.usgs.gov/3d-hydrography-program) annual staged product, FY26 release ([doi:10.5066/P137YZUK](https://doi.org/10.5066/P137YZUK)): the national flow network with its network attributes, waterbodies, catchments and hydrologic locations for the conterminous United States and Alaska. Each GeoPackage layer is one collection of Hilbert-sorted GeoParquet (CONUS split by HUC2 region), with PMTiles, map styles, a stac-geoparquet item index and agent guides.
 
-**`catalog/` is the published catalog.** Everything in it is published.
-Everything outside it never is. That boundary is the whole publish contract,
-and `tools/publish.py` has no flag or config key that widens it.
+- Catalog: <https://data.source.coop/portolan-mirrors/usgs-3dhp/catalog.json>
+- Hosting page: <https://source.coop/portolan-mirrors/usgs-3dhp>
+- Data browser: <https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-3dhp/catalog.json>
+- Request: [portolan-data#123](https://github.com/portolan-sdi/portolan-data/issues/123)
+- Contact: nissim@radiant.earth
 
-## Three kinds of file
-
-| Kind | Where | Example |
-|---|---|---|
-| Tracked and published | inside `catalog/` | STAC JSON, `README.md`, `AGENTS.md`, thumbnails, logos |
-| Tracked, never published | outside `catalog/` | `tools/`, `tests/`, `docs/`, this README, `catalog.publish.yaml` |
-| Neither | gitignored | GeoParquet, COGs, PMTiles, credentials |
-
-The data lives in object storage next to the published metadata. The
-repository references it by URL and never stores it.
-
-## Layout
-
-| Path | What it is |
+| Collection | GeoPackage layer |
 |---|---|
-| `catalog/` | The published tree, synced 1:1 to object storage |
-| `catalog.publish.yaml` | Where it publishes, and under what public URL |
-| `tools/publish.py` | The sync. Dry run by default |
-| `tools/upload_data.py` | The data upload. Dry run by default |
-| `tests/` | The gates CI runs on every pull request |
-| `docs/conformance.md` | Any validator finding this catalog accepts, and why |
-| `SETUP.md` | The checklist. Delete it when you are done |
+| `flowlines` | `hydro_3dhp_all_flowline` |
+| `waterbodies` | `hydro_3dhp_all_waterbody` |
+| `catchments` | `hydro_3dhp_all_catchment` |
+| `network-locations` | `hydro_3dhp_all_network` |
+| `landscape-locations` | `hydro_3dhp_all_landscape` |
+| `reachcode-locations` | `hydro_3dhp_all_rc_team` |
 
-## Publish
+The source is `s3://prd-tnm/StagedProducts/Hydrography/3DHP/Annual/GPKG/`, the USGS National Map bucket. The empty `hydro_3dhp_all_drainagearea` layer, the earlier FY25 release and NHDPlus HR are not mirrored.
 
-```bash
-python3 tools/publish.py            # dry run: what would change
-python3 tools/publish.py --confirm  # upload; needs AWS credentials
+## Quick start
+
+The network topology and an upstream trace from a USGS gage are in [catalog/flowlines/AGENTS.md](catalog/flowlines/AGENTS.md). A first query:
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT featuretypelabel, count(*) AS flowlines, round(sum(lengthkm)) AS km
+FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/conus-huc2-01/conus-huc2-01.parquet')
+GROUP BY ALL ORDER BY km DESC;
 ```
-
-It never deletes. Removing a file from `catalog/` does not unpublish it, so
-delete the object yourself if that is what you meant.
-
-## Upload the data
-
-The data is too large for git, so it lives outside `catalog/`.
-`tools/upload_data.py` carries it to the same bucket prefix. Set `data_dir` in
-`catalog.publish.yaml` to the directory that holds it.
-
-```bash
-python3 tools/upload_data.py            # dry run: what would change
-python3 tools/upload_data.py --confirm  # upload; needs AWS credentials
-```
-
-Both scripts share one set of rules. `upload_data.py` imports the sentinel
-guard, the content types, the change detection, and the upload pool from
-`publish.py`. It changes one thing, the directory it walks. Only the suffixes
-in its allow-list upload, so staged scratch files stay out of the bucket.
-
-## Test
-
-```bash
-python3 tests/run_all.py
-```
-
-| Gate | What it checks |
-|---|---|
-| `test_setup.py` | Template placeholders are all edited, or all untouched |
-| `test_links.py` | Every relative link and asset href resolves |
-| `test_publish.py` | Nothing outside `catalog/` can be uploaded |
-| `test_upload_data.py` | Only staged files with an allowed suffix upload |
-| `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
-| `test_conformance.py` | Portolan conformance, via `rashid` |
-
-Both validator gates fail when their tools are absent. CI installs both.
-For local runs, install them first (Node.js 22.12.0 or newer is required):
-
-```bash
-python -m pip install 'rashid>=0.5.2,<0.6.0'
-npm install --global stac-node-validator@2.0.0
-```
-
-## What this template does not decide
-
-How a published catalog points back at the repository that maintains it. Three
-encodings are in use across real catalogs and none is standardized, so this
-template ships none of them rather than freezing one in by default. The
-tradeoffs are in
-[portolan-spec#145](https://github.com/portolan-sdi/portolan-spec/issues/145)
-and in the
-[git-backed catalogs guidance](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md).
 
 ## License
 
-Apache-2.0, covering the tooling in this repository. The data you catalog
-carries its own license, which belongs in `catalog/README.md`.
+3DHP is a USGS product in the U.S. public domain ([USGS copyrights and credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)). The FGDC use constraint asks that you acknowledge the U.S. Geological Survey in products derived from the data. The code in this repository is under the license in [LICENSE](LICENSE).
+
+## How this mirror stays current
+
+USGS posts one 3DHP release a year. The [Sync check workflow](.github/workflows/sync.yml) runs every Monday with no person or agent involved:
+
+1. **Probe.** `tools/sync.py` lists the USGS GeoPackage folder and the WBD national GeoPackage (two anonymous S3 listings) and compares them with [`tools/upstream.json`](tools/upstream.json), the listing recorded at the last build. It looks for a new fiscal-year folder, a re-issue of the current one, and any ETag or size change on an object of the mirrored release.
+2. **Report.** When something moved, the job opens the issue "Upstream 3DHP release changed" (or comments on the open one) with the list of changes. When the listing matches again, it closes the issue.
+3. **Rebuild by hand.** A rebuild needs about 24 GB of zips, 70 GB of unzipped GeoPackage and 40 GB of output, more than the 14 GB of disk on a GitHub-hosted runner, so a maintainer runs it ([AGENTS.md](AGENTS.md#rebuild-by-hand)). The merged metadata then publishes itself through the [Publish workflow](.github/workflows/publish.yml) with the portolan-mirrors org OIDC role.
+
+The [Docs check](.github/workflows/docs-check.yml) runs every documented query and claim check against the bucket each week, runs rashid on the published catalog, checks that the bucket matches `main`, and opens an issue when any of that fails.
+
+## Working on it
+
+See [AGENTS.md](AGENTS.md) for the generators, the rebuild commands and the publish path, and [docs/conformance.md](docs/conformance.md) for the validator gate.

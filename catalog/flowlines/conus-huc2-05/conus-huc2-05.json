@@ -1,0 +1,111 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+ ],
+ "id": "conus-huc2-05",
+ "collection": "flowlines",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -89.26108,
+     35.316238
+    ],
+    [
+     -77.846091,
+     35.316238
+    ],
+    [
+     -77.846091,
+     42.445891
+    ],
+    [
+     -89.26108,
+     42.445891
+    ],
+    [
+     -89.26108,
+     35.316238
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -89.26108,
+  35.316238,
+  -77.846091,
+  42.445891
+ ],
+ "properties": {
+  "title": "Flowlines, HUC2 05 Ohio Region (Conterminous United States)",
+  "description": "Every 3DHP flowlines feature whose point on surface falls in hydrologic region 05 (Ohio Region), or nearest to it, from the FY26 release, in NAD83(2011) / Conus Albers (EPSG:6350).",
+  "datetime": null,
+  "start_datetime": "2023-09-14T00:00:00Z",
+  "end_datetime": "2025-09-15T23:59:59Z",
+  "proj:code": "EPSG:6350",
+  "table:row_count": 2625801,
+  "version": "FY26",
+  "updated": "2026-12-25T07:55:27Z",
+  "usgs3dhp:huc2": "05"
+ },
+ "assets": {
+  "data": {
+   "href": "./conus-huc2-05.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Flowlines, HUC2 05 Ohio Region (Conterminous United States), GeoParquet",
+   "description": "Every source attribute plus the added huc2, huc12, m_start and m_end columns; Hilbert-sorted, with a bbox covering column. Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 899237457,
+   "file:checksum": "12201d47a7b4d32aa291aa5f6cf114778235a38507feae7d0fc7663b49b6d269336f",
+   "table:row_count": 2625801,
+   "table:primary_geometry": "geometry",
+   "proj:code": "EPSG:6350",
+   "proj:bbox": [
+    589444.664,
+    1413675.735,
+    1487692.054,
+    2291916.475
+   ]
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP flowlines, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP flowlines, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/conus-huc2-05/conus-huc2-05.json",
+   "type": "application/json",
+   "title": "Flowlines, HUC2 05 Ohio Region (Conterminous United States)"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (original source)"
+  }
+ ]
+}

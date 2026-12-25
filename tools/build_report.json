@@ -1,0 +1,2367 @@
+{
+ "alaska": {
+  "catchments": {
+   "bbox": [
+    -159.046981,
+    66.154792,
+    -151.436849,
+    68.414687
+   ],
+   "columns": [
+    "id3dhp",
+    "featuredate",
+    "mainstemid",
+    "areasqkm",
+    "totestdrainareasqkm",
+    "workunitid",
+    "shape_Length",
+    "shape_Area"
+   ],
+   "file": {
+    "bbox": [
+     -159.046981,
+     66.154792,
+     -151.436849,
+     68.414687
+    ],
+    "bbox_native": [
+     -215800.0,
+     1799680.0,
+     112720.0,
+     2055730.0
+    ],
+    "file:checksum": "12206dd382fba8d98ec871e6d2dbfffc1571b050e1deaccb747f57eac08ef658a45a",
+    "file:size": 43154558,
+    "geometry_types": [
+     "MultiPolygon Z"
+    ],
+    "rows": 49859
+   },
+   "huc": {
+    "points_in_no_huc12": 0,
+    "points_in_several_huc12": 0
+   },
+   "layer": "hydro_3dhp_all_catchment",
+   "profile": {
+    "featuredate": [
+     "2024-03-04",
+     "2025-09-12"
+    ],
+    "workunitid_nhd": 0,
+    "workunits": [
+     "19050401",
+     "300338"
+    ]
+   },
+   "rows": 49859,
+   "source_rows": 49859
+  },
+  "flowlines": {
+   "bbox": [
+    172.641238,
+    51.386528,
+    -130.001687,
+    71.338076
+   ],
+   "columns": [
+    "id3dhp",
+    "featuredate",
+    "mainstemid",
+    "gnisid",
+    "gnisidlabel",
+    "featuretype",
+    "featuretypelabel",
+    "lengthkm",
+    "waterbodyid3dhp",
+    "flowdirection",
+    "flowdirectionlabel",
+    "onsurface",
+    "onsurfacelabel",
+    "catchmentid3dhp",
+    "flowpathid3dhp",
+    "streamlevel",
+    "startflag",
+    "terminalflag",
+    "streamorder",
+    "streamcalculator",
+    "hydrosequence",
+    "dnhydrosequence",
+    "uphydrosequence",
+    "dnlevelpath",
+    "uplevelpath",
+    "pathlength",
+    "arbolatesum",
+    "divergence",
+    "divergencelabel",
+    "rtrndivergence",
+    "levelpath",
+    "terminalpath",
+    "workunitid",
+    "shape_Length"
+   ],
+   "file": {
+    "bbox": [
+     172.641238,
+     51.386528,
+     -130.001687,
+     71.338076
+    ],
+    "bbox_native": [
+     -2157222.72,
+     416942.83,
+     1491309.429,
+     2372905.498
+    ],
+    "file:checksum": "12207328dd2b428431cd8d8d6acf7a79534b8f2056d4548e00ae74f0e65945582893",
+    "file:size": 1367578021,
+    "geometry_types": [
+     "MultiLineString Z"
+    ],
+    "rows": 3278591
+   },
+   "huc": {
+    "points_in_no_huc12": 0,
+    "points_in_several_huc12": 0
+   },
+   "layer": "hydro_3dhp_all_flowline",
+   "pmtiles": {
+    "file:checksum": "12202daa961cb709de1776ba0f72d45cf0fe9fcbea5600599127c8348bdb9f042484",
+    "file:size": 687636480,
+    "maxzoom": 12,
+    "minzoom": 3
+   },
+   "profile": {
+    "featuredate": [
+     "2023-09-14",
+     "2025-09-12"
+    ],
+    "featuretype": {
+     "1": 2497697,
+     "2": 964,
+     "3": 7240,
+     "4": 114273,
+     "5": 657967,
+     "6": 11,
+     "7": 439
+    },
+    "with_hydrosequence": 14988,
+    "workunitid_nhd": 3241007,
+    "workunits": [
+     "19050401",
+     "300338",
+     "NHD"
+    ]
+   },
+   "rows": 3278591,
+   "source_rows": 3278591
+  },
+  "landscape-locations": {
+   "bbox": [
+    -166.970234,
+    54.071339,
+    -134.258518,
+    70.68186
+   ],
+   "columns": [
+    "id3dhp",
+    "featuredate",
+    "mainstemid",
+    "universalreferenceid",
+    "gnisid",
+    "gnisidlabel",
+    "featuretype",
+    "featuretypelabel",
+    "workunitid"
+   ],
+   "file": {
+    "bbox": [
+     -166.970234,
+     54.071339,
+     -134.258518,
+     70.68186
+    ],
+    "bbox_native": [
+     -785249.143,
+     522214.925,
+     1138128.846,
+     2299499.496
+    ],
+    "file:checksum": "1220a4668d8a0c65790197cdd33668d2ca9610b134839c3d036d7ee2ca4dd866f423",
+    "file:size": 104678,
+    "geometry_types": [
+     "Point Z"
+    ],
+    "rows": 2284
+   },
+   "huc": {
+    "points_in_no_huc12": 0,
+    "points_in_several_huc12": 0
+   },
+   "layer": "hydro_3dhp_all_landscape",
+   "profile": {
+    "featuredate": [
+     "2023-09-14",
+     "2025-09-12"
+    ],
+    "featuretype": {
+     "3": 1745,
+     "7": 63,
+     "8": 476
+    },
+    "workunitid_nhd": 539,
+    "workunits": [
+     "19050401",
+     "300338",
+     "NHD"
+    ]
+   },
+   "rows": 2284,
+   "source_rows": 2284
+  },
+  "network-locations": {
+   "bbox": [
+    -159.030845,
+    66.159701,
+    -151.451922,
+    68.411971
+   ],
+   "columns": [
+    "id3dhp",
+    "featuredate",
+    "mainstemid",
+    "universalreferenceid",
+    "gnisid",
+    "gnisidlabel",
+    "featuretype",
+    "featuretypelabel",
+    "workunitid"
+   ],
+   "file": {
+    "bbox": [
+     -159.030845,
+     66.159701,
+     -151.451922,
+     68.411971
+    ],
+    "bbox_native": [
+     -215327.5,
+     1800227.5,
+     112067.5,
+     2055517.5
+    ],
+    "file:checksum": "1220ed0b3923fb7220e138fbd009ce82aeb0529affcf88504d64fb0f6ebed91cfb26",
+    "file:size": 1244087,
+    "geometry_types": [
+     "Point Z"
+    ],
+    "rows": 50384
+   },
+   "huc": {
+    "points_in_no_huc12": 0,
+    "points_in_several_huc12": 0
+   },
+   "layer": "hydro_3dhp_all_network",
+   "profile": {
+    "featuredate": [
+     "2024-03-04",
+     "2025-09-12"
+    ],
+    "featuretype": {
+     "1": 19574,
+     "2": 15398,
+     "4": 621,
+     "5": 2,
+     "6": 14789
+    },
+    "workunitid_nhd": 0,
+    "workunits": [
+     "19050401",
+     "300338"
+    ]
+   },
+   "rows": 50384,
+   "source_rows": 50384
+  },
+  "reachcode-locations": {
+   "bbox": [
+    172.64938,
+    51.386528,
+    -130.002792,
+    71.337883
+   ],
+   "columns": [
+    "id3dhp",
+    "featuredate",
+    "mainstemid",
+    "universalreferenceid",
+    "gnisid",
+    "gnisidlabel",
+    "featuretype",
+    "featuretypelabel",
+    "workunitid"
+   ],
+   "file": {
+    "bbox": [
+     172.64938,
+     51.386528,
+     -130.002792,
+     71.337883
+    ],
+    "bbox_native": [
+     -2157222.72,
+     416942.83,
+     1491309.429,
+     2372884.519
+    ],
+    "file:checksum": "1220dbe9dc1fae5703aa42996c3c2ea5ce5cef089becb974982e9203d6f1ade1ebca",
+    "file:size": 144669021,
+    "geometry_types": [
+     "Point Z"
+    ],
+    "rows": 5215815
+   },
+   "huc": {
+    "points_in_no_huc12": 0,
+    "points_in_several_huc12": 1
+   },
+   "layer": "hydro_3dhp_all_rc_team",
+   "profile": {
+    "featuredate": [
+     "2023-09-14",
+     "2025-09-12"
+    ],
+    "featuretype": {
+     "10": 2607848,
+     "11": 2607961,
+     "9": 6
+    },
+    "workunitid_nhd": 5174534,
+    "workunits": [
+     "19050401",
+     "300338",
+     "NHD"
+    ]
+   },
+   "rows": 5215815,
+   "source_rows": 5215815
+  },
+  "waterbodies": {
+   "bbox": [
+    172.307379,
+    50.970969,
+    -129.560742,
+    71.509243
+   ],
+   "columns": [
+    "id3dhp",
+    "featuredate",
+    "mainstemid",
+    "gnisid",
+    "gnisidlabel",
+    "featuretype",
+    "featuretypelabel",
+    "areasqkm",
+    "workunitid",
+    "shape_Length",
+    "shape_Area"
+   ],
+   "file": {
+    "bbox": [
+     172.307379,
+     50.970969,
+     -129.560742,
+     71.509243
+    ],
+    "bbox_native": [
+     -2175342.662,
+     382964.469,
+     1531359.417,
+     2389731.091
+    ],
+    "file:checksum": "1220a2e9eef52f22af9d3a99949e6a3de6e4f6cdd2498d3cea774614382c56917f6a",
+    "file:size": 849715891,
+    "geometry_types": [
+     "MultiPolygon Z"
+    ],
+    "rows": 947996
+   },
+   "huc": {
+    "points_in_no_huc12": 38,
+    "points_in_several_huc12": 0
+   },
+   "layer": "hydro_3dhp_all_waterbody",
+   "profile": {
+    "featuredate": [
+     "2023-09-14",
+     "2025-09-12"
+    ],
+    "featuretype": {
+     "1": 5647,
+     "2": 3,
+     "3": 942127,
+     "4": 219
+    },
+    "workunitid_nhd": 945587,
+    "workunits": [
+     "19050401",
+     "300338",
+     "NHD"
+    ]
+   },
+   "rows": 947996,
+   "source_rows": 947996
+  }
+ },
+ "conus": {
+  "catchments": {
+   "bbox": [
+    -83.904396,
+    35.947479,
+    -77.662334,
+    40.823386
+   ],
+   "columns": [
+    "id3dhp",
+    "featuredate",
+    "mainstemid",
+    "areasqkm",
+    "totestdrainareasqkm",
+    "workunitid",
+    "shape_Length",
+    "shape_Area"
+   ],
+   "file": {
+    "bbox": [
+     -83.904396,
+     35.947479,
+     -77.662334,
+     40.823386
+    ],
+    "bbox_native": [
+     1077512.0,
+     1502887.0,
+     1526221.999,
+     2121467.995
+    ],
+    "file:checksum": "12201e9645dab5642cfc088728063abc306ba613ea2d88b6539955e9e731444a3381",
+    "file:size": 141519836,
+    "geometry_types": [
+     "MultiPolygon Z"
+    ],
+    "rows": 55006
+   },
+   "huc": {
+    "points_in_no_huc12": 0,
+    "points_in_several_huc12": 0
+   },
+   "layer": "hydro_3dhp_all_catchment",
+   "profile": {
+    "featuredate": [
+     "2025-06-17",
+     "2025-09-15"
+    ],
+    "workunitid_nhd": 2,
+    "workunits": [
+     "300269",
+     "300287",
+     "NHD"
+    ]
+   },
+   "rows": 55006,
+   "source_rows": 55006
+  },
+  "flowlines": {
+   "bbox": [
+    -124.736605,
+    24.559751,
+    -66.967883,
+    49.376286
+   ],
+   "columns": [
+    "id3dhp",
+    "featuredate",
+    "mainstemid",
+    "gnisid",
+    "gnisidlabel",
+    "featuretype",
+    "featuretypelabel",
+    "lengthkm",
+    "waterbodyid3dhp",
+    "flowdirection",
+    "flowdirectionlabel",
+    "onsurface",
+    "onsurfacelabel",
+    "catchmentid3dhp",
+    "flowpathid3dhp",
+    "streamlevel",
+    "startflag",
+    "terminalflag",
+    "streamorder",
+    "streamcalculator",
+    "hydrosequence",
+    "dnhydrosequence",
+    "uphydrosequence",
+    "dnlevelpath",
+    "uplevelpath",
+    "pathlength",
+    "arbolatesum",
+    "divergence",
+    "divergencelabel",
+    "rtrndivergence",
+    "levelpath",
+    "terminalpath",
+    "workunitid",
+    "shape_Length"
+   ],
+   "huc": {
+    "points_in_no_huc12": 0,
+    "points_in_several_huc12": 0
+   },
+   "layer": "hydro_3dhp_all_flowline",
+   "partitions": {
+    "huc2-01": {
+     "bbox": [
+      -73.731775,
+      40.958153,
+      -66.967883,
+      47.459833
+     ],
+     "bbox_native": [
+      1825256.063,
+      2211946.348,
+      2256903.94,
+      3012476.518
+     ],
+     "file:checksum": "12207fdc1a6c85eb1235b66f40c94721ee0006c6b91e97187a51107beed7a10ab0fa",
+     "file:size": 157825661,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 492641
+    },
+    "huc2-02": {
+     "bbox": [
+      -80.529853,
+      36.669908,
+      -71.853432,
+      44.149715
+     ],
+     "bbox_native": [
+      1351600.39,
+      1687861.575,
+      1990547.424,
+      2556037.499
+     ],
+     "file:checksum": "12206cb7d5a33643f1af2ad42cce7e1743d2a8175916416ba7951ef775a79e8cef45",
+     "file:size": 377418591,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 982286
+    },
+    "huc2-03": {
+     "bbox": [
+      -90.620137,
+      24.559751,
+      -75.464256,
+      37.515196
+     ],
+     "bbox_native": [
+      509163.459,
+      280042.394,
+      1833132.531,
+      1740013.686
+     ],
+     "file:checksum": "1220515e9fd5af288f992be114387a6996b7ba6f17b243994d6a0ef2d1579b99b94c",
+     "file:size": 874945753,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 2595982
+    },
+    "huc2-04": {
+     "bbox": [
+      -93.19384,
+      40.39837,
+      -70.333978,
+      48.716842
+     ],
+     "bbox_native": [
+      214430.306,
+      1991026.299,
+      1971201.115,
+      2884530.524
+     ],
+     "file:checksum": "12203c99f6768cd771bb7b9bc9a44efcaaef04d37b9dd4c2d1ee03a94e0818f8b27e",
+     "file:size": 280325528,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 723938
+    },
+    "huc2-05": {
+     "bbox": [
+      -89.26108,
+      35.316238,
+      -77.846091,
+      42.445891
+     ],
+     "bbox_native": [
+      589444.664,
+      1413675.735,
+      1487692.054,
+      2291916.475
+     ],
+     "file:checksum": "12201d47a7b4d32aa291aa5f6cf114778235a38507feae7d0fc7663b49b6d269336f",
+     "file:size": 899237457,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 2625801
+    },
+    "huc2-06": {
+     "bbox": [
+      -88.678446,
+      34.117466,
+      -81.267163,
+      37.236768
+     ],
+     "bbox_native": [
+      645145.354,
+      1272648.206,
+      1293386.931,
+      1671827.807
+     ],
+     "file:checksum": "1220cb46562306fb421b011afd8c151b049c68911f3f90bf32667997c14aba3a0308",
+     "file:size": 187931783,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 457702
+    },
+    "huc2-07": {
+     "bbox": [
+      -97.355469,
+      36.954641,
+      -85.894136,
+      47.758332
+     ],
+     "bbox_native": [
+      -105433.623,
+      1566121.531,
+      837331.52,
+      2752565.009
+     ],
+     "file:checksum": "12207b428cff0194321eda05f1176797810f772106958704bae7339f2264c003c398",
+     "file:size": 468728631,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 921986
+    },
+    "huc2-08": {
+     "bbox": [
+      -94.333882,
+      28.926693,
+      -88.292123,
+      37.859007
+     ],
+     "bbox_native": [
+      151422.019,
+      673074.624,
+      689482.545,
+      1661663.075
+     ],
+     "file:checksum": "1220a421582d81ee50ca417faec2910570f60861675525cb08a5603fa9da617909e3",
+     "file:size": 465659612,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 1224212
+    },
+    "huc2-09": {
+     "bbox": [
+      -114.06236,
+      45.480647,
+      -90.550834,
+      49.376286
+     ],
+     "bbox_native": [
+      -1331296.833,
+      2499250.507,
+      409380.87,
+      3015857.849
+     ],
+     "file:checksum": "12207afdf1036183e4fb68309d85a9bd42f13b6aacbf0d25b8464fbb55d0f125bc77",
+     "file:size": 63668683,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 107288
+    },
+    "huc2-10": {
+     "bbox": [
+      -113.933254,
+      37.031688,
+      -90.120046,
+      49.030285
+     ],
+     "bbox_native": [
+      -1389261.869,
+      1557032.14,
+      505371.926,
+      3001597.221
+     ],
+     "file:checksum": "1220ee9bd381d45351d48d4da5a1a4db22bec37bafd157d44ab2831797b6a9657a1e",
+     "file:size": 1397039479,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 3085159
+    },
+    "huc2-11": {
+     "bbox": [
+      -106.596058,
+      31.212528,
+      -90.148892,
+      39.38212
+     ],
+     "bbox_native": [
+      -907082.77,
+      909380.256,
+      517983.185,
+      1865473.323
+     ],
+     "file:checksum": "1220822af2e38f88dd87b63e7d898c609a49bcff03496d6400ee1e7231dc66bce68d",
+     "file:size": 681606520,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 1528549
+    },
+    "huc2-12": {
+     "bbox": [
+      -103.84262,
+      25.855049,
+      -93.147471,
+      34.661071
+     ],
+     "bbox_native": [
+      -726037.968,
+      312856.676,
+      271039.885,
+      1316007.37
+     ],
+     "file:checksum": "12202fd4d5d220982d51ddec8068d98c3cd75d7113b48b0f377e54db34690acebabb",
+     "file:size": 429622623,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 1100209
+    },
+    "huc2-13": {
+     "bbox": [
+      -108.784256,
+      25.836806,
+      -97.146049,
+      38.453236
+     ],
+     "bbox_native": [
+      -1206016.59,
+      310886.014,
+      -115845.601,
+      1759503.504
+     ],
+     "file:checksum": "1220022bdd595b8dafaf641e20b3b82c9fdf4c19ca00f99d31ace64634d7d2348ecf",
+     "file:size": 283155485,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 655452
+    },
+    "huc2-14": {
+     "bbox": [
+      -112.325741,
+      35.562323,
+      -105.631184,
+      43.451492
+     ],
+     "bbox_native": [
+      -1424971.891,
+      1457342.544,
+      -812295.517,
+      2356587.885
+     ],
+     "file:checksum": "1220e7f490a8d2cf161abfce8c0024b7f662dbfefed02212218cd9016ade8697922a",
+     "file:size": 283969766,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 782270
+    },
+    "huc2-15": {
+     "bbox": [
+      -115.704951,
+      31.304065,
+      -107.787195,
+      39.299839
+     ],
+     "bbox_native": [
+      -1772368.857,
+      998617.917,
+      -1082193.476,
+      1971593.546
+     ],
+     "file:checksum": "12205dc29297a1fec021d813b09c0063e0d0f05baf368a7c3b3cac0e72d1d18deaaf",
+     "file:size": 361614556,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 912424
+    },
+    "huc2-16": {
+     "bbox": [
+      -120.464062,
+      35.208336,
+      -110.601207,
+      42.794619
+     ],
+     "bbox_native": [
+      -2063426.24,
+      1528501.537,
+      -1193384.16,
+      2368311.281
+     ],
+     "file:checksum": "12205e9681e784272fed1eccf7edf89a053380a9c5de1819d859aec27f7b47f118a2",
+     "file:size": 314951523,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 680582
+    },
+    "huc2-17": {
+     "bbox": [
+      -124.736605,
+      41.131892,
+      -109.766269,
+      49.034194
+     ],
+     "bbox_native": [
+      -2294541.894,
+      2192118.35,
+      -1102556.776,
+      3169962.899
+     ],
+     "file:checksum": "1220dcd9f2fc3c96093ca199507fe159f6b5e834cfd6ae86c271732d95a8b6df0f92",
+     "file:size": 2433386135,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 3233164
+    },
+    "huc2-18": {
+     "bbox": [
+      -124.40677,
+      32.524135,
+      -114.624004,
+      43.336247
+     ],
+     "bbox_native": [
+      -2355862.229,
+      1243596.677,
+      -1696486.929,
+      2537778.984
+     ],
+     "file:checksum": "1220c5a5e3e74a09570aad6ff4980d2298a0157cb5aa4d716b513d523db865bf262d",
+     "file:size": 602474305,
+     "geometry_types": [
+      "MultiLineString Z"
+     ],
+     "rows": 2465913
+    }
+   },
+   "profile": {
+    "featuredate": [
+     "2023-09-14",
+     "2025-09-15"
+    ],
+    "featuretype": {
+     "1": 17982448,
+     "2": 937275,
+     "3": 908812,
+     "4": 545257,
+     "5": 4044975,
+     "6": 18755,
+     "7": 138036
+    },
+    "with_hydrosequence": 76018,
+    "workunitid_nhd": 24499506,
+    "workunits": [
+     "300269",
+     "300287",
+     "NHD"
+    ]
+   },
+   "rows": 24575558,
+   "source_rows": 24575558
+  },
+  "landscape-locations": {
+   "bbox": [
+    -124.529281,
+    26.779747,
+    -67.739943,
+    48.99908
+   ],
+   "columns": [
+    "id3dhp",
+    "featuredate",
+    "mainstemid",
+    "universalreferenceid",
+    "gnisid",
+    "gnisidlabel",
+    "featuretype",
+    "featuretypelabel",
+    "workunitid"
+   ],
+   "file": {
+    "bbox": [
+     -124.529281,
+     26.779747,
+     -67.739943,
+     48.99908
+    ],
+    "bbox_native": [
+     -2355839.712,
+     498981.353,
+     2201715.708,
+     3138584.588
+    ],
+    "file:checksum": "122027eb4242d2f16f3d7ac8d40bad27fb2e691a25cef76394c91ed1a6932914bcc7",
+    "file:size": 6967924,
+    "geometry_types": [
+     "Point Z"
+    ],
+    "rows": 164676
+   },
+   "huc": {
+    "points_in_no_huc12": 0,
+    "points_in_several_huc12": 0
+   },
+   "layer": "hydro_3dhp_all_landscape",
+   "profile": {
+    "featuredate": [
+     "2023-09-14",
+     "2025-09-15"
+    ],
+    "featuretype": {
+     "3": 993,
+     "7": 150817,
+     "8": 12866
+    },
+    "workunitid_nhd": 163236,
+    "workunits": [
+     "300269",
+     "300287",
+     "NHD"
+    ]
+   },
+   "rows": 164676,
+   "source_rows": 164676
+  },
+  "network-locations": {
+   "bbox": [
+    -83.89427,
+    35.951802,
+    -77.668196,
+    40.821706
+   ],
+   "columns": [
+    "id3dhp",
+    "featuredate",
+    "mainstemid",
+    "universalreferenceid",
+    "gnisid",
+    "gnisidlabel",
+    "featuretype",
+    "featuretypelabel",
+    "workunitid"
+   ],
+   "file": {
+    "bbox": [
+     -83.89427,
+     35.951802,
+     -77.668196,
+     40.821706
+    ],
+    "bbox_native": [
+     1077759.079,
+     1503001.855,
+     1525782.556,
+     2121302.273
+    ],
+    "file:checksum": "1220d5a927779e1b59332818cf658231a953900d531669a5a0f2a139c9adce67d0ba",
+    "file:size": 2175896,
+    "geometry_types": [
+     "Point Z"
+    ],
+    "rows": 89774
+   },
+   "huc": {
+    "points_in_no_huc12": 0,
+    "points_in_several_huc12": 0
+   },
+   "layer": "hydro_3dhp_all_network",
+   "profile": {
+    "featuredate": [
+     "2025-01-16",
+     "2025-09-15"
+    ],
+    "featuretype": {
+     "1": 54949,
+     "2": 17220,
+     "4": 37,
+     "5": 216,
+     "6": 17352
+    },
+    "workunitid_nhd": 0,
+    "workunits": [
+     "300269",
+     "300287"
+    ]
+   },
+   "rows": 89774,
+   "source_rows": 89774
+  },
+  "reachcode-locations": {
+   "bbox": [
+    -124.736541,
+    24.559751,
+    -66.967883,
+    49.374995
+   ],
+   "columns": [
+    "id3dhp",
+    "featuredate",
+    "mainstemid",
+    "universalreferenceid",
+    "gnisid",
+    "gnisidlabel",
+    "featuretype",
+    "featuretypelabel",
+    "workunitid"
+   ],
+   "huc": {
+    "points_in_no_huc12": 0,
+    "points_in_several_huc12": 0
+   },
+   "layer": "hydro_3dhp_all_rc_team",
+   "partitions": {
+    "huc2-01": {
+     "bbox": [
+      -73.73029,
+      40.962346,
+      -66.967883,
+      47.457193
+     ],
+     "bbox_native": [
+      1825256.063,
+      2212423.105,
+      2256903.94,
+      3012476.518
+     ],
+     "file:checksum": "12206d3a198474f48bc9db87efa18bc879665a50b6fba06eed322e3ad0195c8b9f82",
+     "file:size": 14609522,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 471458
+    },
+    "huc2-02": {
+     "bbox": [
+      -80.529853,
+      36.671282,
+      -71.853482,
+      44.149715
+     ],
+     "bbox_native": [
+      1351600.39,
+      1687861.575,
+      1990547.424,
+      2556037.499
+     ],
+     "file:checksum": "12201bb5b11afb26ea4a587588813d1951032e141c25adbde26cf90281931bf813da",
+     "file:size": 31299405,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 999276
+    },
+    "huc2-03": {
+     "bbox": [
+      -90.620137,
+      24.559751,
+      -75.464521,
+      37.515196
+     ],
+     "bbox_native": [
+      509163.459,
+      280042.394,
+      1833132.531,
+      1739990.179
+     ],
+     "file:checksum": "122048a14f8378d8d9cff1c0841738639cb2df9b3bde173924cf264f3f0df4319da6",
+     "file:size": 95371227,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 3023334
+    },
+    "huc2-04": {
+     "bbox": [
+      -93.190718,
+      40.398475,
+      -70.334724,
+      48.15085
+     ],
+     "bbox_native": [
+      214513.05,
+      1991026.299,
+      1971181.979,
+      2816498.187
+     ],
+     "file:checksum": "12201500ead5f8164c42f5cbe79b43c5be6fc80492c5724d634e3e5d72954fc58de0",
+     "file:size": 28484794,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 935996
+    },
+    "huc2-05": {
+     "bbox": [
+      -89.261004,
+      35.317122,
+      -77.846091,
+      42.444313
+     ],
+     "bbox_native": [
+      589444.664,
+      1413675.735,
+      1487692.054,
+      2291885.845
+     ],
+     "file:checksum": "1220cb39e8228b54c33bf28fde76fc84b130759f177efbb4a3b6fee934737f914e17",
+     "file:size": 114728151,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 3715163
+    },
+    "huc2-06": {
+     "bbox": [
+      -88.678446,
+      34.117466,
+      -81.267359,
+      37.236768
+     ],
+     "bbox_native": [
+      645145.354,
+      1272648.206,
+      1293386.931,
+      1671733.817
+     ],
+     "file:checksum": "1220d2bad08afa81c74988f9ab730acbd3f9d129d58c9c2b6768c8455a0066ef1ee7",
+     "file:size": 18809517,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 557120
+    },
+    "huc2-07": {
+     "bbox": [
+      -97.355445,
+      36.959814,
+      -85.894136,
+      47.757415
+     ],
+     "bbox_native": [
+      -105433.623,
+      1566748.736,
+      837331.52,
+      2752478.739
+     ],
+     "file:checksum": "12202fe6448bf1f155339472ca9d09fe44a6db0e43eeac72544cb5b3887886521ddb",
+     "file:size": 37370462,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 1184453
+    },
+    "huc2-08": {
+     "bbox": [
+      -94.333882,
+      28.930072,
+      -88.293526,
+      37.858383
+     ],
+     "bbox_native": [
+      151422.019,
+      673074.624,
+      689482.545,
+      1661663.075
+     ],
+     "file:checksum": "1220ec6eecfc6b1cce0d06117b39aa57fc0d1a5f3bb8cb3f54709f08a33ddfbed239",
+     "file:size": 49249969,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 1527215
+    },
+    "huc2-09": {
+     "bbox": [
+      -114.062082,
+      45.480647,
+      -90.55346,
+      49.374995
+     ],
+     "bbox_native": [
+      -1331296.833,
+      2499250.507,
+      409182.93,
+      3014817.217
+     ],
+     "file:checksum": "122002e2f8ccad9296eae0250b4d33f43cf767faabf795f4894efb3e09541d1051d3",
+     "file:size": 3631274,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 118110
+    },
+    "huc2-10": {
+     "bbox": [
+      -113.933254,
+      37.03188,
+      -90.152278,
+      49.000421
+     ],
+     "bbox_native": [
+      -1389261.869,
+      1557032.14,
+      502594.165,
+      3000987.842
+     ],
+     "file:checksum": "1220e31a0d057227a62388c9bf3c8b7145a21ca45aaec6e2b8380bd9c9fb99a35071",
+     "file:size": 110156468,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 3340756
+    },
+    "huc2-11": {
+     "bbox": [
+      -106.595924,
+      31.212553,
+      -90.150402,
+      39.382102
+     ],
+     "bbox_native": [
+      -907082.77,
+      909380.256,
+      517814.386,
+      1865473.323
+     ],
+     "file:checksum": "1220408b804d72feba4bdb8ab56328a3a9381d348ae4520226d756da7c148883fe86",
+     "file:size": 50554201,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 1545138
+    },
+    "huc2-12": {
+     "bbox": [
+      -103.842399,
+      25.856368,
+      -93.147886,
+      34.661071
+     ],
+     "bbox_native": [
+      -726037.968,
+      313019.02,
+      271039.885,
+      1316007.37
+     ],
+     "file:checksum": "122091c2744b3f00f04c0875c8b4c9e34db4a6f715b941d5cae57d4deb296cb7b392",
+     "file:size": 31281253,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 994579
+    },
+    "huc2-13": {
+     "bbox": [
+      -108.784256,
+      25.85046,
+      -97.146105,
+      38.453236
+     ],
+     "bbox_native": [
+      -1206008.241,
+      312384.404,
+      -115845.601,
+      1759503.504
+     ],
+     "file:checksum": "1220ed41e486ce632a3ca6f3420b18ecc4f71b1b9eea76fc6b0b7523ad76e4c91de2",
+     "file:size": 26832338,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 802575
+    },
+    "huc2-14": {
+     "bbox": [
+      -112.325741,
+      35.562323,
+      -105.631184,
+      43.451492
+     ],
+     "bbox_native": [
+      -1424971.891,
+      1457342.544,
+      -812295.517,
+      2356587.885
+     ],
+     "file:checksum": "122084f75c264d0771b5db8f2f3b0ce7bd019bcddf1990a323e2cd24660f45d06c03",
+     "file:size": 31190315,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 928260
+    },
+    "huc2-15": {
+     "bbox": [
+      -115.702538,
+      31.33229,
+      -107.787454,
+      39.29939
+     ],
+     "bbox_native": [
+      -1772368.857,
+      998617.917,
+      -1082193.476,
+      1971593.546
+     ],
+     "file:checksum": "1220858d80b87319a5ef5c24eddd2e2ef5aab38831c000626a3546d3d726fe30a288",
+     "file:size": 38364779,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 1192938
+    },
+    "huc2-16": {
+     "bbox": [
+      -120.463763,
+      35.208336,
+      -110.605072,
+      42.790467
+     ],
+     "bbox_native": [
+      -2063426.24,
+      1528501.537,
+      -1193384.16,
+      2368311.281
+     ],
+     "file:checksum": "12202b46accfd559532770411dac8c4d93b8f59fcd9769b3afcbc61861f8ac03787b",
+     "file:size": 29927721,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 966465
+    },
+    "huc2-17": {
+     "bbox": [
+      -124.736541,
+      41.132053,
+      -109.766757,
+      49.002428
+     ],
+     "bbox_native": [
+      -2294541.894,
+      2192118.35,
+      -1102556.776,
+      3169850.231
+     ],
+     "file:checksum": "12209752491411b3ace9180121622ca6a606fc7443c15b8eab10de1e4e0bbb107c31",
+     "file:size": 139635100,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 4178577
+    },
+    "huc2-18": {
+     "bbox": [
+      -124.40677,
+      32.536504,
+      -114.624995,
+      43.336247
+     ],
+     "bbox_native": [
+      -2355862.229,
+      1243700.673,
+      -1696492.816,
+      2537778.984
+     ],
+     "file:checksum": "12204c71d6d36365cf603fcaed82c44d53411251a898ec7991c0f2d53db03514d4ea",
+     "file:size": 105662564,
+     "geometry_types": [
+      "Point Z"
+     ],
+     "rows": 3102784
+    }
+   },
+   "profile": {
+    "featuredate": [
+     "2023-09-14",
+     "2025-06-24"
+    ],
+    "featuretype": {
+     "10": 14792122,
+     "11": 14792073,
+     "9": 2
+    },
+    "workunitid_nhd": 29575531,
+    "workunits": [
+     "300269",
+     "300287",
+     "NHD"
+    ]
+   },
+   "rows": 29584197,
+   "source_rows": 29584197
+  },
+  "waterbodies": {
+   "bbox": [
+    -124.978396,
+    24.178328,
+    -65.918785,
+    49.884783
+   ],
+   "columns": [
+    "id3dhp",
+    "featuredate",
+    "mainstemid",
+    "gnisid",
+    "gnisidlabel",
+    "featuretype",
+    "featuretypelabel",
+    "areasqkm",
+    "workunitid",
+    "shape_Length",
+    "shape_Area"
+   ],
+   "huc": {
+    "points_in_no_huc12": 33,
+    "points_in_several_huc12": 0
+   },
+   "layer": "hydro_3dhp_all_waterbody",
+   "partitions": {
+    "huc2-01": {
+     "bbox": [
+      -73.73357,
+      40.934361,
+      -65.918785,
+      47.791996
+     ],
+     "bbox_native": [
+      1825123.328,
+      2212177.121,
+      2325295.705,
+      3060543.616
+     ],
+     "file:checksum": "122078dd313629a0797db767a005f75e5aee0a70ac609750cb51d36d0c8be2e18022",
+     "file:size": 81117264,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 114975
+    },
+    "huc2-02": {
+     "bbox": [
+      -80.522389,
+      36.67395,
+      -71.322805,
+      44.150002
+     ],
+     "bbox_native": [
+      1351640.444,
+      1688411.673,
+      2024718.143,
+      2556161.158
+     ],
+     "file:checksum": "1220a6211cf8fee4029038f17b446ee877f4bfe25deb4c6196f31e53539ffeb6694f",
+     "file:size": 206523639,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 225941
+    },
+    "huc2-03": {
+     "bbox": [
+      -90.621008,
+      24.178328,
+      -74.931019,
+      37.493731
+     ],
+     "bbox_native": [
+      509066.696,
+      254674.728,
+      1846303.344,
+      1739817.463
+     ],
+     "file:checksum": "12203ab7d0e2eb57def133a2afd02e07b715e03be7bb4aa2ddfeea896f86f4ac6a19",
+     "file:size": 464449646,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 724853
+    },
+    "huc2-04": {
+     "bbox": [
+      -93.18268,
+      40.40328,
+      -71.678084,
+      49.183397
+     ],
+     "bbox_native": [
+      215483.063,
+      1991514.658,
+      1894930.112,
+      2914684.079
+     ],
+     "file:checksum": "1220e1e68bad1165473c4ce403091f4ff023d103fb04fc124a528bd037f597b12d4e",
+     "file:size": 171952001,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 171581
+    },
+    "huc2-05": {
+     "bbox": [
+      -89.26111,
+      35.337519,
+      -77.861296,
+      42.44732
+     ],
+     "bbox_native": [
+      589702.993,
+      1414745.72,
+      1487262.304,
+      2291373.917
+     ],
+     "file:checksum": "1220128ad188f4c95a18a80685601364a9fc097633d83edaf18f576f52cca0dda989",
+     "file:size": 299587558,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 499740
+    },
+    "huc2-06": {
+     "bbox": [
+      -88.67707,
+      34.117382,
+      -81.288632,
+      37.33707
+     ],
+     "bbox_native": [
+      645240.053,
+      1272886.747,
+      1293787.915,
+      1669218.06
+     ],
+     "file:checksum": "12208be1da7b97f69405f4cfa151994533be97db0c4cc537ed95bb0f3f9e95e1ae83",
+     "file:size": 39764819,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 61748
+    },
+    "huc2-07": {
+     "bbox": [
+      -97.362211,
+      36.96204,
+      -85.905085,
+      47.761701
+     ],
+     "bbox_native": [
+      -105994.342,
+      1567310.189,
+      836523.354,
+      2752946.647
+     ],
+     "file:checksum": "12206806bf3d33369dd14ebca86604ebd792f0792b0301ac61b8979255990cc95cbe",
+     "file:size": 200853785,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 393752
+    },
+    "huc2-08": {
+     "bbox": [
+      -94.330601,
+      28.799277,
+      -87.988066,
+      37.846855
+     ],
+     "bbox_native": [
+      151687.09,
+      662260.032,
+      767746.667,
+      1660067.32
+     ],
+     "file:checksum": "12207f2ecc259ff54840bef94a52d12091709b00e9330d3bc84eb47d5a05577026e3",
+     "file:size": 264511681,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 291356
+    },
+    "huc2-09": {
+     "bbox": [
+      -114.1018,
+      45.484838,
+      -90.469987,
+      49.884783
+     ],
+     "bbox_native": [
+      -1329902.348,
+      2499729.588,
+      415012.069,
+      3089319.946
+     ],
+     "file:checksum": "12204e48fe01f057656999995ca5d97a13beb99583cee9e5f5b8ba87675600e4b812",
+     "file:size": 80279786,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 106230
+    },
+    "huc2-10": {
+     "bbox": [
+      -113.806172,
+      37.026293,
+      -90.114205,
+      49.332257
+     ],
+     "bbox_native": [
+      -1382471.995,
+      1556404.122,
+      505492.703,
+      3011550.4
+     ],
+     "file:checksum": "122008efbda6d8f7da4cecac623125d0e7c6cbfaf96c0eaca27916958192128c2023",
+     "file:size": 378087985,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 936894
+    },
+    "huc2-11": {
+     "bbox": [
+      -106.594202,
+      31.21248,
+      -90.176481,
+      39.382406
+     ],
+     "bbox_native": [
+      -906649.933,
+      909380.256,
+      514960.897,
+      1865337.629
+     ],
+     "file:checksum": "12202ddded91240cd73da95dadf7e17c66c7516597ce5a553e22aa9806347649a279",
+     "file:size": 299042241,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 878564
+    },
+    "huc2-12": {
+     "bbox": [
+      -103.852799,
+      25.863427,
+      -93.150734,
+      34.675943
+     ],
+     "bbox_native": [
+      -727677.678,
+      313768.353,
+      270767.07,
+      1317752.95
+     ],
+     "file:checksum": "1220edae5d7a3b9c0f8b65a402783ef1742b85b4d3718108bbd3246c9dc04464e511",
+     "file:size": 290884757,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 805768
+    },
+    "huc2-13": {
+     "bbox": [
+      -108.764064,
+      25.82635,
+      -97.118358,
+      38.420481
+     ],
+     "bbox_native": [
+      -1204728.275,
+      310868.045,
+      -113054.59,
+      1756026.335
+     ],
+     "file:checksum": "12209e4a05f2feb70ec3c9a1c8bab315910ba2913615bba007c851dcb2f00512951b",
+     "file:size": 25710483,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 75207
+    },
+    "huc2-14": {
+     "bbox": [
+      -112.317425,
+      35.597212,
+      -105.644514,
+      43.45136
+     ],
+     "bbox_native": [
+      -1423424.773,
+      1460951.198,
+      -813056.947,
+      2356587.885
+     ],
+     "file:checksum": "1220e75f6017cf0e09c16f60ea20545fa93ad9fdfb28f63075b6795ea92ee3024b0c",
+     "file:size": 33940856,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 89662
+    },
+    "huc2-15": {
+     "bbox": [
+      -115.57276,
+      31.316178,
+      -107.797077,
+      39.249063
+     ],
+     "bbox_native": [
+      -1761922.322,
+      998102.534,
+      -1083114.269,
+      1965271.244
+     ],
+     "file:checksum": "122090528923f2abbb5369e54ad08f8e82fc79abe427a04f983cb278461881c1d938",
+     "file:size": 17310349,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 48076
+    },
+    "huc2-16": {
+     "bbox": [
+      -120.44196,
+      35.296799,
+      -110.614973,
+      42.770947
+     ],
+     "bbox_native": [
+      -2061195.402,
+      1537123.454,
+      -1195735.173,
+      2367269.017
+     ],
+     "file:checksum": "12200b8223c6400e35364513213b08028c582bd6731c09e92c48139e5881f5802287",
+     "file:size": 20943269,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 38334
+    },
+    "huc2-17": {
+     "bbox": [
+      -124.978396,
+      41.223672,
+      -109.765984,
+      49.421439
+     ],
+     "bbox_native": [
+      -2305470.966,
+      2198699.56,
+      -1102211.877,
+      3189690.08
+     ],
+     "file:checksum": "122054619583fcfa7d5e880cc2624b44dc3166d037ec37563aa8bd4d8df01d1cb4b5",
+     "file:size": 253151454,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 170257
+    },
+    "huc2-18": {
+     "bbox": [
+      -124.678545,
+      32.462467,
+      -114.715733,
+      43.280025
+     ],
+     "bbox_native": [
+      -2375882.797,
+      1243504.658,
+      -1703001.05,
+      2534330.684
+     ],
+     "file:checksum": "1220126d614c0685568bf4d60ea6abe55ed0d9aea9388357f698341b5fda0e73a2ce",
+     "file:size": 60274893,
+     "geometry_types": [
+      "MultiPolygon Z"
+     ],
+     "rows": 115028
+    }
+   },
+   "profile": {
+    "featuredate": [
+     "2023-09-14",
+     "2025-09-15"
+    ],
+    "featuretype": {
+     "1": 61797,
+     "2": 9019,
+     "3": 5676466,
+     "4": 684
+    },
+    "workunitid_nhd": 5746051,
+    "workunits": [
+     "300269",
+     "300287",
+     "NHD"
+    ]
+   },
+   "rows": 5747966,
+   "source_rows": 5747966
+  }
+ },
+ "edition": {
+  "doi": "10.5066/P137YZUK",
+  "fiscal_year": "FY26",
+  "stamp": "20260112",
+  "synced": "2026-12-25T07:55:27Z"
+ },
+ "items_parquet": {
+  "catchments": {
+   "file:checksum": "1220c8c5f0afede015181ebc459acbb9dd2f99d586155f0cc6b30c5b7bba269635bd",
+   "file:size": 15323
+  },
+  "flowlines": {
+   "file:checksum": "1220cb3394f904bfbea831d60d56b6a4caae0e206dc184482a78f8b801d3ab1e76b4",
+   "file:size": 20134
+  },
+  "landscape-locations": {
+   "file:checksum": "12201ed664921f0f4d35c99f4ef43fa5ec4609219ceea80efd00a3d26ef9b45d5c86",
+   "file:size": 15527
+  },
+  "network-locations": {
+   "file:checksum": "122097f8955dea58e06156bbbbea176613b24507c476e5a931e3d6cd7f2112b185ba",
+   "file:size": 15506
+  },
+  "reachcode-locations": {
+   "file:checksum": "12200c75f4f955142e37df199e0bbf84bfce34cee33bf0149fdcbd3fd0e1d886f425",
+   "file:size": 20437
+  },
+  "waterbodies": {
+   "file:checksum": "1220b8ddd1221fb472aafca5cd0a037fa9ed05a27acc7e50412197578108763c1caf",
+   "file:size": 20180
+  }
+ },
+ "schema": {
+  "catchments": [
+   [
+    "id3dhp",
+    "VARCHAR"
+   ],
+   [
+    "featuredate",
+    "TIMESTAMP WITH TIME ZONE"
+   ],
+   [
+    "mainstemid",
+    "VARCHAR"
+   ],
+   [
+    "areasqkm",
+    "DOUBLE"
+   ],
+   [
+    "totestdrainareasqkm",
+    "DOUBLE"
+   ],
+   [
+    "workunitid",
+    "VARCHAR"
+   ],
+   [
+    "shape_Length",
+    "DOUBLE"
+   ],
+   [
+    "shape_Area",
+    "DOUBLE"
+   ],
+   [
+    "huc2",
+    "VARCHAR"
+   ],
+   [
+    "huc12",
+    "VARCHAR"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('{\"$schema\":\"https://proj.org/schemas/v0.7/projjson.schema.json\",\"type\":\"ProjectedCRS\",\"name\":\"NAD83(2011) / Conus Albers\",\"base_crs\":{\"name\":\"NAD83(2011)\",\"datum\":{\"type\":\"GeodeticReferenceFrame\",\"name\":\"NAD83 (National Spatial Reference System 2011)\",\"ellipsoid\":{\"name\":\"GRS 1980\",\"semi_major_axis\":6378137,\"inverse_flattening\":298.257222101}},\"coordinate_system\":{\"subtype\":\"ellipsoidal\",\"axis\":[{\"name\":\"Geodetic latitude\",\"abbreviation\":\"Lat\",\"direction\":\"north\",\"unit\":\"degree\"},{\"name\":\"Geodetic longitude\",\"abbreviation\":\"Lon\",\"direction\":\"east\",\"unit\":\"degree\"}]},\"id\":{\"authority\":\"EPSG\",\"code\":6318}},\"conversion\":{\"name\":\"Conus Albers\",\"method\":{\"name\":\"Albers Equal Area\",\"id\":{\"authority\":\"EPSG\",\"code\":9822}},\"parameters\":[{\"name\":\"Latitude of false origin\",\"value\":23,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8821}},{\"name\":\"Longitude of false origin\",\"value\":-96,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8822}},{\"name\":\"Latitude of 1st standard parallel\",\"value\":29.5,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8823}},{\"name\":\"Latitude of 2nd standard parallel\",\"value\":45.5,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8824}},{\"name\":\"Easting at false origin\",\"value\":0,\"unit\":\"metre\",\"id\":{\"authority\":\"EPSG\",\"code\":8826}},{\"name\":\"Northing at false origin\",\"value\":0,\"unit\":\"metre\",\"id\":{\"authority\":\"EPSG\",\"code\":8827}}]},\"coordinate_system\":{\"subtype\":\"Cartesian\",\"axis\":[{\"name\":\"Easting\",\"abbreviation\":\"X\",\"direction\":\"east\",\"unit\":\"metre\"},{\"name\":\"Northing\",\"abbreviation\":\"Y\",\"direction\":\"north\",\"unit\":\"metre\"}]},\"scope\":\"Data analysis and small scale data presentation for contiguous lower 48 states.\",\"area\":\"United States (USA) - CONUS onshore - Alabama; Arizona; Arkansas; California; Colorado; Connecticut; Delaware; Florida; Georgia; Idaho; Illinois; Indiana; Iowa; Kansas; Kentucky; Louisiana; Maine; Maryland; Massachusetts; Michigan; Minnesota; Mississippi; Missouri; Montana; Nebraska; Nevada; New Hampshire; New Jersey; New Mexico; New York; North Carolina; North Dakota; Ohio; Oklahoma; Oregon; Pennsylvania; Rhode Island; South Carolina; South Dakota; Tennessee; Texas; Utah; Vermont; Virginia; Washington; West Virginia; Wisconsin; Wyoming.\",\"bbox\":{\"south_latitude\":24.41,\"west_longitude\":-124.79,\"north_latitude\":49.38,\"east_longitude\":-66.91},\"id\":{\"authority\":\"EPSG\",\"code\":6350}}')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "flowlines": [
+   [
+    "id3dhp",
+    "VARCHAR"
+   ],
+   [
+    "featuredate",
+    "TIMESTAMP WITH TIME ZONE"
+   ],
+   [
+    "mainstemid",
+    "VARCHAR"
+   ],
+   [
+    "gnisid",
+    "INTEGER"
+   ],
+   [
+    "gnisidlabel",
+    "VARCHAR"
+   ],
+   [
+    "featuretype",
+    "SMALLINT"
+   ],
+   [
+    "featuretypelabel",
+    "VARCHAR"
+   ],
+   [
+    "lengthkm",
+    "DOUBLE"
+   ],
+   [
+    "waterbodyid3dhp",
+    "VARCHAR"
+   ],
+   [
+    "flowdirection",
+    "SMALLINT"
+   ],
+   [
+    "flowdirectionlabel",
+    "VARCHAR"
+   ],
+   [
+    "onsurface",
+    "SMALLINT"
+   ],
+   [
+    "onsurfacelabel",
+    "VARCHAR"
+   ],
+   [
+    "catchmentid3dhp",
+    "VARCHAR"
+   ],
+   [
+    "flowpathid3dhp",
+    "VARCHAR"
+   ],
+   [
+    "streamlevel",
+    "INTEGER"
+   ],
+   [
+    "startflag",
+    "SMALLINT"
+   ],
+   [
+    "terminalflag",
+    "SMALLINT"
+   ],
+   [
+    "streamorder",
+    "INTEGER"
+   ],
+   [
+    "streamcalculator",
+    "INTEGER"
+   ],
+   [
+    "hydrosequence",
+    "DOUBLE"
+   ],
+   [
+    "dnhydrosequence",
+    "DOUBLE"
+   ],
+   [
+    "uphydrosequence",
+    "DOUBLE"
+   ],
+   [
+    "dnlevelpath",
+    "DOUBLE"
+   ],
+   [
+    "uplevelpath",
+    "DOUBLE"
+   ],
+   [
+    "pathlength",
+    "DOUBLE"
+   ],
+   [
+    "arbolatesum",
+    "DOUBLE"
+   ],
+   [
+    "divergence",
+    "SMALLINT"
+   ],
+   [
+    "divergencelabel",
+    "VARCHAR"
+   ],
+   [
+    "rtrndivergence",
+    "SMALLINT"
+   ],
+   [
+    "levelpath",
+    "INTEGER"
+   ],
+   [
+    "terminalpath",
+    "DOUBLE"
+   ],
+   [
+    "workunitid",
+    "VARCHAR"
+   ],
+   [
+    "shape_Length",
+    "DOUBLE"
+   ],
+   [
+    "m_start",
+    "DOUBLE"
+   ],
+   [
+    "m_end",
+    "DOUBLE"
+   ],
+   [
+    "huc2",
+    "VARCHAR"
+   ],
+   [
+    "huc12",
+    "VARCHAR"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('{\"$schema\":\"https://proj.org/schemas/v0.7/projjson.schema.json\",\"type\":\"ProjectedCRS\",\"name\":\"NAD83(2011) / Conus Albers\",\"base_crs\":{\"name\":\"NAD83(2011)\",\"datum\":{\"type\":\"GeodeticReferenceFrame\",\"name\":\"NAD83 (National Spatial Reference System 2011)\",\"ellipsoid\":{\"name\":\"GRS 1980\",\"semi_major_axis\":6378137,\"inverse_flattening\":298.257222101}},\"coordinate_system\":{\"subtype\":\"ellipsoidal\",\"axis\":[{\"name\":\"Geodetic latitude\",\"abbreviation\":\"Lat\",\"direction\":\"north\",\"unit\":\"degree\"},{\"name\":\"Geodetic longitude\",\"abbreviation\":\"Lon\",\"direction\":\"east\",\"unit\":\"degree\"}]},\"id\":{\"authority\":\"EPSG\",\"code\":6318}},\"conversion\":{\"name\":\"Conus Albers\",\"method\":{\"name\":\"Albers Equal Area\",\"id\":{\"authority\":\"EPSG\",\"code\":9822}},\"parameters\":[{\"name\":\"Latitude of false origin\",\"value\":23,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8821}},{\"name\":\"Longitude of false origin\",\"value\":-96,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8822}},{\"name\":\"Latitude of 1st standard parallel\",\"value\":29.5,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8823}},{\"name\":\"Latitude of 2nd standard parallel\",\"value\":45.5,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8824}},{\"name\":\"Easting at false origin\",\"value\":0,\"unit\":\"metre\",\"id\":{\"authority\":\"EPSG\",\"code\":8826}},{\"name\":\"Northing at false origin\",\"value\":0,\"unit\":\"metre\",\"id\":{\"authority\":\"EPSG\",\"code\":8827}}]},\"coordinate_system\":{\"subtype\":\"Cartesian\",\"axis\":[{\"name\":\"Easting\",\"abbreviation\":\"X\",\"direction\":\"east\",\"unit\":\"metre\"},{\"name\":\"Northing\",\"abbreviation\":\"Y\",\"direction\":\"north\",\"unit\":\"metre\"}]},\"scope\":\"Data analysis and small scale data presentation for contiguous lower 48 states.\",\"area\":\"United States (USA) - CONUS onshore - Alabama; Arizona; Arkansas; California; Colorado; Connecticut; Delaware; Florida; Georgia; Idaho; Illinois; Indiana; Iowa; Kansas; Kentucky; Louisiana; Maine; Maryland; Massachusetts; Michigan; Minnesota; Mississippi; Missouri; Montana; Nebraska; Nevada; New Hampshire; New Jersey; New Mexico; New York; North Carolina; North Dakota; Ohio; Oklahoma; Oregon; Pennsylvania; Rhode Island; South Carolina; South Dakota; Tennessee; Texas; Utah; Vermont; Virginia; Washington; West Virginia; Wisconsin; Wyoming.\",\"bbox\":{\"south_latitude\":24.41,\"west_longitude\":-124.79,\"north_latitude\":49.38,\"east_longitude\":-66.91},\"id\":{\"authority\":\"EPSG\",\"code\":6350}}')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "landscape-locations": [
+   [
+    "id3dhp",
+    "VARCHAR"
+   ],
+   [
+    "featuredate",
+    "TIMESTAMP WITH TIME ZONE"
+   ],
+   [
+    "mainstemid",
+    "VARCHAR"
+   ],
+   [
+    "universalreferenceid",
+    "VARCHAR"
+   ],
+   [
+    "gnisid",
+    "INTEGER"
+   ],
+   [
+    "gnisidlabel",
+    "VARCHAR"
+   ],
+   [
+    "featuretype",
+    "SMALLINT"
+   ],
+   [
+    "featuretypelabel",
+    "VARCHAR"
+   ],
+   [
+    "workunitid",
+    "VARCHAR"
+   ],
+   [
+    "huc2",
+    "VARCHAR"
+   ],
+   [
+    "huc12",
+    "VARCHAR"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('{\"$schema\":\"https://proj.org/schemas/v0.7/projjson.schema.json\",\"type\":\"ProjectedCRS\",\"name\":\"NAD83(2011) / Conus Albers\",\"base_crs\":{\"name\":\"NAD83(2011)\",\"datum\":{\"type\":\"GeodeticReferenceFrame\",\"name\":\"NAD83 (National Spatial Reference System 2011)\",\"ellipsoid\":{\"name\":\"GRS 1980\",\"semi_major_axis\":6378137,\"inverse_flattening\":298.257222101}},\"coordinate_system\":{\"subtype\":\"ellipsoidal\",\"axis\":[{\"name\":\"Geodetic latitude\",\"abbreviation\":\"Lat\",\"direction\":\"north\",\"unit\":\"degree\"},{\"name\":\"Geodetic longitude\",\"abbreviation\":\"Lon\",\"direction\":\"east\",\"unit\":\"degree\"}]},\"id\":{\"authority\":\"EPSG\",\"code\":6318}},\"conversion\":{\"name\":\"Conus Albers\",\"method\":{\"name\":\"Albers Equal Area\",\"id\":{\"authority\":\"EPSG\",\"code\":9822}},\"parameters\":[{\"name\":\"Latitude of false origin\",\"value\":23,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8821}},{\"name\":\"Longitude of false origin\",\"value\":-96,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8822}},{\"name\":\"Latitude of 1st standard parallel\",\"value\":29.5,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8823}},{\"name\":\"Latitude of 2nd standard parallel\",\"value\":45.5,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8824}},{\"name\":\"Easting at false origin\",\"value\":0,\"unit\":\"metre\",\"id\":{\"authority\":\"EPSG\",\"code\":8826}},{\"name\":\"Northing at false origin\",\"value\":0,\"unit\":\"metre\",\"id\":{\"authority\":\"EPSG\",\"code\":8827}}]},\"coordinate_system\":{\"subtype\":\"Cartesian\",\"axis\":[{\"name\":\"Easting\",\"abbreviation\":\"X\",\"direction\":\"east\",\"unit\":\"metre\"},{\"name\":\"Northing\",\"abbreviation\":\"Y\",\"direction\":\"north\",\"unit\":\"metre\"}]},\"scope\":\"Data analysis and small scale data presentation for contiguous lower 48 states.\",\"area\":\"United States (USA) - CONUS onshore - Alabama; Arizona; Arkansas; California; Colorado; Connecticut; Delaware; Florida; Georgia; Idaho; Illinois; Indiana; Iowa; Kansas; Kentucky; Louisiana; Maine; Maryland; Massachusetts; Michigan; Minnesota; Mississippi; Missouri; Montana; Nebraska; Nevada; New Hampshire; New Jersey; New Mexico; New York; North Carolina; North Dakota; Ohio; Oklahoma; Oregon; Pennsylvania; Rhode Island; South Carolina; South Dakota; Tennessee; Texas; Utah; Vermont; Virginia; Washington; West Virginia; Wisconsin; Wyoming.\",\"bbox\":{\"south_latitude\":24.41,\"west_longitude\":-124.79,\"north_latitude\":49.38,\"east_longitude\":-66.91},\"id\":{\"authority\":\"EPSG\",\"code\":6350}}')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "network-locations": [
+   [
+    "id3dhp",
+    "VARCHAR"
+   ],
+   [
+    "featuredate",
+    "TIMESTAMP WITH TIME ZONE"
+   ],
+   [
+    "mainstemid",
+    "VARCHAR"
+   ],
+   [
+    "universalreferenceid",
+    "VARCHAR"
+   ],
+   [
+    "gnisid",
+    "INTEGER"
+   ],
+   [
+    "gnisidlabel",
+    "VARCHAR"
+   ],
+   [
+    "featuretype",
+    "SMALLINT"
+   ],
+   [
+    "featuretypelabel",
+    "VARCHAR"
+   ],
+   [
+    "workunitid",
+    "VARCHAR"
+   ],
+   [
+    "huc2",
+    "VARCHAR"
+   ],
+   [
+    "huc12",
+    "VARCHAR"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('{\"$schema\":\"https://proj.org/schemas/v0.7/projjson.schema.json\",\"type\":\"ProjectedCRS\",\"name\":\"NAD83(2011) / Conus Albers\",\"base_crs\":{\"name\":\"NAD83(2011)\",\"datum\":{\"type\":\"GeodeticReferenceFrame\",\"name\":\"NAD83 (National Spatial Reference System 2011)\",\"ellipsoid\":{\"name\":\"GRS 1980\",\"semi_major_axis\":6378137,\"inverse_flattening\":298.257222101}},\"coordinate_system\":{\"subtype\":\"ellipsoidal\",\"axis\":[{\"name\":\"Geodetic latitude\",\"abbreviation\":\"Lat\",\"direction\":\"north\",\"unit\":\"degree\"},{\"name\":\"Geodetic longitude\",\"abbreviation\":\"Lon\",\"direction\":\"east\",\"unit\":\"degree\"}]},\"id\":{\"authority\":\"EPSG\",\"code\":6318}},\"conversion\":{\"name\":\"Conus Albers\",\"method\":{\"name\":\"Albers Equal Area\",\"id\":{\"authority\":\"EPSG\",\"code\":9822}},\"parameters\":[{\"name\":\"Latitude of false origin\",\"value\":23,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8821}},{\"name\":\"Longitude of false origin\",\"value\":-96,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8822}},{\"name\":\"Latitude of 1st standard parallel\",\"value\":29.5,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8823}},{\"name\":\"Latitude of 2nd standard parallel\",\"value\":45.5,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8824}},{\"name\":\"Easting at false origin\",\"value\":0,\"unit\":\"metre\",\"id\":{\"authority\":\"EPSG\",\"code\":8826}},{\"name\":\"Northing at false origin\",\"value\":0,\"unit\":\"metre\",\"id\":{\"authority\":\"EPSG\",\"code\":8827}}]},\"coordinate_system\":{\"subtype\":\"Cartesian\",\"axis\":[{\"name\":\"Easting\",\"abbreviation\":\"X\",\"direction\":\"east\",\"unit\":\"metre\"},{\"name\":\"Northing\",\"abbreviation\":\"Y\",\"direction\":\"north\",\"unit\":\"metre\"}]},\"scope\":\"Data analysis and small scale data presentation for contiguous lower 48 states.\",\"area\":\"United States (USA) - CONUS onshore - Alabama; Arizona; Arkansas; California; Colorado; Connecticut; Delaware; Florida; Georgia; Idaho; Illinois; Indiana; Iowa; Kansas; Kentucky; Louisiana; Maine; Maryland; Massachusetts; Michigan; Minnesota; Mississippi; Missouri; Montana; Nebraska; Nevada; New Hampshire; New Jersey; New Mexico; New York; North Carolina; North Dakota; Ohio; Oklahoma; Oregon; Pennsylvania; Rhode Island; South Carolina; South Dakota; Tennessee; Texas; Utah; Vermont; Virginia; Washington; West Virginia; Wisconsin; Wyoming.\",\"bbox\":{\"south_latitude\":24.41,\"west_longitude\":-124.79,\"north_latitude\":49.38,\"east_longitude\":-66.91},\"id\":{\"authority\":\"EPSG\",\"code\":6350}}')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "reachcode-locations": [
+   [
+    "id3dhp",
+    "VARCHAR"
+   ],
+   [
+    "featuredate",
+    "TIMESTAMP WITH TIME ZONE"
+   ],
+   [
+    "mainstemid",
+    "VARCHAR"
+   ],
+   [
+    "universalreferenceid",
+    "VARCHAR"
+   ],
+   [
+    "gnisid",
+    "INTEGER"
+   ],
+   [
+    "gnisidlabel",
+    "VARCHAR"
+   ],
+   [
+    "featuretype",
+    "SMALLINT"
+   ],
+   [
+    "featuretypelabel",
+    "VARCHAR"
+   ],
+   [
+    "workunitid",
+    "VARCHAR"
+   ],
+   [
+    "huc2",
+    "VARCHAR"
+   ],
+   [
+    "huc12",
+    "VARCHAR"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('{\"$schema\":\"https://proj.org/schemas/v0.7/projjson.schema.json\",\"type\":\"ProjectedCRS\",\"name\":\"NAD83(2011) / Conus Albers\",\"base_crs\":{\"name\":\"NAD83(2011)\",\"datum\":{\"type\":\"GeodeticReferenceFrame\",\"name\":\"NAD83 (National Spatial Reference System 2011)\",\"ellipsoid\":{\"name\":\"GRS 1980\",\"semi_major_axis\":6378137,\"inverse_flattening\":298.257222101}},\"coordinate_system\":{\"subtype\":\"ellipsoidal\",\"axis\":[{\"name\":\"Geodetic latitude\",\"abbreviation\":\"Lat\",\"direction\":\"north\",\"unit\":\"degree\"},{\"name\":\"Geodetic longitude\",\"abbreviation\":\"Lon\",\"direction\":\"east\",\"unit\":\"degree\"}]},\"id\":{\"authority\":\"EPSG\",\"code\":6318}},\"conversion\":{\"name\":\"Conus Albers\",\"method\":{\"name\":\"Albers Equal Area\",\"id\":{\"authority\":\"EPSG\",\"code\":9822}},\"parameters\":[{\"name\":\"Latitude of false origin\",\"value\":23,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8821}},{\"name\":\"Longitude of false origin\",\"value\":-96,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8822}},{\"name\":\"Latitude of 1st standard parallel\",\"value\":29.5,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8823}},{\"name\":\"Latitude of 2nd standard parallel\",\"value\":45.5,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8824}},{\"name\":\"Easting at false origin\",\"value\":0,\"unit\":\"metre\",\"id\":{\"authority\":\"EPSG\",\"code\":8826}},{\"name\":\"Northing at false origin\",\"value\":0,\"unit\":\"metre\",\"id\":{\"authority\":\"EPSG\",\"code\":8827}}]},\"coordinate_system\":{\"subtype\":\"Cartesian\",\"axis\":[{\"name\":\"Easting\",\"abbreviation\":\"X\",\"direction\":\"east\",\"unit\":\"metre\"},{\"name\":\"Northing\",\"abbreviation\":\"Y\",\"direction\":\"north\",\"unit\":\"metre\"}]},\"scope\":\"Data analysis and small scale data presentation for contiguous lower 48 states.\",\"area\":\"United States (USA) - CONUS onshore - Alabama; Arizona; Arkansas; California; Colorado; Connecticut; Delaware; Florida; Georgia; Idaho; Illinois; Indiana; Iowa; Kansas; Kentucky; Louisiana; Maine; Maryland; Massachusetts; Michigan; Minnesota; Mississippi; Missouri; Montana; Nebraska; Nevada; New Hampshire; New Jersey; New Mexico; New York; North Carolina; North Dakota; Ohio; Oklahoma; Oregon; Pennsylvania; Rhode Island; South Carolina; South Dakota; Tennessee; Texas; Utah; Vermont; Virginia; Washington; West Virginia; Wisconsin; Wyoming.\",\"bbox\":{\"south_latitude\":24.41,\"west_longitude\":-124.79,\"north_latitude\":49.38,\"east_longitude\":-66.91},\"id\":{\"authority\":\"EPSG\",\"code\":6350}}')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "waterbodies": [
+   [
+    "id3dhp",
+    "VARCHAR"
+   ],
+   [
+    "featuredate",
+    "TIMESTAMP WITH TIME ZONE"
+   ],
+   [
+    "mainstemid",
+    "VARCHAR"
+   ],
+   [
+    "gnisid",
+    "INTEGER"
+   ],
+   [
+    "gnisidlabel",
+    "VARCHAR"
+   ],
+   [
+    "featuretype",
+    "SMALLINT"
+   ],
+   [
+    "featuretypelabel",
+    "VARCHAR"
+   ],
+   [
+    "areasqkm",
+    "DOUBLE"
+   ],
+   [
+    "workunitid",
+    "VARCHAR"
+   ],
+   [
+    "shape_Length",
+    "DOUBLE"
+   ],
+   [
+    "shape_Area",
+    "DOUBLE"
+   ],
+   [
+    "huc2",
+    "VARCHAR"
+   ],
+   [
+    "huc12",
+    "VARCHAR"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('{\"$schema\":\"https://proj.org/schemas/v0.7/projjson.schema.json\",\"type\":\"ProjectedCRS\",\"name\":\"NAD83(2011) / Conus Albers\",\"base_crs\":{\"name\":\"NAD83(2011)\",\"datum\":{\"type\":\"GeodeticReferenceFrame\",\"name\":\"NAD83 (National Spatial Reference System 2011)\",\"ellipsoid\":{\"name\":\"GRS 1980\",\"semi_major_axis\":6378137,\"inverse_flattening\":298.257222101}},\"coordinate_system\":{\"subtype\":\"ellipsoidal\",\"axis\":[{\"name\":\"Geodetic latitude\",\"abbreviation\":\"Lat\",\"direction\":\"north\",\"unit\":\"degree\"},{\"name\":\"Geodetic longitude\",\"abbreviation\":\"Lon\",\"direction\":\"east\",\"unit\":\"degree\"}]},\"id\":{\"authority\":\"EPSG\",\"code\":6318}},\"conversion\":{\"name\":\"Conus Albers\",\"method\":{\"name\":\"Albers Equal Area\",\"id\":{\"authority\":\"EPSG\",\"code\":9822}},\"parameters\":[{\"name\":\"Latitude of false origin\",\"value\":23,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8821}},{\"name\":\"Longitude of false origin\",\"value\":-96,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8822}},{\"name\":\"Latitude of 1st standard parallel\",\"value\":29.5,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8823}},{\"name\":\"Latitude of 2nd standard parallel\",\"value\":45.5,\"unit\":\"degree\",\"id\":{\"authority\":\"EPSG\",\"code\":8824}},{\"name\":\"Easting at false origin\",\"value\":0,\"unit\":\"metre\",\"id\":{\"authority\":\"EPSG\",\"code\":8826}},{\"name\":\"Northing at false origin\",\"value\":0,\"unit\":\"metre\",\"id\":{\"authority\":\"EPSG\",\"code\":8827}}]},\"coordinate_system\":{\"subtype\":\"Cartesian\",\"axis\":[{\"name\":\"Easting\",\"abbreviation\":\"X\",\"direction\":\"east\",\"unit\":\"metre\"},{\"name\":\"Northing\",\"abbreviation\":\"Y\",\"direction\":\"north\",\"unit\":\"metre\"}]},\"scope\":\"Data analysis and small scale data presentation for contiguous lower 48 states.\",\"area\":\"United States (USA) - CONUS onshore - Alabama; Arizona; Arkansas; California; Colorado; Connecticut; Delaware; Florida; Georgia; Idaho; Illinois; Indiana; Iowa; Kansas; Kentucky; Louisiana; Maine; Maryland; Massachusetts; Michigan; Minnesota; Mississippi; Missouri; Montana; Nebraska; Nevada; New Hampshire; New Jersey; New Mexico; New York; North Carolina; North Dakota; Ohio; Oklahoma; Oregon; Pennsylvania; Rhode Island; South Carolina; South Dakota; Tennessee; Texas; Utah; Vermont; Virginia; Washington; West Virginia; Wisconsin; Wyoming.\",\"bbox\":{\"south_latitude\":24.41,\"west_longitude\":-124.79,\"north_latitude\":49.38,\"east_longitude\":-66.91},\"id\":{\"authority\":\"EPSG\",\"code\":6350}}')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ]
+ },
+ "sources": {
+  "StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_Alaska_20260112/3dhp_all_Alaska_20260112_GPKG.zip": {
+   "file:checksum": "1220876b2ede18ecf3aa7dc936d8c34c6f781efc7c6f928d2abe808f2fb46845247d",
+   "file:size": 3399862311
+  },
+  "StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/3dhp_all_CONUS_20260112_GPKG.zip": {
+   "file:checksum": "1220f1277d8432efd7d21e7474a0d196a64359870df14f301a616f13b5b42546b70c",
+   "file:size": 21912902433
+  }
+ },
+ "tiles": {
+  "catchments": {
+   "file:checksum": "12209518719930b207d47b3daedeb3390edb2d593f8420b4ccd4ddf8610c197bb860",
+   "file:size": 76884056,
+   "maxzoom": 12,
+   "minzoom": 2
+  },
+  "flowlines": {
+   "file:checksum": "1220438de35bfcfbcdbc9709154a136d373a69c50cad5005c525ff7a894810d1851f",
+   "file:size": 3952104572,
+   "maxzoom": 12,
+   "minzoom": 2
+  },
+  "landscape-locations": {
+   "file:checksum": "1220e0fbb0d032f30c722e51c432a114e2bc4604bf55f831a239cd60eeb2162618e6",
+   "file:size": 30422191,
+   "maxzoom": 12,
+   "minzoom": 2
+  },
+  "network-locations": {
+   "file:checksum": "1220a9e8eaae0b6da8411cba78f02cb04f99d76beb43ae2cfa54d3741fb0e6bc2860",
+   "file:size": 15375288,
+   "maxzoom": 12,
+   "minzoom": 2
+  },
+  "reachcode-locations": {
+   "file:checksum": "122091d3c66e2b1b867dc4d2d635d43fcfdc6046b6dd12e4f4883b8cda1687b30012",
+   "file:size": 1626009293,
+   "maxzoom": 12,
+   "minzoom": 2
+  },
+  "waterbodies": {
+   "file:checksum": "12202c26a46df07d79138bea6366dd48935ece81e2c91cd45e5a6f9318e49c6c1a1d",
+   "file:size": 1184013005,
+   "maxzoom": 12,
+   "minzoom": 2
+  }
+ }
+}

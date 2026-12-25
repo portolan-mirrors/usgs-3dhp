@@ -1,0 +1,56 @@
+{
+ "version": 8,
+ "name": "3DHP landscape hydrolocations: type",
+ "metadata": {
+  "portolan:collection": "landscape-locations",
+  "description": "Colour by featuretypelabel."
+ },
+ "sources": {
+  "landscape-locations": {
+   "type": "vector",
+   "url": "pmtiles://../landscape-locations.pmtiles",
+   "attribution": "USGS 3D Hydrography Program (3DHP)"
+  }
+ },
+ "layers": [
+  {
+   "source": "landscape-locations",
+   "source-layer": "landscape-locations",
+   "id": "landscape-locations-type",
+   "type": "circle",
+   "paint": {
+    "circle-color": [
+     "match",
+     [
+      "get",
+      "featuretypelabel"
+     ],
+     "Waterbody Outlet",
+     "#2166ac",
+     "Spring",
+     "#35978f",
+     "Sink",
+     "#8c510a",
+     "#888888"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     4,
+     1.5,
+     10,
+     3,
+     14,
+     5
+    ],
+    "circle-stroke-color": "#ffffff",
+    "circle-stroke-width": 0.4
+   }
+  }
+ ]
+}

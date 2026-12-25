@@ -1,0 +1,111 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+ ],
+ "id": "conus-huc2-17",
+ "collection": "reachcode-locations",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -124.736541,
+     41.132053
+    ],
+    [
+     -109.766757,
+     41.132053
+    ],
+    [
+     -109.766757,
+     49.002428
+    ],
+    [
+     -124.736541,
+     49.002428
+    ],
+    [
+     -124.736541,
+     41.132053
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -124.736541,
+  41.132053,
+  -109.766757,
+  49.002428
+ ],
+ "properties": {
+  "title": "Reach code and external connection hydrolocations, HUC2 17 Pacific Northwest Region (Conterminous United States)",
+  "description": "Every 3DHP reach code and external connection hydrolocations feature whose point on surface falls in hydrologic region 17 (Pacific Northwest Region), or nearest to it, from the FY26 release, in NAD83(2011) / Conus Albers (EPSG:6350).",
+  "datetime": null,
+  "start_datetime": "2023-09-14T00:00:00Z",
+  "end_datetime": "2025-06-24T23:59:59Z",
+  "proj:code": "EPSG:6350",
+  "table:row_count": 4178577,
+  "version": "FY26",
+  "updated": "2026-12-25T07:55:27Z",
+  "usgs3dhp:huc2": "17"
+ },
+ "assets": {
+  "data": {
+   "href": "./conus-huc2-17.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Reach code and external connection hydrolocations, HUC2 17 Pacific Northwest Region (Conterminous United States), GeoParquet",
+   "description": "Every source attribute plus the added huc2, huc12 columns; Hilbert-sorted, with a bbox covering column. Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 139635100,
+   "file:checksum": "12209752491411b3ace9180121622ca6a606fc7443c15b8eab10de1e4e0bbb107c31",
+   "table:row_count": 4178577,
+   "table:primary_geometry": "geometry",
+   "proj:code": "EPSG:6350",
+   "proj:bbox": [
+    -2294541.894,
+    2192118.35,
+    -1102556.776,
+    3169850.231
+   ]
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/reachcode-locations/conus-huc2-17/conus-huc2-17.json",
+   "type": "application/json",
+   "title": "Reach code and external connection hydrolocations, HUC2 17 Pacific Northwest Region (Conterminous United States)"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (original source)"
+  }
+ ]
+}

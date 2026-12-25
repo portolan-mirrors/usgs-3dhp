@@ -1,0 +1,111 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+ ],
+ "id": "conus-huc2-12",
+ "collection": "reachcode-locations",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -103.842399,
+     25.856368
+    ],
+    [
+     -93.147886,
+     25.856368
+    ],
+    [
+     -93.147886,
+     34.661071
+    ],
+    [
+     -103.842399,
+     34.661071
+    ],
+    [
+     -103.842399,
+     25.856368
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -103.842399,
+  25.856368,
+  -93.147886,
+  34.661071
+ ],
+ "properties": {
+  "title": "Reach code and external connection hydrolocations, HUC2 12 Texas-Gulf Region (Conterminous United States)",
+  "description": "Every 3DHP reach code and external connection hydrolocations feature whose point on surface falls in hydrologic region 12 (Texas-Gulf Region), or nearest to it, from the FY26 release, in NAD83(2011) / Conus Albers (EPSG:6350).",
+  "datetime": null,
+  "start_datetime": "2023-09-14T00:00:00Z",
+  "end_datetime": "2025-06-24T23:59:59Z",
+  "proj:code": "EPSG:6350",
+  "table:row_count": 994579,
+  "version": "FY26",
+  "updated": "2026-12-25T07:55:27Z",
+  "usgs3dhp:huc2": "12"
+ },
+ "assets": {
+  "data": {
+   "href": "./conus-huc2-12.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Reach code and external connection hydrolocations, HUC2 12 Texas-Gulf Region (Conterminous United States), GeoParquet",
+   "description": "Every source attribute plus the added huc2, huc12 columns; Hilbert-sorted, with a bbox covering column. Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 31281253,
+   "file:checksum": "122091c2744b3f00f04c0875c8b4c9e34db4a6f715b941d5cae57d4deb296cb7b392",
+   "table:row_count": 994579,
+   "table:primary_geometry": "geometry",
+   "proj:code": "EPSG:6350",
+   "proj:bbox": [
+    -726037.968,
+    313019.02,
+    271039.885,
+    1316007.37
+   ]
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/reachcode-locations/conus-huc2-12/conus-huc2-12.json",
+   "type": "application/json",
+   "title": "Reach code and external connection hydrolocations, HUC2 12 Texas-Gulf Region (Conterminous United States)"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (original source)"
+  }
+ ]
+}

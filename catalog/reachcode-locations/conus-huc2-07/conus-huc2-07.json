@@ -1,0 +1,111 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+ ],
+ "id": "conus-huc2-07",
+ "collection": "reachcode-locations",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -97.355445,
+     36.959814
+    ],
+    [
+     -85.894136,
+     36.959814
+    ],
+    [
+     -85.894136,
+     47.757415
+    ],
+    [
+     -97.355445,
+     47.757415
+    ],
+    [
+     -97.355445,
+     36.959814
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -97.355445,
+  36.959814,
+  -85.894136,
+  47.757415
+ ],
+ "properties": {
+  "title": "Reach code and external connection hydrolocations, HUC2 07 Upper Mississippi Region (Conterminous United States)",
+  "description": "Every 3DHP reach code and external connection hydrolocations feature whose point on surface falls in hydrologic region 07 (Upper Mississippi Region), or nearest to it, from the FY26 release, in NAD83(2011) / Conus Albers (EPSG:6350).",
+  "datetime": null,
+  "start_datetime": "2023-09-14T00:00:00Z",
+  "end_datetime": "2025-06-24T23:59:59Z",
+  "proj:code": "EPSG:6350",
+  "table:row_count": 1184453,
+  "version": "FY26",
+  "updated": "2026-12-25T07:55:27Z",
+  "usgs3dhp:huc2": "07"
+ },
+ "assets": {
+  "data": {
+   "href": "./conus-huc2-07.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Reach code and external connection hydrolocations, HUC2 07 Upper Mississippi Region (Conterminous United States), GeoParquet",
+   "description": "Every source attribute plus the added huc2, huc12 columns; Hilbert-sorted, with a bbox covering column. Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 37370462,
+   "file:checksum": "12202fe6448bf1f155339472ca9d09fe44a6db0e43eeac72544cb5b3887886521ddb",
+   "table:row_count": 1184453,
+   "table:primary_geometry": "geometry",
+   "proj:code": "EPSG:6350",
+   "proj:bbox": [
+    -105433.623,
+    1566748.736,
+    837331.52,
+    2752478.739
+   ]
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/reachcode-locations/conus-huc2-07/conus-huc2-07.json",
+   "type": "application/json",
+   "title": "Reach code and external connection hydrolocations, HUC2 07 Upper Mississippi Region (Conterminous United States)"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (original source)"
+  }
+ ]
+}

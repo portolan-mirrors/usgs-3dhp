@@ -1,0 +1,494 @@
+{
+ "type": "Collection",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+ ],
+ "id": "reachcode-locations",
+ "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)",
+ "description": "Points where a legacy National Hydrography Dataset (NHD) reach code starts or ends, and where a stream enters a non-USGS authoritative source. From the USGS [3D Hydrography Program](https://www.usgs.gov/3d-hydrography-program) 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) ([doi:10.5066/P137YZUK](https://doi.org/10.5066/P137YZUK)), GeoPackage layer `hydro_3dhp_all_rc_team`, converted to GeoParquet with every attribute kept. CONUS is split into one GeoParquet per HUC2 hydrologic region; Alaska is one file. Each region stays in its source CRS (CONUS EPSG:6350, Alaska EPSG:3338), so read one region at a time or transform before you combine them. Read the [agent guide](AGENTS.md) before you query.",
+ "license": "other",
+ "keywords": [
+  "hydrography",
+  "3DHP",
+  "3D Hydrography Program",
+  "USGS",
+  "The National Map",
+  "elevation-derived hydrography",
+  "NHD",
+  "reach codes",
+  "NHD",
+  "hydrolocations"
+ ],
+ "providers": [
+  {
+   "name": "U.S. Geological Survey, National Geospatial Program",
+   "description": "Produces the 3D Hydrography Program (3DHP) data and publishes the annual staged product on The National Map.",
+   "roles": [
+    "producer",
+    "licensor"
+   ],
+   "url": "https://www.usgs.gov/3d-hydrography-program"
+  },
+  {
+   "name": "Portolan Mirrors",
+   "description": "Converts each GeoPackage layer to Hilbert-sorted GeoParquet (CONUS flowlines, waterbodies and reach code points split by HUC2), adds PMTiles, styles, a stac-geoparquet item index and documentation, and hosts the mirror on Source Cooperative.",
+   "roles": [
+    "processor",
+    "host"
+   ],
+   "url": "https://github.com/portolan-mirrors/usgs-3dhp",
+   "email": "nissim@radiant.earth"
+  }
+ ],
+ "attribution": "U.S. Geological Survey, 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release), https://doi.org/10.5066/P137YZUK",
+ "extent": {
+  "spatial": {
+   "bbox": [
+    [
+     172.64938,
+     24.559751,
+     -66.967883,
+     71.337883
+    ],
+    [
+     -124.736541,
+     24.559751,
+     -66.967883,
+     49.374995
+    ],
+    [
+     172.64938,
+     51.386528,
+     -130.002792,
+     71.337883
+    ]
+   ]
+  },
+  "temporal": {
+   "interval": [
+    [
+     "2023-09-14T00:00:00Z",
+     "2025-09-12T23:59:59Z"
+    ]
+   ]
+  }
+ },
+ "updated": "2026-12-25T07:55:27Z",
+ "version": "FY26",
+ "sci:doi": "10.5066/P137YZUK",
+ "sci:citation": "U.S. Geological Survey, 2026, 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release): U.S. Geological Survey, https://doi.org/10.5066/P137YZUK",
+ "usgs3dhp:edition": "2025 Annual",
+ "usgs3dhp:schema_date": "2025-09-30",
+ "usgs3dhp:published": "2026-01-21",
+ "processing_notes": "tools/fetch.py downloads `3dhp_all_<Region>_20260112_GPKG.zip` for CONUS and Alaska from `s3://prd-tnm/StagedProducts/Hydrography/3DHP/Annual/GPKG/` (anonymous HTTPS) and the WBD national GeoPackage. tools/build_data.py copies layer `hydro_3dhp_all_rc_team` with DuckDB ST_Read, checks the row count against the GeoPackage and that id3dhp is unique, drops the GeoPackage `fid`, keeps every other attribute unchanged, writes the geometry as XYZ in the source CRS, adds huc2 and huc12 from a point on each feature joined to the WBD HUC12 polygons (0 features in no HUC12 polygon took the region of the nearest one), sorts rows on a Hilbert curve and writes GeoParquet 1.1 (zstd, bbox covering). PMTiles: tippecanoe in EPSG:3857 from both regions. The release represents the 3DHP database as of 2025-09-30.",
+ "assets": {
+  "items": {
+   "href": "./items.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Item index (stac-geoparquet)",
+   "description": "One row per item (one per GeoParquet file), with its assets and extents: the stac-geoparquet mirror of the item JSON.",
+   "roles": [
+    "collection-mirror"
+   ],
+   "file:size": 20437,
+   "file:checksum": "12200c75f4f955142e37df199e0bbf84bfce34cee33bf0149fdcbd3fd0e1d886f425"
+  },
+  "pmtiles": {
+   "href": "./reachcode-locations.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Reach code and external connection hydrolocations, PMTiles (layer: reachcode-locations)",
+   "description": "Vector tiles of both regions, zoom 2 to 12. Carries id3dhp, featuretype, featuretypelabel, gnisidlabel, workunitid and minzoom; the densest points are dropped at low zooms.",
+   "roles": [
+    "visual",
+    "overview"
+   ],
+   "file:size": 1626009293,
+   "file:checksum": "122091d3c66e2b1b867dc4d2d635d43fcfdc6046b6dd12e4f4883b8cda1687b30012",
+   "pmtiles:layers": [
+    "reachcode-locations"
+   ]
+  },
+  "style-location-type": {
+   "href": "./styles/location-type.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Hydrolocation type",
+   "description": "Colour by featuretypelabel: External Connection #d73027, Reachcode Start #4575b4, Reachcode End #fdae61.",
+   "roles": [
+    "style",
+    "default"
+   ],
+   "file:size": 1025,
+   "file:checksum": "1220e65d47ffb7f3ff44f13ef6ef5e09bc21af6a18e1969cb6a9a3394677be9c38c0"
+  },
+  "style-source": {
+   "href": "./styles/source.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Source: NHD or elevation-derived",
+   "description": "Grey: imported from the retired National Hydrography Dataset (workunitid 'NHD'). Red: loaded from Elevation-Derived Hydrography (EDH), which carries 3DEP elevations and, on flowlines, the network attributes.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1039,
+   "file:checksum": "122008c374e1d11eff9351f47fe2d82b26950fe2a677ebb25866938b4cf7c548a487"
+  },
+  "thumbnail": {
+   "href": "./thumbnail.png",
+   "type": "image/png",
+   "title": "Hydrolocation type, over a light basemap",
+   "description": "Render of the default style over a light basemap, framed on the conterminous United States.",
+   "roles": [
+    "thumbnail"
+   ],
+   "file:size": 852199,
+   "file:checksum": "1220f8f0fbf1d799bf5726de27a7829b15c4796732651a90a115292e03d32c201e30"
+  },
+  "source-conus": {
+   "href": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/3dhp_all_CONUS_20260112_GPKG.zip",
+   "type": "application/zip",
+   "title": "USGS 3DHP FY26 GeoPackage, Conterminous United States (zip, original source)",
+   "description": "The zipped GeoPackage this collection was converted from. It holds all seven 3DHP layers of the region.",
+   "roles": [
+    "source"
+   ],
+   "file:size": 21912902433,
+   "file:checksum": "1220f1277d8432efd7d21e7474a0d196a64359870df14f301a616f13b5b42546b70c"
+  },
+  "fgdc-conus": {
+   "href": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/3dhp_all_CONUS_20260112_GPKG.xml",
+   "type": "application/xml",
+   "title": "FGDC metadata of the Conterminous United States GeoPackage (USGS)",
+   "description": "The USGS FGDC-CSDGM record of the GeoPackage: citation, DOI, use constraint, lineage and spatial reference.",
+   "roles": [
+    "metadata"
+   ],
+   "file:size": 21990,
+   "file:checksum": "d501101f995a4d741466ee576221a9868f1149"
+  },
+  "source-alaska": {
+   "href": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_Alaska_20260112/3dhp_all_Alaska_20260112_GPKG.zip",
+   "type": "application/zip",
+   "title": "USGS 3DHP FY26 GeoPackage, Alaska (zip, original source)",
+   "description": "The zipped GeoPackage this collection was converted from. It holds all seven 3DHP layers of the region.",
+   "roles": [
+    "source"
+   ],
+   "file:size": 3399862311,
+   "file:checksum": "1220876b2ede18ecf3aa7dc936d8c34c6f781efc7c6f928d2abe808f2fb46845247d"
+  },
+  "fgdc-alaska": {
+   "href": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_Alaska_20260112/3dhp_all_Alaska_20260112_GPKG.xml",
+   "type": "application/xml",
+   "title": "FGDC metadata of the Alaska GeoPackage (USGS)",
+   "description": "The USGS FGDC-CSDGM record of the GeoPackage: citation, DOI, use constraint, lineage and spatial reference.",
+   "roles": [
+    "metadata"
+   ],
+   "file:size": 18611,
+   "file:checksum": "d50110c733d20a51bc57e5fb0ea8b4e8ad8302"
+  },
+  "usgs-readme": {
+   "href": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/Read_Me_3DHP_Staged_Product_GDB_FY26_Q1_20260112.pdf",
+   "type": "application/pdf",
+   "title": "USGS ReadMe of the FY26 staged product (PDF)",
+   "description": "The USGS ReadMe: layer list, attribute definitions (tables 1 to 8) and code lists. The column descriptions in this catalog quote it.",
+   "roles": [
+    "metadata"
+   ],
+   "file:size": 386622,
+   "file:checksum": "d50110a968a06dab651b4d96c8a46e7a83c6cc"
+  }
+ },
+ "item_assets": {
+  "data": {
+   "type": "application/vnd.apache.parquet",
+   "roles": [
+    "data"
+   ],
+   "title": "GeoParquet of one region or HUC2 partition"
+  }
+ },
+ "table:columns": [
+  {
+   "name": "id3dhp",
+   "type": "string",
+   "description": "Unique identifier for 3DHP features: 'a base-36, 7-digit alphanumeric unique identifier that is not persistent.' Do not use it to join across releases."
+  },
+  {
+   "name": "featuredate",
+   "type": "datetime",
+   "description": "Date the feature was loaded into the 3DHP core database."
+  },
+  {
+   "name": "mainstemid",
+   "type": "string",
+   "description": "'A cross-dataset identifier for all flowlines that represent the headwater to outlet path of a river.' A geoconnex.us mainstem URI, equivalent to a level path in NHDPlus HR."
+  },
+  {
+   "name": "universalreferenceid",
+   "type": "string",
+   "description": "Persistent identifier appropriate for the hydrologic location type."
+  },
+  {
+   "name": "gnisid",
+   "type": "int32",
+   "description": "Geographic Names Information System (GNIS) identifier of the feature's name; null if the feature has no name."
+  },
+  {
+   "name": "gnisidlabel",
+   "type": "string",
+   "description": "Official name of the feature corresponding to the gnisid."
+  },
+  {
+   "name": "featuretype",
+   "type": "int16",
+   "description": "Feature type code (USGS ReadMe): 9 External Connection; 10 Reachcode Start; 11 Reachcode End."
+  },
+  {
+   "name": "featuretypelabel",
+   "type": "string",
+   "description": "Text of the featuretype code."
+  },
+  {
+   "name": "workunitid",
+   "type": "string",
+   "description": "The Elevation-Derived Hydrography (EDH) contract ID for this area; 'NHD' for data imported from the National Hydrography Dataset."
+  },
+  {
+   "name": "huc2",
+   "type": "string",
+   "description": "Added by this mirror. The two-digit hydrologic region (WBD HUC2) that contains a point on the feature (ST_PointOnSurface), from the Watershed Boundary Dataset national GeoPackage. Also the partition key of the partitioned collections."
+  },
+  {
+   "name": "huc12",
+   "type": "string",
+   "description": "Added by this mirror. The twelve-digit WBD subwatershed (HUC12) that contains a point on the feature (ST_PointOnSurface). Null when the point falls in no HUC12 polygon; huc2 then comes from the nearest one."
+  },
+  {
+   "name": "geometry",
+   "type": "binary",
+   "description": "Geometry in the source CRS (see proj:code), with the source Z values in metres (NAVD88). Z is 0 on NHD-sourced features, which carry no elevation; on EDH features it is the 3DEP-derived elevation."
+  },
+  {
+   "name": "bbox",
+   "type": "struct",
+   "description": "Bounding box of the geometry in the source CRS (GeoParquet 1.1 covering), for bbox-filtered reads."
+  }
+ ],
+ "table:row_count": 34800012,
+ "links": [
+  {
+   "rel": "root",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/reachcode-locations/collection.json",
+   "type": "application/json",
+   "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "Collection README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "Collection agent guide"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (USGS data release, doi:10.5066/P137YZUK)"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.usgs.gov/3d-hydrography-program/access-3dhp-data-products",
+   "type": "text/html",
+   "title": "USGS: Access 3DHP data products"
+  },
+  {
+   "rel": "cite-as",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "doi:10.5066/P137YZUK"
+  },
+  {
+   "rel": "license",
+   "href": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "type": "text/html",
+   "title": "USGS copyrights and credits: USGS-authored information is in the U.S. public domain"
+  },
+  {
+   "rel": "pmtiles",
+   "href": "./reachcode-locations.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Reach code and external connection hydrolocations, PMTiles (layer: reachcode-locations)",
+   "pmtiles:layers": [
+    "reachcode-locations"
+   ]
+  },
+  {
+   "rel": "related",
+   "href": "../flowlines/collection.json",
+   "type": "application/json",
+   "title": "3DHP flowlines, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-01/conus-huc2-01.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 01 New England Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-02/conus-huc2-02.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 02 Mid Atlantic Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-03/conus-huc2-03.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 03 South Atlantic-Gulf Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-04/conus-huc2-04.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 04 Great Lakes Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-05/conus-huc2-05.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 05 Ohio Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-06/conus-huc2-06.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 06 Tennessee Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-07/conus-huc2-07.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 07 Upper Mississippi Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-08/conus-huc2-08.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 08 Lower Mississippi Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-09/conus-huc2-09.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 09 Souris-Red-Rainy Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-10/conus-huc2-10.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 10 Missouri Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-11/conus-huc2-11.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 11 Arkansas-White-Red Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-12/conus-huc2-12.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 12 Texas-Gulf Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-13/conus-huc2-13.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 13 Rio Grande Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-14/conus-huc2-14.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 14 Upper Colorado Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-15/conus-huc2-15.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 15 Lower Colorado Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-16/conus-huc2-16.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 16 Great Basin Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-17/conus-huc2-17.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 17 Pacific Northwest Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus-huc2-18/conus-huc2-18.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, HUC2 18 California Region (Conterminous United States)"
+  },
+  {
+   "rel": "item",
+   "href": "./alaska/alaska.json",
+   "type": "application/geo+json",
+   "title": "Reach code and external connection hydrolocations, Alaska"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-3dhp/reachcode-locations/collection.json",
+   "type": "text/html",
+   "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26) in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/usgs-3dhp",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/usgs-3dhp/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/usgs-3dhp",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ]
+}

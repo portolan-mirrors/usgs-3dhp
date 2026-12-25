@@ -187,12 +187,16 @@ def assign_hucs(con, raw: Path) -> dict:
     con.execute(f"""CREATE OR REPLACE TABLE pts AS
         SELECT id3dhp, ST_PointOnSurface(ST_Force2D({shape_sql(con, raw)})) AS p
         FROM read_parquet({lit(str(raw))})""")
+    # An inner join, so DuckDB uses its indexed spatial join; the points it
+    # misses are found by an anti join on the id.
+    con.execute("""CREATE OR REPLACE TABLE hit AS
+        SELECT pts.id3dhp, min(hu12.huc12) AS huc12, count(*) AS hits
+        FROM pts JOIN hu12 ON ST_Intersects(hu12.g, pts.p) GROUP BY pts.id3dhp""")
+    multi = con.execute("SELECT count(*) FROM hit WHERE hits > 1").fetchone()[0]
     con.execute("""CREATE OR REPLACE TABLE asg0 AS
-        SELECT pts.id3dhp, min(hu12.huc12) AS huc12, count(hu12.huc12) AS hits
-        FROM pts LEFT JOIN hu12 ON ST_Intersects(hu12.g, pts.p) GROUP BY pts.id3dhp""")
-    multi = con.execute("SELECT count(*) FROM asg0 WHERE hits > 1").fetchone()[0]
+        SELECT pts.id3dhp, hit.huc12 FROM pts LEFT JOIN hit USING (id3dhp)""")
     con.execute("""CREATE OR REPLACE TABLE miss AS
-        SELECT pts.id3dhp, pts.p FROM pts JOIN asg0 USING (id3dhp) WHERE asg0.huc12 IS NULL""")
+        SELECT pts.id3dhp, pts.p FROM pts ANTI JOIN hit USING (id3dhp)""")
     missing = con.execute("SELECT count(*) FROM miss").fetchone()[0]
     # Nearest HUC12 polygon within 25 km (an indexed spatial join), then, for
     # anything farther out, the HUC12 with the nearest interior point.
@@ -208,7 +212,7 @@ def assign_hucs(con, raw: Path) -> dict:
         FROM asg0 a LEFT JOIN near n USING (id3dhp)""")
     nulls = con.execute("SELECT count(*) FROM asg WHERE huc2 IS NULL").fetchone()[0]
     check(nulls == 0, f"{nulls} features got no huc2")
-    for t in ("pts", "asg0", "miss", "near"):
+    for t in ("pts", "hit", "asg0", "miss", "near"):
         con.execute(f"DROP TABLE {t}")
     return {"points_in_several_huc12": multi, "points_in_no_huc12": missing}
 
@@ -413,12 +417,15 @@ def tiles(con, work: Path, slug: str, report: dict) -> None:
     flt = json.dumps({"*": ["any", [">=", "$zoom", 10],
                             *[["all", [">=", "$zoom", z], ["<=", "minzoom", z]]
                               for z in range(TILE_MINZOOM, 10)]]})
-    tmp = dest.with_suffix(".pmtiles.tmp")
+    # tippecanoe picks the output format from the extension: keep .pmtiles last.
+    tmp = dest.with_name(f"{slug}.tmp.pmtiles")
     subprocess.run(["tippecanoe", "-o", str(tmp), "--force", "-q", "-l", slug,
                     f"-Z{TILE_MINZOOM}", f"-z{TILE_MAXZOOM}", "-j", flt,
                     *TILE_OPTIONS.get(slug, ["--drop-densest-as-needed", "-r1"]),
                     "--maximum-tile-bytes", "1000000", "--temporary-directory", str(work / "tmp"),
                     *map(str, fgbs)], check=True)
+    with open(tmp, "rb") as fh:
+        check(fh.read(7) == b"PMTiles", f"tippecanoe wrote {tmp} in another format")
     tmp.rename(dest)
     for f in fgbs:
         f.unlink()
@@ -467,15 +474,24 @@ def main() -> int:
         jobs = [(r, s) for r in hydro.REGIONS for s in hydro.LAYERS]
     else:
         jobs = [tuple(j.split("/")) for j in args.only or []]
+    tile = list(hydro.LAYERS) if everything else (args.tiles or [])
+    # One per run, present while it replaces published files one by one;
+    # tools/upload_data.py refuses a publish dir that carries it.
+    marker = work / "publish" / f".promotion-incomplete-{os.getpid()}"
+    if jobs or tile:
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.touch()
     for region, slug in jobs:
         check(region in hydro.REGIONS and slug in hydro.LAYERS, f"unknown {region}/{slug}")
         build_layer(con, work, region, slug, report)
         save_report(report, [(region, slug)])
-    tile = list(hydro.LAYERS) if everything else (args.tiles or [])
-    report = json.loads(REPORT.read_text())
+    edition = report["edition"]
+    report = json.loads(REPORT.read_text()) if REPORT.exists() else report
+    report["edition"] = edition
     for slug in tile:
         tiles(con, work, slug, report)
         save_report(report, [("tiles", slug)])
+    marker.unlink(missing_ok=True)
     log("done")
     return 0
 

@@ -1,0 +1,55 @@
+{
+ "version": 8,
+ "name": "3DHP catchments: upstream drainage area",
+ "metadata": {
+  "portolan:collection": "catchments",
+  "description": "Fill by totestdrainareasqkm."
+ },
+ "sources": {
+  "catchments": {
+   "type": "vector",
+   "url": "pmtiles://../catchments.pmtiles",
+   "attribution": "USGS 3D Hydrography Program (3DHP)"
+  }
+ },
+ "layers": [
+  {
+   "source": "catchments",
+   "source-layer": "catchments",
+   "id": "catchments-drainage",
+   "type": "fill",
+   "paint": {
+    "fill-color": [
+     "step",
+     [
+      "get",
+      "totestdrainareasqkm"
+     ],
+     "#fff7bc",
+     1,
+     "#fee391",
+     10,
+     "#fec44f",
+     100,
+     "#fe9929",
+     1000,
+     "#d95f0e",
+     10000,
+     "#993404"
+    ],
+    "fill-opacity": 0.85
+   }
+  },
+  {
+   "source": "catchments",
+   "source-layer": "catchments",
+   "id": "catchments-outline",
+   "type": "line",
+   "minzoom": 9,
+   "paint": {
+    "line-color": "#7f2704",
+    "line-width": 0.3
+   }
+  }
+ ]
+}

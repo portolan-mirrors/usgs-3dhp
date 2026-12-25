@@ -11,8 +11,7 @@ The queries read the published URLs. Set QUERY_DATA_DIR to a local build
 before publishing. A data file that exists there is read there. The item
 index (items.parquet) and the directory prefix that a recipe completes from
 it are read locally together, and only when the local build holds every
-partition the index lists; otherwise both read the bucket (a regional-only
-sync builds no FDW partitions).
+partition the index lists; otherwise both read the bucket.
 
 Marker before a fence, on its own line:
     <!-- query: no-rows -->   the query may return no rows
@@ -61,13 +60,30 @@ def claims():
                 yield md.relative_to(ROOT), m.group(1)[hit.start():].strip()
 
 
+def complete(base: Path, collection: str) -> bool:
+    """The local build holds the item index and every partition it lists."""
+    index = base / collection / "items.parquet"
+    if not index.is_file():
+        return False
+    ids = [r[0] for r in duckdb.sql(f"SELECT id FROM read_parquet('{index}')").fetchall()]
+    return bool(ids) and all((base / collection / i / f"{i}.parquet").is_file() for i in ids)
+
+
 def localize(sql: str, local: str | None) -> str:
     if not local:
         return sql
     base = Path(local).resolve()
+    seen: dict[str, bool] = {}
 
     def swap(m: re.Match) -> str:
         rel = m.group(0)[len(PUBLIC):]
+        collection = rel.split("/", 1)[0]
+        if rel.endswith("items.parquet") or rel.endswith("/"):
+            if collection not in seen:
+                seen[collection] = complete(base, collection)
+            if not seen[collection]:
+                return m.group(0)
+            return str(base / rel) + ("/" if rel.endswith("/") else "")
         path = base / rel
         return str(path) if path.is_file() else m.group(0)
 

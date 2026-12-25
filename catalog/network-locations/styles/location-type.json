@@ -1,0 +1,60 @@
+{
+ "version": 8,
+ "name": "3DHP network hydrolocations: type",
+ "metadata": {
+  "portolan:collection": "network-locations",
+  "description": "Colour by featuretypelabel."
+ },
+ "sources": {
+  "network-locations": {
+   "type": "vector",
+   "url": "pmtiles://../network-locations.pmtiles",
+   "attribution": "USGS 3D Hydrography Program (3DHP)"
+  }
+ },
+ "layers": [
+  {
+   "source": "network-locations",
+   "source-layer": "network-locations",
+   "id": "network-locations-type",
+   "type": "circle",
+   "paint": {
+    "circle-color": [
+     "match",
+     [
+      "get",
+      "featuretypelabel"
+     ],
+     "Catchment Outlet",
+     "#7570b3",
+     "Confluence",
+     "#1b9e77",
+     "Divergence",
+     "#d95f02",
+     "Terminus",
+     "#e7298a",
+     "Headwater",
+     "#66a61e",
+     "#888888"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     4,
+     1.5,
+     10,
+     3,
+     14,
+     5
+    ],
+    "circle-stroke-color": "#ffffff",
+    "circle-stroke-width": 0.4
+   }
+  }
+ ]
+}

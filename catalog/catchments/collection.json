@@ -1,0 +1,387 @@
+{
+ "type": "Collection",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+ ],
+ "id": "catchments",
+ "title": "3DHP catchments, conterminous US and Alaska (FY26)",
+ "description": "The land area that drains to each flowline, with its total estimated upstream drainage area. Catchments exist only where Elevation-Derived Hydrography (EDH) has been loaded: '3DHP data ingested from EDH sources includes catchments and flowline network derivative attributes.' From the USGS [3D Hydrography Program](https://www.usgs.gov/3d-hydrography-program) 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) ([doi:10.5066/P137YZUK](https://doi.org/10.5066/P137YZUK)), GeoPackage layer `hydro_3dhp_all_catchment`, converted to GeoParquet with every attribute kept. One GeoParquet per region. Each region stays in its source CRS (CONUS EPSG:6350, Alaska EPSG:3338), so read one region at a time or transform before you combine them. Read the [agent guide](AGENTS.md) before you query.",
+ "license": "other",
+ "keywords": [
+  "hydrography",
+  "3DHP",
+  "3D Hydrography Program",
+  "USGS",
+  "The National Map",
+  "elevation-derived hydrography",
+  "NHD",
+  "catchments",
+  "drainage area",
+  "watersheds"
+ ],
+ "providers": [
+  {
+   "name": "U.S. Geological Survey, National Geospatial Program",
+   "description": "Produces the 3D Hydrography Program (3DHP) data and publishes the annual staged product on The National Map.",
+   "roles": [
+    "producer",
+    "licensor"
+   ],
+   "url": "https://www.usgs.gov/3d-hydrography-program"
+  },
+  {
+   "name": "Portolan Mirrors",
+   "description": "Converts each GeoPackage layer to Hilbert-sorted GeoParquet (CONUS flowlines, waterbodies and reach code points split by HUC2), adds PMTiles, styles, a stac-geoparquet item index and documentation, and hosts the mirror on Source Cooperative.",
+   "roles": [
+    "processor",
+    "host"
+   ],
+   "url": "https://github.com/portolan-mirrors/usgs-3dhp",
+   "email": "nissim@radiant.earth"
+  }
+ ],
+ "attribution": "U.S. Geological Survey, 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release), https://doi.org/10.5066/P137YZUK",
+ "extent": {
+  "spatial": {
+   "bbox": [
+    [
+     -159.046981,
+     35.947479,
+     -77.662334,
+     68.414687
+    ],
+    [
+     -83.904396,
+     35.947479,
+     -77.662334,
+     40.823386
+    ],
+    [
+     -159.046981,
+     66.154792,
+     -151.436849,
+     68.414687
+    ]
+   ]
+  },
+  "temporal": {
+   "interval": [
+    [
+     "2024-03-04T00:00:00Z",
+     "2025-09-15T23:59:59Z"
+    ]
+   ]
+  }
+ },
+ "updated": "2026-12-25T07:55:27Z",
+ "version": "FY26",
+ "sci:doi": "10.5066/P137YZUK",
+ "sci:citation": "U.S. Geological Survey, 2026, 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release): U.S. Geological Survey, https://doi.org/10.5066/P137YZUK",
+ "usgs3dhp:edition": "2025 Annual",
+ "usgs3dhp:schema_date": "2025-09-30",
+ "usgs3dhp:published": "2026-01-21",
+ "processing_notes": "tools/fetch.py downloads `3dhp_all_<Region>_20260112_GPKG.zip` for CONUS and Alaska from `s3://prd-tnm/StagedProducts/Hydrography/3DHP/Annual/GPKG/` (anonymous HTTPS) and the WBD national GeoPackage. tools/build_data.py copies layer `hydro_3dhp_all_catchment` with DuckDB ST_Read, checks the row count against the GeoPackage and that id3dhp is unique, drops the GeoPackage `fid`, keeps every other attribute unchanged, writes the geometry as XYZ in the source CRS, adds huc2 and huc12 from a point on each feature joined to the WBD HUC12 polygons (0 features in no HUC12 polygon took the region of the nearest one), sorts rows on a Hilbert curve and writes GeoParquet 1.1 (zstd, bbox covering). PMTiles: tippecanoe in EPSG:3857 from both regions. The release represents the 3DHP database as of 2025-09-30.",
+ "assets": {
+  "items": {
+   "href": "./items.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Item index (stac-geoparquet)",
+   "description": "One row per item (one per GeoParquet file), with its assets and extents: the stac-geoparquet mirror of the item JSON.",
+   "roles": [
+    "collection-mirror"
+   ],
+   "file:size": 15323,
+   "file:checksum": "1220c8c5f0afede015181ebc459acbb9dd2f99d586155f0cc6b30c5b7bba269635bd"
+  },
+  "pmtiles": {
+   "href": "./catchments.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Catchments, PMTiles (layer: catchments)",
+   "description": "Vector tiles of both regions, zoom 2 to 12. Carries id3dhp, areasqkm, totestdrainareasqkm, workunitid and minzoom.",
+   "roles": [
+    "visual",
+    "overview"
+   ],
+   "file:size": 76884056,
+   "file:checksum": "12209518719930b207d47b3daedeb3390edb2d593f8420b4ccd4ddf8610c197bb860",
+   "pmtiles:layers": [
+    "catchments"
+   ]
+  },
+  "style-drainage-area": {
+   "href": "./styles/drainage-area.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Total upstream drainage area (km²)",
+   "description": "Fill by totestdrainareasqkm, in steps at 1, 10, 100, 1,000 and 10,000 square kilometres: the main stems stand out as the catchments with the largest upstream area.",
+   "roles": [
+    "style",
+    "default"
+   ],
+   "file:size": 964,
+   "file:checksum": "1220213e1171283fc071eeeb0d03fdad5c88a6d367d9a1525a363f28ccded816d2f2"
+  },
+  "style-catchment-area": {
+   "href": "./styles/catchment-area.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Catchment area (km²)",
+   "description": "Fill by areasqkm, in steps at 0.05, 0.2, 0.5 and 1 square kilometre.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 697,
+   "file:checksum": "12207951914a6cb4bbbf6e358a31b36d628234887a992e26ad57e1c53f3a09b1bd21"
+  },
+  "thumbnail": {
+   "href": "./thumbnail.png",
+   "type": "image/png",
+   "title": "Total upstream drainage area (km²), over a light basemap",
+   "description": "Render of the default style over a light basemap, framed on the conterminous United States.",
+   "roles": [
+    "thumbnail"
+   ],
+   "file:size": 168950,
+   "file:checksum": "1220a86f0e4e42a2a37b07fc38d083047a9160071715969bd06e193843b1670461ca"
+  },
+  "source-conus": {
+   "href": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/3dhp_all_CONUS_20260112_GPKG.zip",
+   "type": "application/zip",
+   "title": "USGS 3DHP FY26 GeoPackage, Conterminous United States (zip, original source)",
+   "description": "The zipped GeoPackage this collection was converted from. It holds all seven 3DHP layers of the region.",
+   "roles": [
+    "source"
+   ],
+   "file:size": 21912902433,
+   "file:checksum": "1220f1277d8432efd7d21e7474a0d196a64359870df14f301a616f13b5b42546b70c"
+  },
+  "fgdc-conus": {
+   "href": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/3dhp_all_CONUS_20260112_GPKG.xml",
+   "type": "application/xml",
+   "title": "FGDC metadata of the Conterminous United States GeoPackage (USGS)",
+   "description": "The USGS FGDC-CSDGM record of the GeoPackage: citation, DOI, use constraint, lineage and spatial reference.",
+   "roles": [
+    "metadata"
+   ],
+   "file:size": 21990,
+   "file:checksum": "d501101f995a4d741466ee576221a9868f1149"
+  },
+  "source-alaska": {
+   "href": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_Alaska_20260112/3dhp_all_Alaska_20260112_GPKG.zip",
+   "type": "application/zip",
+   "title": "USGS 3DHP FY26 GeoPackage, Alaska (zip, original source)",
+   "description": "The zipped GeoPackage this collection was converted from. It holds all seven 3DHP layers of the region.",
+   "roles": [
+    "source"
+   ],
+   "file:size": 3399862311,
+   "file:checksum": "1220876b2ede18ecf3aa7dc936d8c34c6f781efc7c6f928d2abe808f2fb46845247d"
+  },
+  "fgdc-alaska": {
+   "href": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_Alaska_20260112/3dhp_all_Alaska_20260112_GPKG.xml",
+   "type": "application/xml",
+   "title": "FGDC metadata of the Alaska GeoPackage (USGS)",
+   "description": "The USGS FGDC-CSDGM record of the GeoPackage: citation, DOI, use constraint, lineage and spatial reference.",
+   "roles": [
+    "metadata"
+   ],
+   "file:size": 18611,
+   "file:checksum": "d50110c733d20a51bc57e5fb0ea8b4e8ad8302"
+  },
+  "usgs-readme": {
+   "href": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/Read_Me_3DHP_Staged_Product_GDB_FY26_Q1_20260112.pdf",
+   "type": "application/pdf",
+   "title": "USGS ReadMe of the FY26 staged product (PDF)",
+   "description": "The USGS ReadMe: layer list, attribute definitions (tables 1 to 8) and code lists. The column descriptions in this catalog quote it.",
+   "roles": [
+    "metadata"
+   ],
+   "file:size": 386622,
+   "file:checksum": "d50110a968a06dab651b4d96c8a46e7a83c6cc"
+  }
+ },
+ "item_assets": {
+  "data": {
+   "type": "application/vnd.apache.parquet",
+   "roles": [
+    "data"
+   ],
+   "title": "GeoParquet of one region or HUC2 partition"
+  }
+ },
+ "table:columns": [
+  {
+   "name": "id3dhp",
+   "type": "string",
+   "description": "Unique identifier for 3DHP features: 'a base-36, 7-digit alphanumeric unique identifier that is not persistent.' Do not use it to join across releases. Flowlines refer to it in catchmentid3dhp."
+  },
+  {
+   "name": "featuredate",
+   "type": "datetime",
+   "description": "Date the feature was loaded into the 3DHP core database."
+  },
+  {
+   "name": "mainstemid",
+   "type": "string",
+   "description": "'A cross-dataset identifier for all flowlines that represent the headwater to outlet path of a river.' A geoconnex.us mainstem URI, equivalent to a level path in NHDPlus HR."
+  },
+  {
+   "name": "areasqkm",
+   "type": "float64",
+   "description": "Area of the feature in square kilometres, computed in an equal-area projection."
+  },
+  {
+   "name": "totestdrainareasqkm",
+   "type": "float64",
+   "description": "Total estimated drainage area of all upstream catchments in square kilometres."
+  },
+  {
+   "name": "workunitid",
+   "type": "string",
+   "description": "The Elevation-Derived Hydrography (EDH) contract ID for this area; 'NHD' for data imported from the National Hydrography Dataset."
+  },
+  {
+   "name": "shape_Length",
+   "type": "float64",
+   "description": "Length of the geometry in the units of the source CRS (metres), as written by the source geodatabase."
+  },
+  {
+   "name": "shape_Area",
+   "type": "float64",
+   "description": "Area of the geometry in the units of the source CRS (square metres), as written by the source geodatabase."
+  },
+  {
+   "name": "huc2",
+   "type": "string",
+   "description": "Added by this mirror. The two-digit hydrologic region (WBD HUC2) that contains a point on the feature (ST_PointOnSurface), from the Watershed Boundary Dataset national GeoPackage. Also the partition key of the partitioned collections."
+  },
+  {
+   "name": "huc12",
+   "type": "string",
+   "description": "Added by this mirror. The twelve-digit WBD subwatershed (HUC12) that contains a point on the feature (ST_PointOnSurface). Null when the point falls in no HUC12 polygon; huc2 then comes from the nearest one."
+  },
+  {
+   "name": "geometry",
+   "type": "binary",
+   "description": "Geometry in the source CRS (see proj:code), with the source Z values in metres (NAVD88). Z is 0 on NHD-sourced features, which carry no elevation; on EDH features it is the 3DEP-derived elevation."
+  },
+  {
+   "name": "bbox",
+   "type": "struct",
+   "description": "Bounding box of the geometry in the source CRS (GeoParquet 1.1 covering), for bbox-filtered reads."
+  }
+ ],
+ "table:row_count": 104865,
+ "links": [
+  {
+   "rel": "root",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/catchments/collection.json",
+   "type": "application/json",
+   "title": "3DHP catchments, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "Collection README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "Collection agent guide"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (USGS data release, doi:10.5066/P137YZUK)"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.usgs.gov/3d-hydrography-program/access-3dhp-data-products",
+   "type": "text/html",
+   "title": "USGS: Access 3DHP data products"
+  },
+  {
+   "rel": "cite-as",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "doi:10.5066/P137YZUK"
+  },
+  {
+   "rel": "license",
+   "href": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "type": "text/html",
+   "title": "USGS copyrights and credits: USGS-authored information is in the U.S. public domain"
+  },
+  {
+   "rel": "pmtiles",
+   "href": "./catchments.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "Catchments, PMTiles (layer: catchments)",
+   "pmtiles:layers": [
+    "catchments"
+   ]
+  },
+  {
+   "rel": "related",
+   "href": "../flowlines/collection.json",
+   "type": "application/json",
+   "title": "3DHP flowlines, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "item",
+   "href": "./conus/conus.json",
+   "type": "application/geo+json",
+   "title": "Catchments, Conterminous United States"
+  },
+  {
+   "rel": "item",
+   "href": "./alaska/alaska.json",
+   "type": "application/geo+json",
+   "title": "Catchments, Alaska"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-3dhp/catchments/collection.json",
+   "type": "text/html",
+   "title": "3DHP catchments, conterminous US and Alaska (FY26) in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/usgs-3dhp",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/usgs-3dhp/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/usgs-3dhp",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "version": 8,
+ "name": "3DHP waterbodies: area",
+ "metadata": {
+  "portolan:collection": "waterbodies",
+  "description": "Fill by areasqkm."
+ },
+ "sources": {
+  "waterbodies": {
+   "type": "vector",
+   "url": "pmtiles://../waterbodies.pmtiles",
+   "attribution": "USGS 3D Hydrography Program (3DHP)"
+  }
+ },
+ "layers": [
+  {
+   "source": "waterbodies",
+   "source-layer": "waterbodies",
+   "id": "waterbodies-size",
+   "type": "fill",
+   "paint": {
+    "fill-color": [
+     "step",
+     [
+      "get",
+      "areasqkm"
+     ],
+     "#c7e9b4",
+     0.01,
+     "#7fcdbb",
+     0.1,
+     "#41b6c4",
+     1,
+     "#1d91c0",
+     10,
+     "#225ea8",
+     100,
+     "#0c2c84"
+    ],
+    "fill-opacity": 0.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+ ],
+ "id": "conus",
+ "collection": "catchments",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -83.904396,
+     35.947479
+    ],
+    [
+     -77.662334,
+     35.947479
+    ],
+    [
+     -77.662334,
+     40.823386
+    ],
+    [
+     -83.904396,
+     40.823386
+    ],
+    [
+     -83.904396,
+     35.947479
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -83.904396,
+  35.947479,
+  -77.662334,
+  40.823386
+ ],
+ "properties": {
+  "title": "Catchments, Conterminous United States",
+  "description": "Every 3DHP catchments feature of the Conterminous United States GeoPackage, from the FY26 release, in NAD83(2011) / Conus Albers (EPSG:6350).",
+  "datetime": null,
+  "start_datetime": "2025-06-17T00:00:00Z",
+  "end_datetime": "2025-09-15T23:59:59Z",
+  "proj:code": "EPSG:6350",
+  "table:row_count": 55006,
+  "version": "FY26",
+  "updated": "2026-12-25T07:55:27Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./conus.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Catchments, Conterminous United States, GeoParquet",
+   "description": "Every source attribute plus the added huc2, huc12 columns; Hilbert-sorted, with a bbox covering column. Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 141519836,
+   "file:checksum": "12201e9645dab5642cfc088728063abc306ba613ea2d88b6539955e9e731444a3381",
+   "table:row_count": 55006,
+   "table:primary_geometry": "geometry",
+   "proj:code": "EPSG:6350",
+   "proj:bbox": [
+    1077512.0,
+    1502887.0,
+    1526221.999,
+    2121467.995
+   ]
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP catchments, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP catchments, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/catchments/conus/conus.json",
+   "type": "application/json",
+   "title": "Catchments, Conterminous United States"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (original source)"
+  }
+ ]
+}

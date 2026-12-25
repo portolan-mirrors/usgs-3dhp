@@ -1,0 +1,110 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+ ],
+ "id": "alaska",
+ "collection": "network-locations",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -159.030845,
+     66.159701
+    ],
+    [
+     -151.451922,
+     66.159701
+    ],
+    [
+     -151.451922,
+     68.411971
+    ],
+    [
+     -159.030845,
+     68.411971
+    ],
+    [
+     -159.030845,
+     66.159701
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -159.030845,
+  66.159701,
+  -151.451922,
+  68.411971
+ ],
+ "properties": {
+  "title": "Network hydrolocations, Alaska",
+  "description": "Every 3DHP network hydrolocations feature of the Alaska GeoPackage, from the FY26 release, in NAD83 / Alaska Albers (EPSG:3338).",
+  "datetime": null,
+  "start_datetime": "2024-03-04T00:00:00Z",
+  "end_datetime": "2025-09-12T23:59:59Z",
+  "proj:code": "EPSG:3338",
+  "table:row_count": 50384,
+  "version": "FY26",
+  "updated": "2026-12-25T07:55:27Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./alaska.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Network hydrolocations, Alaska, GeoParquet",
+   "description": "Every source attribute plus the added huc2, huc12 columns; Hilbert-sorted, with a bbox covering column. Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 1244087,
+   "file:checksum": "1220ed0b3923fb7220e138fbd009ce82aeb0529affcf88504d64fb0f6ebed91cfb26",
+   "table:row_count": 50384,
+   "table:primary_geometry": "geometry",
+   "proj:code": "EPSG:3338",
+   "proj:bbox": [
+    -215327.5,
+    1800227.5,
+    112067.5,
+    2055517.5
+   ]
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP network hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP network hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/network-locations/alaska/alaska.json",
+   "type": "application/json",
+   "title": "Network hydrolocations, Alaska"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (original source)"
+  }
+ ]
+}

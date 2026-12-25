@@ -1,0 +1,110 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+ ],
+ "id": "conus",
+ "collection": "network-locations",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -83.89427,
+     35.951802
+    ],
+    [
+     -77.668196,
+     35.951802
+    ],
+    [
+     -77.668196,
+     40.821706
+    ],
+    [
+     -83.89427,
+     40.821706
+    ],
+    [
+     -83.89427,
+     35.951802
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -83.89427,
+  35.951802,
+  -77.668196,
+  40.821706
+ ],
+ "properties": {
+  "title": "Network hydrolocations, Conterminous United States",
+  "description": "Every 3DHP network hydrolocations feature of the Conterminous United States GeoPackage, from the FY26 release, in NAD83(2011) / Conus Albers (EPSG:6350).",
+  "datetime": null,
+  "start_datetime": "2025-01-16T00:00:00Z",
+  "end_datetime": "2025-09-15T23:59:59Z",
+  "proj:code": "EPSG:6350",
+  "table:row_count": 89774,
+  "version": "FY26",
+  "updated": "2026-12-25T07:55:27Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./conus.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Network hydrolocations, Conterminous United States, GeoParquet",
+   "description": "Every source attribute plus the added huc2, huc12 columns; Hilbert-sorted, with a bbox covering column. Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 2175896,
+   "file:checksum": "1220d5a927779e1b59332818cf658231a953900d531669a5a0f2a139c9adce67d0ba",
+   "table:row_count": 89774,
+   "table:primary_geometry": "geometry",
+   "proj:code": "EPSG:6350",
+   "proj:bbox": [
+    1077759.079,
+    1503001.855,
+    1525782.556,
+    2121302.273
+   ]
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP network hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP network hydrolocations, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/network-locations/conus/conus.json",
+   "type": "application/json",
+   "title": "Network hydrolocations, Conterminous United States"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (original source)"
+  }
+ ]
+}

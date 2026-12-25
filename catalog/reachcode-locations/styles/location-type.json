@@ -1,0 +1,56 @@
+{
+ "version": 8,
+ "name": "3DHP reach code and external connection hydrolocations: type",
+ "metadata": {
+  "portolan:collection": "reachcode-locations",
+  "description": "Colour by featuretypelabel."
+ },
+ "sources": {
+  "reachcode-locations": {
+   "type": "vector",
+   "url": "pmtiles://../reachcode-locations.pmtiles",
+   "attribution": "USGS 3D Hydrography Program (3DHP)"
+  }
+ },
+ "layers": [
+  {
+   "source": "reachcode-locations",
+   "source-layer": "reachcode-locations",
+   "id": "reachcode-locations-type",
+   "type": "circle",
+   "paint": {
+    "circle-color": [
+     "match",
+     [
+      "get",
+      "featuretypelabel"
+     ],
+     "External Connection",
+     "#d73027",
+     "Reachcode Start",
+     "#4575b4",
+     "Reachcode End",
+     "#fdae61",
+     "#888888"
+    ],
+    "circle-radius": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     4,
+     1.5,
+     10,
+     3,
+     14,
+     5
+    ],
+    "circle-stroke-color": "#ffffff",
+    "circle-stroke-width": 0.4
+   }
+  }
+ ]
+}

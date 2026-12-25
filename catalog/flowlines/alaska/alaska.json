@@ -1,0 +1,136 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+ ],
+ "id": "alaska",
+ "collection": "flowlines",
+ "geometry": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      172.641238,
+      51.386528
+     ],
+     [
+      180,
+      51.386528
+     ],
+     [
+      180,
+      71.338076
+     ],
+     [
+      172.641238,
+      71.338076
+     ],
+     [
+      172.641238,
+      51.386528
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -180,
+      51.386528
+     ],
+     [
+      -130.001687,
+      51.386528
+     ],
+     [
+      -130.001687,
+      71.338076
+     ],
+     [
+      -180,
+      71.338076
+     ],
+     [
+      -180,
+      51.386528
+     ]
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  172.641238,
+  51.386528,
+  -130.001687,
+  71.338076
+ ],
+ "properties": {
+  "title": "Flowlines, Alaska",
+  "description": "Every 3DHP flowlines feature of the Alaska GeoPackage, from the FY26 release, in NAD83 / Alaska Albers (EPSG:3338).",
+  "datetime": null,
+  "start_datetime": "2023-09-14T00:00:00Z",
+  "end_datetime": "2025-09-12T23:59:59Z",
+  "proj:code": "EPSG:3338",
+  "table:row_count": 3278591,
+  "version": "FY26",
+  "updated": "2026-12-25T07:55:27Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./alaska.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Flowlines, Alaska, GeoParquet",
+   "description": "Every source attribute plus the added huc2, huc12, m_start and m_end columns; Hilbert-sorted, with a bbox covering column. Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 1367578021,
+   "file:checksum": "12207328dd2b428431cd8d8d6acf7a79534b8f2056d4548e00ae74f0e65945582893",
+   "table:row_count": 3278591,
+   "table:primary_geometry": "geometry",
+   "proj:code": "EPSG:3338",
+   "proj:bbox": [
+    -2157222.72,
+    416942.83,
+    1491309.429,
+    2372905.498
+   ]
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP flowlines, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP flowlines, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/alaska/alaska.json",
+   "type": "application/json",
+   "title": "Flowlines, Alaska"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (original source)"
+  }
+ ]
+}

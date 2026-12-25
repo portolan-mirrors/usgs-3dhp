@@ -1,0 +1,111 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/version/v1.2.0/schema.json"
+ ],
+ "id": "conus-huc2-02",
+ "collection": "waterbodies",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -80.522389,
+     36.67395
+    ],
+    [
+     -71.322805,
+     36.67395
+    ],
+    [
+     -71.322805,
+     44.150002
+    ],
+    [
+     -80.522389,
+     44.150002
+    ],
+    [
+     -80.522389,
+     36.67395
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -80.522389,
+  36.67395,
+  -71.322805,
+  44.150002
+ ],
+ "properties": {
+  "title": "Waterbodies, HUC2 02 Mid Atlantic Region (Conterminous United States)",
+  "description": "Every 3DHP waterbodies feature whose point on surface falls in hydrologic region 02 (Mid Atlantic Region), or nearest to it, from the FY26 release, in NAD83(2011) / Conus Albers (EPSG:6350).",
+  "datetime": null,
+  "start_datetime": "2023-09-14T00:00:00Z",
+  "end_datetime": "2025-09-15T23:59:59Z",
+  "proj:code": "EPSG:6350",
+  "table:row_count": 225941,
+  "version": "FY26",
+  "updated": "2026-12-25T07:55:27Z",
+  "usgs3dhp:huc2": "02"
+ },
+ "assets": {
+  "data": {
+   "href": "./conus-huc2-02.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Waterbodies, HUC2 02 Mid Atlantic Region (Conterminous United States), GeoParquet",
+   "description": "Every source attribute plus the added huc2, huc12 columns; Hilbert-sorted, with a bbox covering column. Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 206523639,
+   "file:checksum": "1220a6211cf8fee4029038f17b446ee877f4bfe25deb4c6196f31e53539ffeb6694f",
+   "table:row_count": 225941,
+   "table:primary_geometry": "geometry",
+   "proj:code": "EPSG:6350",
+   "proj:bbox": [
+    1351640.444,
+    1688411.673,
+    2024718.143,
+    2556161.158
+   ]
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP waterbodies, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "3DHP waterbodies, conterminous US and Alaska (FY26)"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/conus-huc2-02/conus-huc2-02.json",
+   "type": "application/json",
+   "title": "Waterbodies, HUC2 02 Mid Atlantic Region (Conterminous United States)"
+  },
+  {
+   "rel": "via",
+   "href": "https://doi.org/10.5066/P137YZUK",
+   "type": "text/html",
+   "title": "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) (original source)"
+  }
+ ]
+}

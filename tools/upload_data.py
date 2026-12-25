@@ -137,8 +137,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--data-dir",
-        help="walk this directory instead of data_dir (the sync job stages "
-             "only what it rebuilt)",
+        help="walk this directory instead of data_dir",
     )
     args = parser.parse_args()
 
@@ -146,10 +145,13 @@ def main() -> int:
     if args.data_dir:
         config["data_dir"] = args.data_dir
     base = data_root(config)
-    # tools/build_data.py leaves this marker while it swaps files in; a
-    # publish dir that carries it may mix two builds.
-    if (base / ".promotion-incomplete").exists():
-        print(f"{base} has .promotion-incomplete: a build was interrupted. Rebuild first.")
+    # tools/build_data.py leaves a .promotion-incomplete-<pid> marker while
+    # it replaces published files; a publish dir that carries one is mid-build
+    # or was interrupted, and may mix two builds.
+    markers = sorted(base.glob(".promotion-incomplete*"))
+    if markers:
+        print(f"{base} has {markers[0].name}: a build is running or was interrupted. "
+              "Wait for it, or rebuild.")
         return 1
 
     stale = unedited_sentinels(config)

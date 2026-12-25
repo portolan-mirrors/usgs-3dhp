@@ -1,0 +1,42 @@
+{
+ "version": 8,
+ "name": "3DHP catchments: catchment area",
+ "metadata": {
+  "portolan:collection": "catchments",
+  "description": "Fill by areasqkm."
+ },
+ "sources": {
+  "catchments": {
+   "type": "vector",
+   "url": "pmtiles://../catchments.pmtiles",
+   "attribution": "USGS 3D Hydrography Program (3DHP)"
+  }
+ },
+ "layers": [
+  {
+   "source": "catchments",
+   "source-layer": "catchments",
+   "id": "catchments-area",
+   "type": "fill",
+   "paint": {
+    "fill-color": [
+     "step",
+     [
+      "get",
+      "areasqkm"
+     ],
+     "#edf8fb",
+     0.05,
+     "#b3cde3",
+     0.2,
+     "#8c96c6",
+     0.5,
+     "#8856a7",
+     1,
+     "#810f7c"
+    ],
+    "fill-opacity": 0.85
+   }
+  }
+ ]
+}
