@@ -36,3 +36,6 @@ __pycache__/
 *.pyc
 .venv/
 .ruff_cache/
+tools/build_report.lock
+# roborev snapshots
+/.roborev/

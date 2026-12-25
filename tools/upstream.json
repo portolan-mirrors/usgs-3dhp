@@ -1,0 +1,53 @@
+{
+ "fiscal_year": "FY26",
+ "objects": {
+  "StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_Alaska_20260112/3dhp_all_Alaska_20260112_GPKG.jpg": {
+   "etag": "fcc8deab16f0e4c62e593a4fbc322f5d",
+   "last_modified": "2026-01-21T04:28:54.000Z",
+   "size": 115405
+  },
+  "StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_Alaska_20260112/3dhp_all_Alaska_20260112_GPKG.xml": {
+   "etag": "c733d20a51bc57e5fb0ea8b4e8ad8302",
+   "last_modified": "2026-01-21T04:28:54.000Z",
+   "size": 18611
+  },
+  "StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_Alaska_20260112/3dhp_all_Alaska_20260112_GPKG.zip": {
+   "etag": "e76805a707fc0ffc3dfd8e5d9ef45ec0-406",
+   "last_modified": "2026-01-21T04:28:54.000Z",
+   "size": 3399862311
+  },
+  "StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_Alaska_20260112/Read_Me_3DHP_Staged_Product_GDB_FY26_Q1_20260112.pdf": {
+   "etag": "a968a06dab651b4d96c8a46e7a83c6cc",
+   "last_modified": "2026-01-16T19:33:39.000Z",
+   "size": 386622
+  },
+  "StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/3dhp_all_CONUS_20260112_GPKG.jpg": {
+   "etag": "38b90868be30f042beb7210cbc968b35",
+   "last_modified": "2026-01-21T14:20:17.000Z",
+   "size": 307387
+  },
+  "StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/3dhp_all_CONUS_20260112_GPKG.xml": {
+   "etag": "1f995a4d741466ee576221a9868f1149",
+   "last_modified": "2026-01-21T14:20:17.000Z",
+   "size": 21990
+  },
+  "StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/3dhp_all_CONUS_20260112_GPKG.zip": {
+   "etag": "6881423a863685fddbec5548bc3548e9-2613",
+   "last_modified": "2026-01-21T14:20:18.000Z",
+   "size": 21912902433
+  },
+  "StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/Read_Me_3DHP_Staged_Product_GDB_FY26_Q1_20260112.pdf": {
+   "etag": "a968a06dab651b4d96c8a46e7a83c6cc",
+   "last_modified": "2026-01-16T19:35:01.000Z",
+   "size": 386622
+  }
+ },
+ "stamp": "20260112",
+ "wbd": {
+  "StagedProducts/Hydrography/WBD/National/GPKG/WBD_National_GPKG.zip": {
+   "etag": "8f4fe966a057fc7363534bc0ec785165-682",
+   "last_modified": "2026-09-02T03:00:05.000Z",
+   "size": 5719368819
+  }
+ }
+}
