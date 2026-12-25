@@ -69,7 +69,8 @@ one. To move to a new release: read its ReadMe for schema changes and update `to
 (`FISCAL_YEAR`, `PREVIOUS_RELEASE`, `EDITION`, `EDITION_TITLE`, `DOI`, `SCHEMA_DATE`,
 `SCHEMA_DATE_TEXT`, `PUBLISHED`, `STAMP`, `README_OBJECT`, and any new column), rebuild by hand,
 rerun the AGENTS.md queries, update the release named in the hand-written `catalog/**/AGENTS.md`
-(the FY26 title and the counts quoted from this release), then commit.
+and the repository `README.md` (the FY26 title, the DOI, the previous release and the counts quoted
+from this release), then commit.
 The new release replaces the old one at the same URLs; the previous fiscal year stays available
 from USGS under its own DOI.
 

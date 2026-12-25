@@ -3,7 +3,7 @@
 
     python3 tools/sync.py                 # report; exit 0 unchanged, 10 changed
     python3 tools/sync.py --json out.json # also write the findings as JSON
-    python3 tools/sync.py --write-state   # record the current listing (after a rebuild)
+    python3 tools/sync.py --write-state   # record the listing, right after tools/fetch.py
 
 One anonymous ListObjectsV2 request per prefix (HTTPS, no credentials) over
 s3://prd-tnm/StagedProducts/Hydrography/3DHP/Annual/GPKG/ (19 objects) and the
@@ -135,8 +135,10 @@ def report_md(found: dict) -> str:
         lines += ["The WBD national GeoPackage changed (the `huc2` and `huc12` columns may "
                   "move):", ""] + [f"- `{k}`" for k in found["wbd_changed"]] + [""]
     lines += ["A rebuild does not fit on a GitHub-hosted runner. Rebuild by hand: see "
-              "\"Rebuild by hand\" and \"A new fiscal year\" in AGENTS.md. Then run "
-              "`python3 tools/sync.py --write-state` and commit `tools/upstream.json`."]
+              "\"Rebuild by hand\" and \"A new fiscal year\" in AGENTS.md. Its steps run "
+              "`python3 tools/sync.py --write-state` right after `tools/fetch.py`, so "
+              "`tools/upstream.json` records the objects the rebuild used; commit it with "
+              "the rebuilt metadata."]
     return "\n".join(lines) + "\n"
 
 

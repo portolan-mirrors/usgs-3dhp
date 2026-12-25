@@ -290,7 +290,7 @@
   {
    "name": "flowpathid3dhp",
    "type": "string",
-   "description": "id3dhp of the aggregate catchment, set only on flowlines along the main path through that catchment. Null on every flowline in the FY26 release (checked in catalog/catchments/AGENTS.md)."
+   "description": "id3dhp of the aggregate catchment, set only on flowlines along the main path through that catchment. Null on every flowline in this release (checked in catalog/catchments/AGENTS.md)."
   },
   {
    "name": "streamlevel",

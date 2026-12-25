@@ -69,7 +69,7 @@ Every file has a `bbox` covering column, and rows are sorted on a Hilbert curve,
 | flowlines | `catchmentid3dhp` | catchments | `id3dhp` | Many flowlines to one catchment. Null where no catchment is loaded |
 | flowlines | `flowpathid3dhp` | catchments | `id3dhp` | Defined for the main path through the catchment, but null on every flowline in this release |
 | flowlines | `waterbodyid3dhp` | waterbodies | `id3dhp` | Waterbody connectors only |
-| flowlines | `dnhydrosequence` | flowlines | `hydrosequence` | The next flowline downstream; unique only within one `workunitid` |
+| flowlines | `dnhydrosequence` | flowlines | `hydrosequence` | The next flowline downstream; unique only within one network (one EDH `workunitid` plus its NHD connectors), so keep EDH work units apart but do not require equal `workunitid` |
 | any | `mainstemid` | any | `mainstemid` | A geoconnex.us mainstem URI, shared by every feature of one river |
 | any | `huc12` | WBD HUC12 | `huc12` | Added by this mirror from a point on each feature |
 

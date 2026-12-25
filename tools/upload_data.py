@@ -151,8 +151,9 @@ def main() -> int:
     markers = sorted(base.glob(".promotion-incomplete*"))
     if markers:
         print(f"{base} has {markers[0].name}: build process {markers[0].name.rsplit('-', 1)[-1]} "
-              "is running or was interrupted. Wait for it, or, if that process is gone, rebuild "
-              "the layers it was building (a full build_data.py run clears dead markers).")
+              "is running or was interrupted. Wait for it. If that process is gone, rebuild the "
+              f"layers it was building, then delete {markers[0]} (a full build_data.py run "
+              "clears dead markers itself).")
         return 1
 
     stale = unedited_sentinels(config)

@@ -30,7 +30,10 @@ The network attributes come from the flow network table that 3DHP derives for el
 
 Two facts about this release decide whether a network query works:
 
-1. **The attributes exist only on EDH flowlines.** On flowlines imported from NHD (`workunitid = 'NHD'`) the network attributes are null, apart from 10 connector flowlines on the rivers of EDH work units (the Juniata, Holston, Koyukuk and some of its tributaries). Those carry the numbering of the EDH network they sit on; on the Juniata, the connector `288F1S` is that network's terminal flowline (`hydrosequence` 1). Not every EDH work unit has the attributes either: Alaska work unit `19050401` has none. Select network flowlines with `hydrosequence IS NOT NULL`, not with `workunitid`. The ReadMe says NHDPlus HR value-added attributes were loaded into 3DHP ([publication](https://doi.org/10.5066/p94h0dag)), but this staged product does not carry them. Count what you have before you trace:
+1. **The attributes exist only on EDH flowlines.** On flowlines imported from NHD (`workunitid = 'NHD'`) the network attributes are null, apart from 10 connector flowlines on the rivers of EDH work units (the Juniata, Holston, Koyukuk and some of its tributaries). Those carry the numbering of the EDH network they sit on; on the Juniata, the connector `288F1S` is that network's terminal flowline (`hydrosequence` 1). Not every EDH work unit has the attributes either: Alaska work unit `19050401` has none. Select network flowlines with `hydrosequence IS NOT NULL`, not with `workunitid`.
+
+<!-- claim: Alaska work unit 19050401 has no network attributes. SELECT id3dhp FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/alaska/alaska.parquet') WHERE workunitid = '19050401' AND hydrosequence IS NOT NULL -->
+<!-- claim: the Juniata connector 288F1S is an NHD flowline and the terminal flowline (hydrosequence 1, dnhydrosequence 0) of its network. SELECT id3dhp FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/conus-huc2-02/conus-huc2-02.parquet') WHERE id3dhp = '288F1S' AND NOT (workunitid = 'NHD' AND hydrosequence = 1 AND dnhydrosequence = 0) --> The ReadMe says NHDPlus HR value-added attributes were loaded into 3DHP ([publication](https://doi.org/10.5066/p94h0dag)), but this staged product does not carry them. Count what you have before you trace:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -107,7 +110,7 @@ A downstream trace follows `dnhydrosequence` the other way (`JOIN down ON wu.hyd
 
 ## Other quirks
 
-- **Geometry.** The source is XYZM. The geometry keeps X, Y and Z; `m_start` and `m_end` keep the M of the first and last vertex. On NHD flowlines M is the legacy NHD reach measure and Z is mostly 0 (in Alaska, 449,629 of the 3,241,007 NHD flowlines have Z); on EDH flowlines Z is the 3DEP-derived elevation and M is 0. The ReadMe defines `flowdirection` 1 as "Flow direction is in digitized direction, and z-values on vertices flow downslope".
+- **Geometry.** The source is XYZM. The geometry keeps X, Y and Z; `m_start` and `m_end` keep the M of the first and last vertex. On NHD flowlines M is the legacy NHD reach measure and Z is mostly 0, though some Alaska NHD flowlines carry Z; on EDH flowlines Z is the 3DEP-derived elevation and M is 0. The ReadMe defines `flowdirection` 1 as "Flow direction is in digitized direction, and z-values on vertices flow downslope".
 - **Waterbody connectors** (`featuretype` 5) are abstract paths through a waterbody, not mapped channels. Drop them, and the other connector types 4, 6 and 7, when you measure channel length.
 - **`lengthkm` is the USGS length.** `ST_Length(geometry) / 1000` (2D length in the file's CRS) agrees with it within 10 m on all but 13 of the 3,278,591 Alaska flowlines; the largest gap is 2.6 km.
   <!-- claim: at most 13 Alaska flowlines differ from ST_Length by more than 10 m. SELECT n FROM (SELECT count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/alaska/alaska.parquet') WHERE abs(ST_Length(geometry) / 1000 - lengthkm) > 0.01) WHERE n > 13 -->

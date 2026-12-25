@@ -42,7 +42,7 @@ GROUP BY ALL;
 
 - **Area.** `areasqkm` is the USGS value; `shape_Area` is the source geodatabase's area in square metres of the source CRS. Both CRSs are equal-area, so `ST_Area(geometry) / 1e6` agrees with `areasqkm` within 1% (plus 0.001 km²) on every Alaska waterbody.
   <!-- claim: ST_Area and areasqkm agree to 1% on every Alaska waterbody. SELECT id3dhp FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/alaska/alaska.parquet') WHERE abs(ST_Area(geometry) / 1e6 - areasqkm) > 0.01 * areasqkm + 0.001 -->
-- **Z.** The geometry is XYZ. Z is 0 on the NHD-sourced polygons of CONUS (`workunitid = 'NHD'`); in Alaska 15,619 of the 945,587 NHD polygons carry Z.
+- **Z.** The geometry is XYZ. Z is 0 on the NHD-sourced polygons (`workunitid = 'NHD'`) of HUC2 01, the file checked below; elsewhere, and in Alaska especially, some NHD features carry Z, so count them with the query in the [catalog guide](../AGENTS.md#two-regions-two-crss) before you rely on it.
   <!-- claim: no NHD-sourced waterbody in HUC2 01 has a non-zero Z. SELECT id3dhp FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/conus-huc2-01/conus-huc2-01.parquet') WHERE workunitid = 'NHD' AND ST_ZMax(geometry) <> 0 -->
 - **Rivers as polygons.** Type 1 polygons are the banks of wide rivers. The flow network runs through them as waterbody connector flowlines; use [flowlines](../flowlines/AGENTS.md) for lengths and topology.
 - **Tiles.** [waterbodies.pmtiles](https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/waterbodies.pmtiles) brings each polygon in at a zoom set by its area, so the smallest ponds appear only from zoom 10.

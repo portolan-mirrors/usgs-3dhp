@@ -225,7 +225,7 @@ C = {
     "catchmentid3dhp": "id3dhp of the aggregate catchment this flowline drains to (join to "
                        "catchments.id3dhp). Null where no catchment has been loaded.",
     "flowpathid3dhp": "id3dhp of the aggregate catchment, set only on flowlines along the "
-                      "main path through that catchment. Null on every flowline in the FY26 "
+                      "main path through that catchment. Null on every flowline in this "
                       "release (checked in catalog/catchments/AGENTS.md).",
     "streamlevel": "Numeric code that traces main paths of water flow upstream through the "
                    "drainage network.",
