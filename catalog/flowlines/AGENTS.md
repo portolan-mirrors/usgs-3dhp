@@ -33,7 +33,9 @@ Two facts about this release decide whether a network query works:
 1. **The attributes exist only on EDH flowlines.** On flowlines imported from NHD (`workunitid = 'NHD'`) the network attributes are null, apart from 10 connector flowlines on the rivers of EDH work units (the Juniata, Holston, Koyukuk and some of its tributaries). Those carry the numbering of the EDH network they sit on; on the Juniata, the connector `288F1S` is that network's terminal flowline (`hydrosequence` 1). Not every EDH work unit has the attributes either: Alaska work unit `19050401` has none. Select network flowlines with `hydrosequence IS NOT NULL`, not with `workunitid`.
 
 <!-- claim: Alaska work unit 19050401 has no network attributes. SELECT id3dhp FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/alaska/alaska.parquet') WHERE workunitid = '19050401' AND hydrosequence IS NOT NULL -->
-<!-- claim: the Juniata connector 288F1S is an NHD flowline and the terminal flowline (hydrosequence 1, dnhydrosequence 0) of its network. SELECT id3dhp FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/conus-huc2-02/conus-huc2-02.parquet') WHERE id3dhp = '288F1S' AND NOT (workunitid = 'NHD' AND hydrosequence = 1 AND dnhydrosequence = 0) --> The ReadMe says NHDPlus HR value-added attributes were loaded into 3DHP ([publication](https://doi.org/10.5066/p94h0dag)), but this staged product does not carry them. Count what you have before you trace:
+<!-- claim: the Juniata connector 288F1S is an NHD flowline and the terminal flowline (hydrosequence 1, dnhydrosequence 0) of its network. SELECT n FROM (SELECT count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/conus-huc2-02/conus-huc2-02.parquet') WHERE id3dhp = '288F1S' AND workunitid = 'NHD' AND hydrosequence = 1 AND dnhydrosequence = 0) WHERE n <> 1 -->
+
+The ReadMe says NHDPlus HR value-added attributes were loaded into 3DHP ([publication](https://doi.org/10.5066/p94h0dag)), but this staged product does not carry them. Count what you have before you trace:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
