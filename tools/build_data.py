@@ -2,7 +2,11 @@
 """Build the GeoParquet and PMTiles of the mirror from the USGS GeoPackages.
 
     python3 tools/build_data.py --work ../usgs-3dhp-work [--only conus/flowlines ...]
-                                [--skip-tiles] [--memory 30GB] [--threads 32]
+                                [--tiles [LAYER ...]] [--memory 30GB] [--threads 32]
+
+With no --only and no --tiles it builds every layer, then tiles every layer.
+--only builds the named region/layer pairs and tiles nothing; --tiles alone
+tiles the named layers from the built files and builds nothing.
 
 Reads <work>/gpkg/3dhp_all_<Region>_<stamp>_GPKG.gpkg (tools/fetch.py unzips
 them) and <work>/raw/wbd_hu12.parquet (tools/fetch.py, from the WBD national
@@ -21,9 +25,10 @@ Per layer:
    kept) once; the row count must equal the layer's feature count (ogrinfo).
 2. HUC. A point on each feature (ST_PointOnSurface of its 2D geometry) is
    joined to the WBD HUC12 polygons, reprojected to the layer CRS. A point in
-   no HUC12 polygon (offshore, or beyond the WBD edge) takes the HUC12 whose
-   interior point is nearest, and huc12 is left null; huc2 is then that
-   HUC12's region. The counts of both cases are in the report.
+   no HUC12 polygon (offshore, or beyond the WBD edge) leaves huc12 null and
+   takes huc2 from the nearest HUC12 polygon within 25 km, or, farther out,
+   from the HUC12 whose interior point is nearest. The counts of these cases
+   are in the report.
 3. Write. Every source column except the GeoPackage fid, in source order, then
    m_start/m_end (flowlines: the M of the first and last vertex; GeoParquet has
    no M), huc2, huc12, geometry (XYZ, source CRS) and a bbox covering column.
@@ -335,8 +340,10 @@ def build_layer(con, work: Path, region: str, slug: str, report: dict) -> None:
 
 # ------------------------------------------------------------------ tiles
 
-FLOWLINE_MINZOOM = """CASE WHEN m.km >= 1000 THEN 2 WHEN m.km >= 300 THEN 5 WHEN m.km >= 100 THEN 6
-    WHEN m.km >= 30 THEN 7 WHEN m.km >= 10 THEN 8 WHEN m.km >= 3 THEN 9 ELSE 10 END"""
+FLOWLINE_MINZOOM = """CASE WHEN coalesce(m.km, f.lengthkm) >= 1000 THEN 2
+    WHEN coalesce(m.km, f.lengthkm) >= 300 THEN 5 WHEN coalesce(m.km, f.lengthkm) >= 100 THEN 6
+    WHEN coalesce(m.km, f.lengthkm) >= 30 THEN 7 WHEN coalesce(m.km, f.lengthkm) >= 10 THEN 8
+    WHEN coalesce(m.km, f.lengthkm) >= 3 THEN 9 ELSE 10 END"""
 WATERBODY_MINZOOM = """CASE WHEN featuretype = 4 OR areasqkm >= 100 THEN 2 WHEN areasqkm >= 10 THEN 5
     WHEN areasqkm >= 1 THEN 7 WHEN areasqkm >= 0.1 THEN 9 ELSE 10 END"""
 
@@ -377,9 +384,9 @@ def tiles(con, work: Path, slug: str, report: dict) -> None:
         geom = f"ST_Transform(ST_Force2D(geometry), 'EPSG:{epsg}', 'EPSG:4326') AS geometry"
         if slug == "flowlines":
             sel = f"""SELECT f.id3dhp, f.featuretype, f.gnisidlabel, f.streamorder, f.workunitid,
-                             f.onsurface, round(m.km, 1) AS mainstem_km, {FLOWLINE_MINZOOM} AS minzoom,
+                             f.onsurface, round(coalesce(m.km, f.lengthkm), 1) AS mainstem_km, {FLOWLINE_MINZOOM} AS minzoom,
                              {geom.replace('(geometry)', '(f.geometry)')}
-                      FROM {src} f JOIN ms m USING (mainstemid)"""
+                      FROM {src} f LEFT JOIN ms m USING (mainstemid)"""
         elif slug == "waterbodies":
             sel = f"""SELECT id3dhp, featuretype, featuretypelabel, gnisidlabel,
                              round(areasqkm, 4) AS areasqkm, workunitid,
@@ -397,6 +404,9 @@ def tiles(con, work: Path, slug: str, report: dict) -> None:
         con.execute(f"""COPY ({sel}) TO {lit(str(fgb))}
                         (FORMAT gdal, DRIVER 'FlatGeobuf', SRS 'EPSG:4326',
                          LAYER_CREATION_OPTIONS 'SPATIAL_INDEX=NO')""")
+        n_in = con.execute(f"SELECT count(*) FROM {src}").fetchone()[0]
+        n_fgb = con.execute(f"SELECT count(*) FROM ST_Read({lit(str(fgb))})").fetchone()[0]
+        check(n_fgb == n_in, f"tiles {slug} {region}: {n_fgb} features to tile, {n_in} built")
         fgbs.append(fgb)
     dest = work / "publish" / slug / f"{slug}.pmtiles"
     log(f"tiles {slug}: tippecanoe")
@@ -452,15 +462,16 @@ def main() -> int:
         for region in hydro.REGIONS:
             n = feature_count(gpkg_path(work, region), e)
             check(n == 0, f"{e} in {region} now has {n} features: add it to hydro.LAYERS")
-    if args.only is None:
+    everything = args.only is None and args.tiles is None
+    if everything:
         jobs = [(r, s) for r in hydro.REGIONS for s in hydro.LAYERS]
     else:
-        jobs = [tuple(j.split("/")) for j in args.only]
+        jobs = [tuple(j.split("/")) for j in args.only or []]
     for region, slug in jobs:
         check(region in hydro.REGIONS and slug in hydro.LAYERS, f"unknown {region}/{slug}")
         build_layer(con, work, region, slug, report)
         save_report(report, [(region, slug)])
-    tile = args.tiles if args.tiles is not None else (list(hydro.LAYERS) if args.only is None else [])
+    tile = list(hydro.LAYERS) if everything else (args.tiles or [])
     report = json.loads(REPORT.read_text())
     for slug in tile:
         tiles(con, work, slug, report)

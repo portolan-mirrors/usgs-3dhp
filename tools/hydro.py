@@ -44,8 +44,7 @@ USE_CONSTRAINT = (
     "longer represent actual surface conditions. Users should not use this data for critical "
     "applications without a full awareness of its limitations. Acknowledgment of the U.S. "
     "Geological Survey would be appreciated for products derived from these data")
-ATTRIBUTION = ("U.S. Geological Survey, 3D Hydrography Program (3DHP) 2025 Staged Product "
-               f"(FY26 Release), {DOI_URL}")
+ATTRIBUTION = f"U.S. Geological Survey, {EDITION_TITLE}, {DOI_URL}"
 
 REPO = "https://github.com/portolan-mirrors/usgs-3dhp"
 HOSTING = "https://source.coop/portolan-mirrors/usgs-3dhp"
@@ -69,11 +68,11 @@ def release_file(region: str, suffix: str) -> str:
 
 
 README_OBJECT = "Read_Me_3DHP_Staged_Product_GDB_FY26_Q1_20260112.pdf"
-README_URL = f"{HTTPS}/{GPKG_PREFIX}3dhp_all_GPKG_FY26_CONUS_20260112/{README_OBJECT}"
 
 # ------------------------------------------------------------------ regions
 
 REGION_FILE = {"conus": "CONUS", "alaska": "Alaska"}
+README_URL = f"{HTTPS}/{release_dir('conus')}{README_OBJECT}"
 REGIONS = {
     "conus": {
         "title": "Conterminous United States",
@@ -269,8 +268,12 @@ C = {
     "huc2": "Added by this mirror. The two-digit hydrologic region (WBD HUC2) that contains "
             "a point on the feature (ST_PointOnSurface), from the Watershed Boundary Dataset "
             "national GeoPackage. Also the partition key of the partitioned collections.",
-    "huc4": "Added by this mirror. The four-digit hydrologic subregion (WBD HUC4) that "
-            "contains the same point.",
+    "huc12": "Added by this mirror. The twelve-digit WBD subwatershed (HUC12) that contains "
+             "a point on the feature (ST_PointOnSurface). Null when the point falls in no "
+             "HUC12 polygon; huc2 then comes from the nearest one.",
+    # featuretype descriptions are built per layer from the code lists below
+    "featuretype": "Feature type code; see the code list of the layer.",
+    "featuretypelabel": "Text of the featuretype code.",
     "geometry": "Geometry in the source CRS (see proj:code), with the source Z values in "
                 "metres (NAVD88). Z is 0 on NHD-sourced features, which carry no elevation; "
                 "on EDH features it is the 3DEP-derived elevation.",
