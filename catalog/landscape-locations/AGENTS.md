@@ -40,7 +40,8 @@ ORDER BY km;
 ## Quirks
 
 - **Waterbody outlets carry no waterbody id.** Find the waterbody by geometry: the outlet lies on its edge, so test `ST_DWithin(outlet, waterbody, 1)` in one CRS.
-- **Z is 0** on the NHD-sourced points (`workunitid = 'NHD'`).
+- **Z is 0** on the NHD-sourced points (`workunitid = 'NHD'`) and is the elevation on the EDH points.
+  <!-- claim: every NHD-sourced landscape point in Alaska has Z 0. SELECT id3dhp FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/landscape-locations/alaska/alaska.parquet') WHERE workunitid = 'NHD' AND ST_Z(geometry) <> 0 -->
 - Two files: item `conus` (EPSG:6350) and item `alaska` (EPSG:3338).
 
 ## Related collections

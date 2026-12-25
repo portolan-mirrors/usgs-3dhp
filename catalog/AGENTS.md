@@ -33,7 +33,17 @@ WHERE featuretypelabel = 'Spring'
 LIMIT 3;
 ```
 
-The geometry is XYZ. The Z values are metres (NAVD88, FGDC metadata). They are 0 on features imported from NHD, which carry no elevation. The PMTiles are in Web Mercator, as every tileset is.
+The geometry is XYZ. The Z values are metres (NAVD88, FGDC metadata). On EDH features Z is the 3DEP-derived elevation. On features imported from NHD it is mostly 0, but not always; count before you read elevations:
+
+```sql
+INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+SELECT workunitid = 'NHD' AS from_nhd, featuretypelabel, count(*) AS points,
+       count(*) FILTER (ST_Z(geometry) <> 0) AS with_z
+FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/reachcode-locations/alaska/alaska.parquet')
+GROUP BY ALL ORDER BY ALL;
+```
+
+The PMTiles are in Web Mercator, as every tileset is.
 
 ## Reading several partitions
 
@@ -67,13 +77,13 @@ Every file has a `bbox` covering column, and rows are sorted on a Hilbert curve,
 
 ## Quirks that produce silently wrong answers
 
-- **Most flowlines have no network attributes.** `hydrosequence`, `levelpath`, `streamorder`, `pathlength`, `arbolatesum` and the other derivatives are filled only on flowlines loaded from Elevation-Derived Hydrography (EDH, `workunitid` other than `NHD`). On NHD-sourced flowlines they are null in this release. See [flowlines/AGENTS.md](flowlines/AGENTS.md#network-topology).
-- **`hydrosequence` repeats across work units.** The ReadMe calls it "Nationally unique", but in this release it is unique only within one `workunitid`. Always filter or join on `workunitid` too.
+- **Most flowlines have no network attributes.** `hydrosequence`, `levelpath`, `streamorder`, `pathlength`, `arbolatesum` and the other derivatives are filled on part of the flowlines loaded from Elevation-Derived Hydrography (EDH, `workunitid` other than `NHD`) and on 10 NHD connectors inside those networks; everywhere else they are null in this release. Filter on `hydrosequence IS NOT NULL`. See [flowlines/AGENTS.md](flowlines/AGENTS.md#network-topology).
+- **`hydrosequence` repeats across work units.** The ReadMe calls it "Nationally unique", but in this release it is unique only within one network (one EDH `workunitid` and its NHD connectors). Never join two networks on it.
   <!-- claim: the Pennsylvania work unit and the Alaska work units reuse hydrosequence values (the query returns a row only if they share none). SELECT 'no repeat' FROM (SELECT count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/conus-huc2-02/conus-huc2-02.parquet') a JOIN read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/alaska/alaska.parquet') b USING (hydrosequence)) WHERE n = 0 -->
 - **`mainstemid` has two URI prefixes**: `https://geoconnex.us/ref/mainstems/` and `https://geoconnex.us/usgs/mainstems/`. Compare whole values, not the numeric tail.
   <!-- claim: mainstemid uses only these two prefixes. SELECT mainstemid FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/alaska/alaska.parquet') WHERE mainstemid NOT LIKE 'https://geoconnex.us/ref/mainstems/%' AND mainstemid NOT LIKE 'https://geoconnex.us/usgs/mainstems/%' -->
 - **`featuretype` codes mean different things in different layers.** Flowline code 3 is Drainageway, waterbody code 3 is Lake, and hydrolocation code 3 is Waterbody Outlet. Use `featuretypelabel` or the code list in each collection's `table:columns`.
-- **Z is 0 on NHD features**, not sea level. Filter `workunitid <> 'NHD'` before you read elevations.
+- **Z of 0 means no elevation**, not sea level. It is the usual value on NHD features; drop zeros before you read elevations.
 - **Flowline M values** are not in the GeoParquet geometry (GeoParquet has no M); the first and last vertex M are in `m_start` and `m_end`.
 
 ## Provenance and currency

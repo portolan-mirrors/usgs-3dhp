@@ -39,7 +39,7 @@ GROUP BY ALL ORDER BY flowline_km DESC LIMIT 5;
 
 <!-- claim: every catchment id that a CONUS flowline names exists in the CONUS catchments. SELECT DISTINCT f.catchmentid3dhp FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/conus-huc2-02/conus-huc2-02.parquet') f WHERE f.catchmentid3dhp IS NOT NULL AND f.catchmentid3dhp NOT IN (SELECT id3dhp FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/catchments/conus/conus.parquet')) -->
 
-<!-- claim: flowpathid3dhp is null on every flowline. SELECT id3dhp FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/alaska/alaska.parquet') WHERE flowpathid3dhp IS NOT NULL -->
+<!-- claim: flowpathid3dhp is null on every flowline of the files that hold the EDH work units. SELECT id3dhp FROM read_parquet(['https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/alaska/alaska.parquet', 'https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/conus-huc2-02/conus-huc2-02.parquet', 'https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/conus-huc2-06/conus-huc2-06.parquet']) WHERE flowpathid3dhp IS NOT NULL -->
 
 ## Quirks
 

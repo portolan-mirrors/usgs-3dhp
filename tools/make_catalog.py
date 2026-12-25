@@ -46,11 +46,11 @@ EXT = {
 PARQUET = "application/vnd.apache.parquet"
 PMTILES = "application/vnd.pmtiles"
 STYLE = "application/vnd.mapbox.style+json"
-ROOT_TITLE = "USGS 3D Hydrography Program (3DHP), FY26 annual release"
+ROOT_TITLE = f"USGS 3D Hydrography Program (3DHP), {hydro.FISCAL_YEAR} annual release"
 TYPE_NAMES = {"INTEGER": "int32", "BIGINT": "int64", "SMALLINT": "int16", "DOUBLE": "float64",
               "VARCHAR": "string", "BOOLEAN": "boolean", "DATE": "date",
               "TIMESTAMP WITH TIME ZONE": "datetime", "TIMESTAMP": "datetime", "BLOB": "binary"}
-CITATION = (f"U.S. Geological Survey, 2026, {hydro.EDITION_TITLE}: U.S. Geological Survey, "
+CITATION = (f"U.S. Geological Survey, {hydro.PUBLISHED[:4]}, {hydro.EDITION_TITLE}: U.S. Geological Survey, "
             f"{hydro.DOI_URL}")
 TILE_ATTRIBUTION = "USGS 3D Hydrography Program (3DHP)"
 
@@ -629,8 +629,9 @@ def collection_readme(slug: str, coll: dict, rep: dict, items: list[dict], style
         n = sum(rep[r][slug]["profile"]["with_hydrosequence"] for r in hydro.REGIONS)
         extra = (f"\n- Only {n:,} of the {coll['table:row_count']:,} flowlines carry the network "
                  "attributes (hydrosequence, levelpath, streamorder, pathlength, arbolatesum and "
-                 "the rest): those loaded from Elevation-Derived Hydrography. NHD-sourced "
-                 "flowlines have them null in this release. See [AGENTS.md](AGENTS.md#network-topology).")
+                 "the rest): part of the flowlines loaded from Elevation-Derived Hydrography, "
+                 "plus a few NHD connectors inside those areas. Filter on `hydrosequence IS NOT "
+                 "NULL`, not on `workunitid`. See [AGENTS.md](AGENTS.md#network-topology).")
     return f"""# {coll['title']}
 
 {nav_markdown(f'{slug}/collection.json')}
@@ -641,7 +642,7 @@ def collection_readme(slug: str, coll: dict, rep: dict, items: list[dict], style
 
 {hydro.LAYER_DESCRIPTIONS[slug]}
 
-The USGS describes 3DHP as "an integrated, National, 3D-enabled hydrologic dataset derived from the USGS 3D Elevation Program (3DEP) data. For areas where Elevation-derived Hydrography (EDH) has not yet been collected, 3DHP data is supplemented by hydrographic vector data from the (retired) USGS National Hydrography Dataset (NHD)" ([ReadMe]({hydro.README_URL})). This collection is the {hydro.FISCAL_YEAR} annual staged product ({hydro.EDITION}, [doi:{hydro.DOI}]({hydro.DOI_URL})), which "represents the 3DHP dataset and the schema as of September 30, 2025".
+The USGS describes 3DHP as "an integrated, National, 3D-enabled hydrologic dataset derived from the USGS 3D Elevation Program (3DEP) data. For areas where Elevation-derived Hydrography (EDH) has not yet been collected, 3DHP data is supplemented by hydrographic vector data from the (retired) USGS National Hydrography Dataset (NHD)" ([ReadMe]({hydro.README_URL})). This collection is the {hydro.FISCAL_YEAR} annual staged product ({hydro.EDITION}, [doi:{hydro.DOI}]({hydro.DOI_URL})), which "represents the 3DHP dataset and the schema as of {hydro.SCHEMA_DATE_TEXT}".
 
 - {counts[0]}.
 - {counts[1]}.{extra}
@@ -717,9 +718,9 @@ Feature counts come from `table:row_count` and are regenerated at every build.
 
 ## The release
 
-- Edition: {hydro.EDITION_TITLE}, FGDC edition "{hydro.EDITION}", published {hydro.PUBLISHED}; it "represents the 3DHP dataset and the schema as of September 30, 2025". DOI: [{hydro.DOI}]({hydro.DOI_URL}).
+- Edition: {hydro.EDITION_TITLE}, FGDC edition "{hydro.EDITION}", published {hydro.PUBLISHED}; it "represents the 3DHP dataset and the schema as of {hydro.SCHEMA_DATE_TEXT}". DOI: [{hydro.DOI}]({hydro.DOI_URL}).
 - Source: the GeoPackage folder of the annual staged products, `s3://{hydro.BUCKET}/{hydro.GPKG_PREFIX}` ([HTTPS listing]({hydro.HTTPS}/?prefix={hydro.GPKG_PREFIX}&list-type=2)).
-- Not mirrored: the `hydro_3dhp_all_drainagearea` layer, which has no features in either GeoPackage; the earlier FY25 release; NHDPlus HR, which USGS no longer updates ([NHDPlus HR]({hydro.NHDPLUS_HR_PAGE})).
+- Not mirrored: the `hydro_3dhp_all_drainagearea` layer, which has no features in either GeoPackage; the earlier {hydro.PREVIOUS_RELEASE} release; NHDPlus HR, which USGS no longer updates ([NHDPlus HR]({hydro.NHDPLUS_HR_PAGE})).
 
 ## How this mirror stays current
 

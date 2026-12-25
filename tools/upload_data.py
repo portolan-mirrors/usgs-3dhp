@@ -150,8 +150,9 @@ def main() -> int:
     # or was interrupted, and may mix two builds.
     markers = sorted(base.glob(".promotion-incomplete*"))
     if markers:
-        print(f"{base} has {markers[0].name}: a build is running or was interrupted. "
-              "Wait for it, or rebuild.")
+        print(f"{base} has {markers[0].name}: build process {markers[0].name.rsplit('-', 1)[-1]} "
+              "is running or was interrupted. Wait for it, or, if that process is gone, rebuild "
+              "the layers it was building (a full build_data.py run clears dead markers).")
         return 1
 
     stale = unedited_sentinels(config)

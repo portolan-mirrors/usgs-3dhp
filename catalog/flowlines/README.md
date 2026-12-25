@@ -12,7 +12,7 @@ The USGS describes 3DHP as "an integrated, National, 3D-enabled hydrologic datas
 
 - Conterminous United States: 24,575,558 features, 24,499,506 of them imported from NHD (`workunitid = 'NHD'`).
 - Alaska: 3,278,591 features, 3,241,007 of them imported from NHD (`workunitid = 'NHD'`).
-- Only 91,006 of the 27,854,149 flowlines carry the network attributes (hydrosequence, levelpath, streamorder, pathlength, arbolatesum and the rest): those loaded from Elevation-Derived Hydrography. NHD-sourced flowlines have them null in this release. See [AGENTS.md](AGENTS.md#network-topology).
+- Only 91,006 of the 27,854,149 flowlines carry the network attributes (hydrosequence, levelpath, streamorder, pathlength, arbolatesum and the rest): part of the flowlines loaded from Elevation-Derived Hydrography, plus a few NHD connectors inside those areas. Filter on `hydrosequence IS NOT NULL`, not on `workunitid`. See [AGENTS.md](AGENTS.md#network-topology).
 
 ## Files
 

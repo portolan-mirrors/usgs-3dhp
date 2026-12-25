@@ -475,14 +475,16 @@ def main() -> int:
     else:
         jobs = [tuple(j.split("/")) for j in args.only or []]
     tile = list(hydro.LAYERS) if everything else (args.tiles or [])
+    for region, slug in jobs:
+        check(region in hydro.REGIONS and slug in hydro.LAYERS, f"unknown {region}/{slug}")
     # One per run, present while it replaces published files one by one;
-    # tools/upload_data.py refuses a publish dir that carries it.
+    # tools/upload_data.py refuses a publish dir that carries it. A full
+    # build also clears the markers of runs that are no longer alive.
     marker = work / "publish" / f".promotion-incomplete-{os.getpid()}"
     if jobs or tile:
         marker.parent.mkdir(parents=True, exist_ok=True)
         marker.touch()
     for region, slug in jobs:
-        check(region in hydro.REGIONS and slug in hydro.LAYERS, f"unknown {region}/{slug}")
         build_layer(con, work, region, slug, report)
         save_report(report, [(region, slug)])
     edition = report["edition"]
@@ -492,6 +494,12 @@ def main() -> int:
         tiles(con, work, slug, report)
         save_report(report, [("tiles", slug)])
     marker.unlink(missing_ok=True)
+    if everything:
+        for stale in marker.parent.glob(".promotion-incomplete-*"):
+            pid = stale.name.rsplit("-", 1)[-1]
+            if not (pid.isdigit() and Path(f"/proc/{pid}").exists()):
+                log(f"removing {stale.name}: that build is no longer running")
+                stale.unlink(missing_ok=True)
     log("done")
     return 0
 

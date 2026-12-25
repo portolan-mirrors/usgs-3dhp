@@ -46,11 +46,11 @@ npm install --global stac-node-validator@2.0.0
 # PATH, and a chiitiler server for thumbnails (see tools/thumbnail.py)
 export PATH="$PWD/.venv/bin:$PATH"
 python tools/fetch.py --work ../usgs-3dhp-work
+python tools/sync.py --write-state     # record the listing of what was fetched; make_catalog reads it
 python tools/build_data.py --work ../usgs-3dhp-work          # all layers, then all tiles
 python tools/make_catalog.py --data-dir ../usgs-3dhp-work/publish --src-dir ../usgs-3dhp-work/src
 python tools/thumbnail.py --data-dir ../usgs-3dhp-work/publish   # chiitiler running
 python tools/make_catalog.py --data-dir ../usgs-3dhp-work/publish
-python tools/sync.py --write-state
 CI_LIGHT=1 python tests/run_all.py
 LAYOUT_DATA_DIR=../usgs-3dhp-work/publish python tests/test_layout.py
 QUERY_DATA_DIR=../usgs-3dhp-work/publish python tests/test_queries.py
@@ -66,8 +66,10 @@ upload every PMTiles file it wrote with `--force`.
 The weekly `.github/workflows/sync.yml` opens the issue "Upstream 3DHP release changed" when USGS
 posts a new `3dhp_all_GPKG_<FY>_<Region>_<YYYYMMDD>/` folder or changes an object of the mirrored
 one. To move to a new release: read its ReadMe for schema changes and update `tools/hydro.py`
-(`FISCAL_YEAR`, `EDITION`, `EDITION_TITLE`, `DOI`, `SCHEMA_DATE`, `PUBLISHED`, `STAMP`,
-`README_OBJECT`, and any new column), rebuild by hand, rerun the AGENTS.md queries, then commit.
+(`FISCAL_YEAR`, `PREVIOUS_RELEASE`, `EDITION`, `EDITION_TITLE`, `DOI`, `SCHEMA_DATE`,
+`SCHEMA_DATE_TEXT`, `PUBLISHED`, `STAMP`, `README_OBJECT`, and any new column), rebuild by hand,
+rerun the AGENTS.md queries, update the release named in the hand-written `catalog/**/AGENTS.md`
+(the FY26 title and the counts quoted from this release), then commit.
 The new release replaces the old one at the same URLs; the previous fiscal year stays available
 from USGS under its own DOI.
 

@@ -1,6 +1,6 @@
 # AGENTS.md: 3DHP reach code and external connection hydrolocations
 
-Points from GeoPackage layer `hydro_3dhp_all_rc_team`: the two ends of every legacy NHD reach code kept in 3DHP, and the places where a stream leaves USGS stewardship. Same schema as the other hydrolocation layers (USGS [ReadMe](https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/Read_Me_3DHP_Staged_Product_GDB_FY26_Q1_20260112.pdf), table 1).
+Points from GeoPackage layer `hydro_3dhp_all_rc_team`: the two ends of the reach codes kept in 3DHP, and the places where a stream leaves USGS stewardship. Same schema as the other hydrolocation layers (USGS [ReadMe](https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/Read_Me_3DHP_Staged_Product_GDB_FY26_Q1_20260112.pdf), table 1).
 
 ## Feature types
 
@@ -42,8 +42,8 @@ The box is in EPSG:6350 metres, around Washington, DC.
 
 ## Quirks
 
-- **Z is 0**: the reach code points come from NHD, which has no elevations.
-- **External connections** are the only type that also appears outside NHD areas.
+- **Not only NHD.** Most points are NHD (`workunitid = 'NHD'`), but Reachcode Start and End points also occur in the EDH work units, although the ReadMe says they are "Only available on legacy NHD features", and External Connections occur in both. The Z query in the [catalog guide](../AGENTS.md#two-regions-two-crss) counts them by source in Alaska.
+- **Z** is mostly 0 on NHD points, but in Alaska many NHD points carry Z; test `ST_Z(geometry) <> 0` before you read it.
 - **Tiles.** [reachcode-locations.pmtiles](https://data.source.coop/portolan-mirrors/usgs-3dhp/reachcode-locations/reachcode-locations.pmtiles) drops the densest points at low zooms; every point is present at zoom 12.
 
 ## Related collections

@@ -100,7 +100,7 @@
     "collection-mirror"
    ],
    "file:size": 20134,
-   "file:checksum": "1220cb3394f904bfbea831d60d56b6a4caae0e206dc184482a78f8b801d3ab1e76b4"
+   "file:checksum": "1220b05669f6434768783318ace67890750ba0cf5d273e308caa5479d689355275ba"
   },
   "pmtiles": {
    "href": "./flowlines.pmtiles",
@@ -410,7 +410,7 @@
   {
    "name": "geometry",
    "type": "binary",
-   "description": "Geometry in the source CRS (see proj:code), with the source Z values in metres (NAVD88). Z is 0 on NHD-sourced features, which carry no elevation; on EDH features it is the 3DEP-derived elevation."
+   "description": "Geometry in the source CRS (see proj:code), with the source Z values in metres (NAVD88). On EDH features Z is the 3DEP-derived elevation; on NHD-sourced features it is mostly 0, but some Alaska NHD features carry Z."
   },
   {
    "name": "bbox",

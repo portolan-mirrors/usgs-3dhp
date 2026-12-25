@@ -17,6 +17,9 @@ EDITION_TITLE = "3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release
 DOI = "10.5066/P137YZUK"
 DOI_URL = f"https://doi.org/{DOI}"
 SCHEMA_DATE = "2025-09-30"  # "the 3DHP dataset and the schema as of September 30, 2025"
+# The ReadMe's wording of SCHEMA_DATE ("as of September 30, 2025").
+SCHEMA_DATE_TEXT = "September 30, 2025"
+PREVIOUS_RELEASE = "FY25"  # the release before FISCAL_YEAR, still served by USGS
 PUBLISHED = "2026-01-21"  # FGDC <pubdate> of both GeoPackages
 STAMP = "20260112"  # the date in the object names
 
@@ -276,8 +279,8 @@ C = {
     "featuretype": "Feature type code; see the code list of the layer.",
     "featuretypelabel": "Text of the featuretype code.",
     "geometry": "Geometry in the source CRS (see proj:code), with the source Z values in "
-                "metres (NAVD88). Z is 0 on NHD-sourced features, which carry no elevation; "
-                "on EDH features it is the 3DEP-derived elevation.",
+                "metres (NAVD88). On EDH features Z is the 3DEP-derived elevation; on "
+                "NHD-sourced features it is mostly 0, but some Alaska NHD features carry Z.",
     "bbox": "Bounding box of the geometry in the source CRS (GeoParquet 1.1 covering), for "
             "bbox-filtered reads.",
 }
