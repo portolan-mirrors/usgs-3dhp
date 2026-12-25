@@ -478,8 +478,8 @@ def collection_doc(slug: str, rep: dict, up: dict, synced: str, items: list[dict
     split = ("CONUS is split into one GeoParquet per HUC2 hydrologic region; Alaska is one file. "
              if "partitions" in c else "One GeoParquet per region. ")
     description = (
-        f"{hydro.LAYER_DESCRIPTIONS[slug]} From the USGS [3D Hydrography Program]"
-        f"({hydro.PROGRAM_PAGE}) {hydro.EDITION_TITLE} ([doi:{hydro.DOI}]({hydro.DOI_URL})), "
+        f"{hydro.LAYER_DESCRIPTIONS[slug]} From the USGS "
+        f"[{hydro.EDITION_TITLE}]({hydro.PROGRAM_PAGE}) ([doi:{hydro.DOI}]({hydro.DOI_URL})), "
         f"GeoPackage layer `{layer}`, converted to GeoParquet with every attribute kept. "
         f"{split}Each region stays in its source CRS (CONUS EPSG:6350, Alaska EPSG:3338), so "
         "read one region at a time or transform before you combine them. Read the "
@@ -609,8 +609,7 @@ def collection_readme(slug: str, coll: dict, rep: dict, items: list[dict], style
     counts = []
     for region in hydro.REGIONS:
         p = rep[region][slug]["profile"]
-        counts.append(f"{hydro.REGIONS[region]['title']}: {rep[region][slug]['rows']:,} features, "
-                      f"{p['workunitid_nhd']:,} of them imported from NHD (`workunitid = 'NHD'`)")
+        counts.append(f"{p['workunitid_nhd']:,} of the {hydro.REGIONS[region]['title']} features")
     types = ""
     if "featuretype" in rep["conus"][slug]["profile"]:
         table = (hydro.FLOWLINE_TYPES if slug == "flowlines" else hydro.WATERBODY_TYPES
@@ -638,14 +637,9 @@ def collection_readme(slug: str, coll: dict, rep: dict, items: list[dict], style
 
 {coll['description']}
 
-## What the data describes
+## Sources within the layer
 
-{hydro.LAYER_DESCRIPTIONS[slug]}
-
-The USGS describes 3DHP as "an integrated, National, 3D-enabled hydrologic dataset derived from the USGS 3D Elevation Program (3DEP) data. For areas where Elevation-derived Hydrography (EDH) has not yet been collected, 3DHP data is supplemented by hydrographic vector data from the (retired) USGS National Hydrography Dataset (NHD)" ([ReadMe]({hydro.README_URL})). This collection is the {hydro.FISCAL_YEAR} annual staged product ({hydro.EDITION}, [doi:{hydro.DOI}]({hydro.DOI_URL})), which "represents the 3DHP dataset and the schema as of {hydro.SCHEMA_DATE_TEXT}".
-
-- {counts[0]}.
-- {counts[1]}.{extra}
+3DHP joins Elevation-Derived Hydrography (EDH) with the retired NHD where no EDH exists ([the release](../README.md#the-release)). Imported from NHD (`workunitid = 'NHD'`): {counts[0]} and {counts[1]}.{extra}
 
 ## Files
 
@@ -653,7 +647,7 @@ The USGS describes 3DHP as "an integrated, National, 3D-enabled hydrologic datas
 |---|---|---|---|---|
 {rows}
 
-[items.parquet]({hydro.PUBLIC}/{slug}/items.parquet) indexes them (stac-geoparquet). These numbers are regenerated from tools/build_report.json at every build.
+[items.parquet]({hydro.PUBLIC}/{slug}/items.parquet) indexes them (stac-geoparquet). The table is regenerated from tools/build_report.json at every build.
 {types}
 ## Quick start
 
@@ -680,16 +674,12 @@ All styles read [{slug}.pmtiles]({hydro.PUBLIC}/{slug}/{slug}.pmtiles). {TILE_NO
 
 ## Known limitations
 
-- `id3dhp` "is not persistent": it identifies a feature within this release only.
-- The two regions use different CRSs (EPSG:6350 and EPSG:3338). Transform before you combine geometry.
 - `huc2` and `huc12` are computed by this mirror from one point per feature; a feature that crosses a HUC12 boundary gets one of them.
-- USGS: "Attributes are not systematically verified. Attribute errors may be present." and "Topological tests have not been completed, some disconnected features are possible." (FGDC metadata, data quality section).
+- The catalog-wide limits (non-persistent `id3dhp`, two CRSs, the USGS data quality statement) are in the [catalog README](../README.md#known-limitations).
 
 ## License and attribution
 
-U.S. public domain. The FGDC use constraint reads: "{hydro.USE_CONSTRAINT}." See [USGS copyrights and credits]({hydro.COPYRIGHT_PAGE}).
-
-Cite: {CITATION}.
+U.S. public domain ([USGS copyrights and credits]({hydro.COPYRIGHT_PAGE})); the FGDC use constraint, quoted in the [catalog README](../README.md#license), asks for acknowledgment of the USGS. Cite: {CITATION}.
 
 ## Provenance
 
@@ -722,6 +712,15 @@ Feature counts come from `table:row_count` and are regenerated at every build.
 - Source: the GeoPackage folder of the annual staged products, `s3://{hydro.BUCKET}/{hydro.GPKG_PREFIX}` ([HTTPS listing]({hydro.HTTPS}/?prefix={hydro.GPKG_PREFIX}&list-type=2)).
 - Not mirrored: the `hydro_3dhp_all_drainagearea` layer, which has no features in either GeoPackage; the earlier {hydro.PREVIOUS_RELEASE} release; NHDPlus HR, which USGS no longer updates ([NHDPlus HR]({hydro.NHDPLUS_HR_PAGE})).
 
+The USGS describes 3DHP as "an integrated, National, 3D-enabled hydrologic dataset derived from the USGS 3D Elevation Program (3DEP) data. For areas where Elevation-derived Hydrography (EDH) has not yet been collected, 3DHP data is supplemented by hydrographic vector data from the (retired) USGS National Hydrography Dataset (NHD)" ([ReadMe]({hydro.README_URL})).
+
+## Known limitations
+
+- `id3dhp` "is not persistent": it identifies a feature within this release only.
+- The two regions use different CRSs (CONUS EPSG:6350, Alaska EPSG:3338). Transform before you combine geometry.
+- Network attributes, catchments and network points exist only in a few EDH work units; see the [catalog agent guide](AGENTS.md#quirks-that-produce-silently-wrong-answers).
+- USGS: "Attributes are not systematically verified. Attribute errors may be present." and "Topological tests have not been completed, some disconnected features are possible." (FGDC metadata, data quality section).
+
 ## How this mirror stays current
 
 A weekly GitHub Actions job (`.github/workflows/sync.yml`, `tools/sync.py`) lists the USGS GeoPackage folder and compares it with the listing recorded at the last build. A new fiscal-year folder, or a changed ETag or size on any object of the mirrored release, opens an issue in the [repository]({hydro.REPO}/issues). The rebuild runs by hand, because the sources need more disk than a hosted runner has.
@@ -733,7 +732,7 @@ A weekly GitHub Actions job (`.github/workflows/sync.yml`, `tools/sync.py`) list
 
 ## License
 
-U.S. public domain ([USGS copyrights and credits]({hydro.COPYRIGHT_PAGE})). "Acknowledgment of the U.S. Geological Survey would be appreciated for products derived from these data." Cite: {CITATION}.
+U.S. public domain ([USGS copyrights and credits]({hydro.COPYRIGHT_PAGE})). The FGDC use constraint reads: "{hydro.USE_CONSTRAINT}." Cite: {CITATION}.
 
 Start with the [agent guide](AGENTS.md).
 """

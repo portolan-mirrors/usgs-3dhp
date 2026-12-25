@@ -12,7 +12,7 @@
  ],
  "id": "reachcode-locations",
  "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)",
- "description": "Points where a legacy National Hydrography Dataset (NHD) reach code starts or ends, and where a stream enters a non-USGS authoritative source. From the USGS [3D Hydrography Program](https://www.usgs.gov/3d-hydrography-program) 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) ([doi:10.5066/P137YZUK](https://doi.org/10.5066/P137YZUK)), GeoPackage layer `hydro_3dhp_all_rc_team`, converted to GeoParquet with every attribute kept. CONUS is split into one GeoParquet per HUC2 hydrologic region; Alaska is one file. Each region stays in its source CRS (CONUS EPSG:6350, Alaska EPSG:3338), so read one region at a time or transform before you combine them. Read the [agent guide](AGENTS.md) before you query.",
+ "description": "Points where a legacy National Hydrography Dataset (NHD) reach code starts or ends, and where a stream enters a non-USGS authoritative source. From the USGS [3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release)](https://www.usgs.gov/3d-hydrography-program) ([doi:10.5066/P137YZUK](https://doi.org/10.5066/P137YZUK)), GeoPackage layer `hydro_3dhp_all_rc_team`, converted to GeoParquet with every attribute kept. CONUS is split into one GeoParquet per HUC2 hydrologic region; Alaska is one file. Each region stays in its source CRS (CONUS EPSG:6350, Alaska EPSG:3338), so read one region at a time or transform before you combine them. Read the [agent guide](AGENTS.md) before you query.",
  "license": "other",
  "keywords": [
   "hydrography",
@@ -98,7 +98,7 @@
     "collection-mirror"
    ],
    "file:size": 20437,
-   "file:checksum": "1220f8028a4e68d4a96df48c8402e9498c0460ae0a3eab7a4f85f1ea542a1f5a35a3"
+   "file:checksum": "12200c75f4f955142e37df199e0bbf84bfce34cee33bf0149fdcbd3fd0e1d886f425"
   },
   "pmtiles": {
    "href": "./reachcode-locations.pmtiles",

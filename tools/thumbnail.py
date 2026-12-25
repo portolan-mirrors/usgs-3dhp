@@ -90,6 +90,27 @@ def frame(w: float, s: float, e: float, n: float, target=1.5, margin=0.05, max_c
     return inv_mx(x0), inv_my(y0), inv_mx(x1), inv_my(y1)
 
 
+# Collections that exist only in a few EDH work units: a CONUS frame shows two
+# specks, so frame the Pennsylvania work unit (the largest in CONUS) instead.
+FRAME_WORKUNIT = {"catchments": "300269", "network-locations": "300269"}
+
+
+def workunit_bbox(data_dir: Path, cid: str, workunit: str) -> tuple:
+    """Lon/lat bbox of one work unit in the CONUS file of a collection."""
+    import duckdb
+    f = data_dir / cid / "conus" / "conus.parquet"
+    con = duckdb.connect()
+    con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy = true")
+    x0, y0, x1, y1 = con.execute(
+        f"SELECT min(bbox.xmin), min(bbox.ymin), max(bbox.xmax), max(bbox.ymax) "
+        f"FROM read_parquet('{f}') WHERE workunitid = ?", [workunit]).fetchone()
+    pts = [con.execute("SELECT ST_X(p), ST_Y(p) FROM (SELECT ST_Transform(ST_Point(?, ?), "
+                       "'EPSG:6350', 'EPSG:4326') AS p)", [x, y]).fetchone()
+           for x, y in ((x0, y0), (x0, y1), (x1, y0), (x1, y1))]
+    return (min(p[0] for p in pts), min(p[1] for p in pts),
+            max(p[0] for p in pts), max(p[1] for p in pts))
+
+
 def clip(port: int, style: dict, bbox: tuple, size: int) -> bytes:
     q = ",".join(f"{v:.6f}" for v in bbox)
     req = urllib.request.Request(
@@ -124,7 +145,8 @@ def render(cid: str, data_dir: Path, port: int, size: int) -> Path | None:
                            "paint": {"raster-opacity": 0.55}}] + layers}
     probe = {**style, "sources": {"data": src}, "layers": [white] + layers}
     blank = {"version": 8, "sources": {}, "layers": [white]}
-    w, s, e, n = coll["extent"]["spatial"]["bbox"][1]  # CONUS
+    w, s, e, n = (workunit_bbox(data_dir, cid, FRAME_WORKUNIT[cid]) if cid in FRAME_WORKUNIT
+                  else coll["extent"]["spatial"]["bbox"][1])  # CONUS
     bbox = frame(w, s, e, n)
     image = clip(port, render_style, bbox, size)
     # Probe at the thumbnail size: a 256 px frame of CONUS is below the tiles' minzoom.

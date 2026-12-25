@@ -40,12 +40,18 @@ GROUP BY ALL;
 
 ## Quirks
 
-- **Area.** `areasqkm` is the USGS value; `shape_Area` is the source geodatabase's area in square metres of the source CRS. Both CRSs are equal-area, so `ST_Area(geometry) / 1e6` agrees with `areasqkm` within 1% (plus 0.001 km²) on every Alaska waterbody.
-  <!-- claim: ST_Area and areasqkm agree to 1% on every Alaska waterbody. SELECT id3dhp FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/alaska/alaska.parquet') WHERE abs(ST_Area(geometry) / 1e6 - areasqkm) > 0.01 * areasqkm + 0.001 -->
-- **Z.** The geometry is XYZ. Z is 0 on the NHD-sourced polygons (`workunitid = 'NHD'`) of HUC2 01, the file checked below; in Alaska some NHD polygons carry Z, so count before you rely on it (the query at the end of this list).
-  <!-- claim: no NHD-sourced waterbody in HUC2 01 has a non-zero Z. SELECT id3dhp FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/conus-huc2-01/conus-huc2-01.parquet') WHERE workunitid = 'NHD' AND ST_ZMax(geometry) <> 0 -->
+- **Area.** `areasqkm` is the USGS value; `shape_Area` is the source geodatabase's area in square metres of the source CRS. Both CRSs are equal-area, so `ST_Area(geometry) / 1e6` agrees with `areasqkm` to within 1% (plus 0.001 km²); the first query after this list counts the Alaska waterbodies outside that.
+- **Z.** The geometry is XYZ. Z is 0 on the NHD-sourced polygons (`workunitid = 'NHD'`) of HUC2 01; in Alaska some NHD polygons carry Z, so count before you rely on it (the second query after this list, and the third for HUC2 01).
 - **Rivers as polygons.** Type 1 polygons are the banks of wide rivers. The flow network runs through them as waterbody connector flowlines; use [flowlines](../flowlines/AGENTS.md) for lengths and topology.
 - **Tiles.** [waterbodies.pmtiles](https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/waterbodies.pmtiles) brings each polygon in at a zoom set by its area, so the smallest ponds appear only from zoom 10.
+
+Alaska waterbodies whose `ST_Area` and `areasqkm` differ by more than 1% plus 0.001 km² (this returns 0):
+
+```sql
+INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+SELECT count(*) FILTER (abs(ST_Area(geometry) / 1e6 - areasqkm) > 0.01 * areasqkm + 0.001) AS outside_1_pct, count(*) AS waterbodies
+FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/alaska/alaska.parquet');
+```
 
 Count the Alaska waterbodies that carry Z, by source (`ST_ZMax`, since `ST_Z` takes only points):
 
@@ -54,6 +60,16 @@ INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
 SELECT workunitid = 'NHD' AS from_nhd, count(*) AS waterbodies,
        count(*) FILTER (ST_ZMax(geometry) <> 0) AS with_z
 FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/alaska/alaska.parquet')
+GROUP BY ALL ORDER BY ALL;
+```
+
+The same count for HUC2 01, where every NHD polygon has Z 0:
+
+```sql
+INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+SELECT workunitid = 'NHD' AS from_nhd, count(*) AS waterbodies,
+       count(*) FILTER (ST_ZMax(geometry) <> 0) AS with_z
+FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/conus-huc2-01/conus-huc2-01.parquet')
 GROUP BY ALL ORDER BY ALL;
 ```
 

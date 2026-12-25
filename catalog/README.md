@@ -23,6 +23,15 @@ Feature counts come from `table:row_count` and are regenerated at every build.
 - Source: the GeoPackage folder of the annual staged products, `s3://prd-tnm/StagedProducts/Hydrography/3DHP/Annual/GPKG/` ([HTTPS listing](https://prd-tnm.s3.amazonaws.com/?prefix=StagedProducts/Hydrography/3DHP/Annual/GPKG/&list-type=2)).
 - Not mirrored: the `hydro_3dhp_all_drainagearea` layer, which has no features in either GeoPackage; the earlier FY25 release; NHDPlus HR, which USGS no longer updates ([NHDPlus HR](https://www.usgs.gov/national-hydrography/nhdplus-high-resolution)).
 
+The USGS describes 3DHP as "an integrated, National, 3D-enabled hydrologic dataset derived from the USGS 3D Elevation Program (3DEP) data. For areas where Elevation-derived Hydrography (EDH) has not yet been collected, 3DHP data is supplemented by hydrographic vector data from the (retired) USGS National Hydrography Dataset (NHD)" ([ReadMe](https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/Read_Me_3DHP_Staged_Product_GDB_FY26_Q1_20260112.pdf)).
+
+## Known limitations
+
+- `id3dhp` "is not persistent": it identifies a feature within this release only.
+- The two regions use different CRSs (CONUS EPSG:6350, Alaska EPSG:3338). Transform before you combine geometry.
+- Network attributes, catchments and network points exist only in a few EDH work units; see the [catalog agent guide](AGENTS.md#quirks-that-produce-silently-wrong-answers).
+- USGS: "Attributes are not systematically verified. Attribute errors may be present." and "Topological tests have not been completed, some disconnected features are possible." (FGDC metadata, data quality section).
+
 ## How this mirror stays current
 
 A weekly GitHub Actions job (`.github/workflows/sync.yml`, `tools/sync.py`) lists the USGS GeoPackage folder and compares it with the listing recorded at the last build. A new fiscal-year folder, or a changed ETag or size on any object of the mirrored release, opens an issue in the [repository](https://github.com/portolan-mirrors/usgs-3dhp/issues). The rebuild runs by hand, because the sources need more disk than a hosted runner has.
@@ -34,6 +43,6 @@ A weekly GitHub Actions job (`.github/workflows/sync.yml`, `tools/sync.py`) list
 
 ## License
 
-U.S. public domain ([USGS copyrights and credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)). "Acknowledgment of the U.S. Geological Survey would be appreciated for products derived from these data." Cite: U.S. Geological Survey, 2026, 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release): U.S. Geological Survey, https://doi.org/10.5066/P137YZUK.
+U.S. public domain ([USGS copyrights and credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)). The FGDC use constraint reads: "All data are open and non-proprietary. Users should be aware that temporal changes may have occurred since this data set was collected and that some parts of this data may no longer represent actual surface conditions. Users should not use this data for critical applications without a full awareness of its limitations. Acknowledgment of the U.S. Geological Survey would be appreciated for products derived from these data." Cite: U.S. Geological Survey, 2026, 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release): U.S. Geological Survey, https://doi.org/10.5066/P137YZUK.
 
 Start with the [agent guide](AGENTS.md).

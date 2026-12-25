@@ -2,16 +2,11 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/collection.json) · [Source repository](https://github.com/portolan-mirrors/usgs-3dhp) · [Report a problem](https://github.com/portolan-mirrors/usgs-3dhp/issues) · [Hosting repository](https://source.coop/portolan-mirrors/usgs-3dhp)
 
-Rivers, canals, lakes, and oceans or Great Lakes as polygons. From the USGS [3D Hydrography Program](https://www.usgs.gov/3d-hydrography-program) 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) ([doi:10.5066/P137YZUK](https://doi.org/10.5066/P137YZUK)), GeoPackage layer `hydro_3dhp_all_waterbody`, converted to GeoParquet with every attribute kept. CONUS is split into one GeoParquet per HUC2 hydrologic region; Alaska is one file. Each region stays in its source CRS (CONUS EPSG:6350, Alaska EPSG:3338), so read one region at a time or transform before you combine them. Read the [agent guide](AGENTS.md) before you query.
+Rivers, canals, lakes, and oceans or Great Lakes as polygons. From the USGS [3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release)](https://www.usgs.gov/3d-hydrography-program) ([doi:10.5066/P137YZUK](https://doi.org/10.5066/P137YZUK)), GeoPackage layer `hydro_3dhp_all_waterbody`, converted to GeoParquet with every attribute kept. CONUS is split into one GeoParquet per HUC2 hydrologic region; Alaska is one file. Each region stays in its source CRS (CONUS EPSG:6350, Alaska EPSG:3338), so read one region at a time or transform before you combine them. Read the [agent guide](AGENTS.md) before you query.
 
-## What the data describes
+## Sources within the layer
 
-Rivers, canals, lakes, and oceans or Great Lakes as polygons.
-
-The USGS describes 3DHP as "an integrated, National, 3D-enabled hydrologic dataset derived from the USGS 3D Elevation Program (3DEP) data. For areas where Elevation-derived Hydrography (EDH) has not yet been collected, 3DHP data is supplemented by hydrographic vector data from the (retired) USGS National Hydrography Dataset (NHD)" ([ReadMe](https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/Read_Me_3DHP_Staged_Product_GDB_FY26_Q1_20260112.pdf)). This collection is the FY26 annual staged product (2025 Annual, [doi:10.5066/P137YZUK](https://doi.org/10.5066/P137YZUK)), which "represents the 3DHP dataset and the schema as of September 30, 2025".
-
-- Conterminous United States: 5,747,966 features, 5,746,051 of them imported from NHD (`workunitid = 'NHD'`).
-- Alaska: 947,996 features, 945,587 of them imported from NHD (`workunitid = 'NHD'`).
+3DHP joins Elevation-Derived Hydrography (EDH) with the retired NHD where no EDH exists ([the release](../README.md#the-release)). Imported from NHD (`workunitid = 'NHD'`): 5,746,051 of the Conterminous United States features and 945,587 of the Alaska features.
 
 ## Files
 
@@ -37,7 +32,7 @@ The USGS describes 3DHP as "an integrated, National, 3D-enabled hydrologic datas
 | [`conus-huc2-17`](https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/conus-huc2-17/conus-huc2-17.parquet) | Waterbodies, HUC2 17 Pacific Northwest Region (Conterminous United States) | 170,257 | EPSG:6350 | 253.2 MB |
 | [`conus-huc2-18`](https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/conus-huc2-18/conus-huc2-18.parquet) | Waterbodies, HUC2 18 California Region (Conterminous United States) | 115,028 | EPSG:6350 | 60.3 MB |
 
-[items.parquet](https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/items.parquet) indexes them (stac-geoparquet). These numbers are regenerated from tools/build_report.json at every build.
+[items.parquet](https://data.source.coop/portolan-mirrors/usgs-3dhp/waterbodies/items.parquet) indexes them (stac-geoparquet). The table is regenerated from tools/build_report.json at every build.
 
 ## Feature types
 
@@ -76,16 +71,12 @@ All styles read [waterbodies.pmtiles](https://data.source.coop/portolan-mirrors/
 
 ## Known limitations
 
-- `id3dhp` "is not persistent": it identifies a feature within this release only.
-- The two regions use different CRSs (EPSG:6350 and EPSG:3338). Transform before you combine geometry.
 - `huc2` and `huc12` are computed by this mirror from one point per feature; a feature that crosses a HUC12 boundary gets one of them.
-- USGS: "Attributes are not systematically verified. Attribute errors may be present." and "Topological tests have not been completed, some disconnected features are possible." (FGDC metadata, data quality section).
+- The catalog-wide limits (non-persistent `id3dhp`, two CRSs, the USGS data quality statement) are in the [catalog README](../README.md#known-limitations).
 
 ## License and attribution
 
-U.S. public domain. The FGDC use constraint reads: "All data are open and non-proprietary. Users should be aware that temporal changes may have occurred since this data set was collected and that some parts of this data may no longer represent actual surface conditions. Users should not use this data for critical applications without a full awareness of its limitations. Acknowledgment of the U.S. Geological Survey would be appreciated for products derived from these data." See [USGS copyrights and credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits).
-
-Cite: U.S. Geological Survey, 2026, 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release): U.S. Geological Survey, https://doi.org/10.5066/P137YZUK.
+U.S. public domain ([USGS copyrights and credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)); the FGDC use constraint, quoted in the [catalog README](../README.md#license), asks for acknowledgment of the USGS. Cite: U.S. Geological Survey, 2026, 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release): U.S. Geological Survey, https://doi.org/10.5066/P137YZUK.
 
 ## Provenance
 

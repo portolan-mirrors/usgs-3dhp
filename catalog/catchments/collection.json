@@ -12,7 +12,7 @@
  ],
  "id": "catchments",
  "title": "3DHP catchments, conterminous US and Alaska (FY26)",
- "description": "The land area that drains to each flowline, with its total estimated upstream drainage area. Catchments exist only where Elevation-Derived Hydrography (EDH) has been loaded: '3DHP data ingested from EDH sources includes catchments and flowline network derivative attributes.' From the USGS [3D Hydrography Program](https://www.usgs.gov/3d-hydrography-program) 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) ([doi:10.5066/P137YZUK](https://doi.org/10.5066/P137YZUK)), GeoPackage layer `hydro_3dhp_all_catchment`, converted to GeoParquet with every attribute kept. One GeoParquet per region. Each region stays in its source CRS (CONUS EPSG:6350, Alaska EPSG:3338), so read one region at a time or transform before you combine them. Read the [agent guide](AGENTS.md) before you query.",
+ "description": "The land area that drains to each flowline, with its total estimated upstream drainage area. Catchments exist only where Elevation-Derived Hydrography (EDH) has been loaded: '3DHP data ingested from EDH sources includes catchments and flowline network derivative attributes.' From the USGS [3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release)](https://www.usgs.gov/3d-hydrography-program) ([doi:10.5066/P137YZUK](https://doi.org/10.5066/P137YZUK)), GeoPackage layer `hydro_3dhp_all_catchment`, converted to GeoParquet with every attribute kept. One GeoParquet per region. Each region stays in its source CRS (CONUS EPSG:6350, Alaska EPSG:3338), so read one region at a time or transform before you combine them. Read the [agent guide](AGENTS.md) before you query.",
  "license": "other",
  "keywords": [
   "hydrography",
@@ -146,8 +146,8 @@
    "roles": [
     "thumbnail"
    ],
-   "file:size": 168950,
-   "file:checksum": "1220a86f0e4e42a2a37b07fc38d083047a9160071715969bd06e193843b1670461ca"
+   "file:size": 351622,
+   "file:checksum": "1220d42293b99cb8e9262a17bb4d19beff360c640253a4ccbf2ac6da33a22527835b"
   },
   "source-conus": {
    "href": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/3DHP/Annual/GPKG/3dhp_all_GPKG_FY26_CONUS_20260112/3dhp_all_CONUS_20260112_GPKG.zip",

@@ -12,7 +12,7 @@
  ],
  "id": "landscape-locations",
  "title": "3DHP landscape hydrolocations, conterminous US and Alaska (FY26)",
- "description": "Points where water leaves a waterbody, emerges from the ground (springs) or enters it (sinks). From the USGS [3D Hydrography Program](https://www.usgs.gov/3d-hydrography-program) 3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release) ([doi:10.5066/P137YZUK](https://doi.org/10.5066/P137YZUK)), GeoPackage layer `hydro_3dhp_all_landscape`, converted to GeoParquet with every attribute kept. One GeoParquet per region. Each region stays in its source CRS (CONUS EPSG:6350, Alaska EPSG:3338), so read one region at a time or transform before you combine them. Read the [agent guide](AGENTS.md) before you query.",
+ "description": "Points where water leaves a waterbody, emerges from the ground (springs) or enters it (sinks). From the USGS [3D Hydrography Program (3DHP) 2025 Staged Product (FY26 Release)](https://www.usgs.gov/3d-hydrography-program) ([doi:10.5066/P137YZUK](https://doi.org/10.5066/P137YZUK)), GeoPackage layer `hydro_3dhp_all_landscape`, converted to GeoParquet with every attribute kept. One GeoParquet per region. Each region stays in its source CRS (CONUS EPSG:6350, Alaska EPSG:3338), so read one region at a time or transform before you combine them. Read the [agent guide](AGENTS.md) before you query.",
  "license": "other",
  "keywords": [
   "hydrography",
