@@ -142,7 +142,7 @@
    "href": "./thumbnail.png",
    "type": "image/png",
    "title": "Total upstream drainage area (km²), over a light basemap",
-   "description": "Render of the default style over a light basemap, framed on the conterminous United States.",
+   "description": "Render of the default style over a light basemap, framed on EDH work unit 300269 in Pennsylvania.",
    "roles": [
     "thumbnail"
    ],

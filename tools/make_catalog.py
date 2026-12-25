@@ -333,8 +333,10 @@ def thumbnail_asset(cdir: Path, title: str) -> dict | None:
         return None
     data = thumb.read_bytes()
     return {"href": "./thumbnail.png", "type": "image/png", "title": title,
-            "description": "Render of the default style over a light basemap, framed on the "
-                           "conterminous United States.",
+            "description": "Render of the default style over a light basemap, framed on "
+                           + (f"EDH work unit {hydro.THUMBNAIL_WORKUNIT[cdir.name]} in Pennsylvania."
+                              if cdir.name in hydro.THUMBNAIL_WORKUNIT
+                              else "the conterminous United States."),
             "roles": ["thumbnail"], "file:size": len(data), "file:checksum": multihash(data)}
 
 

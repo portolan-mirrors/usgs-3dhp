@@ -308,3 +308,8 @@ HUC2_NAMES = {
     "15": "Lower Colorado Region", "16": "Great Basin Region", "17": "Pacific Northwest Region",
     "18": "California Region", "19": "Alaska Region",
 }
+
+
+# Collections that exist only in a few EDH work units: their thumbnail frames
+# this work unit (Pennsylvania, the largest in CONUS) instead of all of CONUS.
+THUMBNAIL_WORKUNIT = {"catchments": "300269", "network-locations": "300269"}

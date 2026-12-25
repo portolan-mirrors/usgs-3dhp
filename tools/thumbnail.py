@@ -4,7 +4,8 @@
 Adapted from the portolan-thumbnails skill (render_one.sh, buildstyle.py and
 frame.py), by way of portolan-mirrors/fews-net-ipc. It frames the
 CONUS bbox of the collection (extent bbox 1; Alaska is drawn in the tiles but
-left out of the frame, which would otherwise span the antimeridian) to 3:2 in Web Mercator, draws the default style over the
+left out of the frame, which would otherwise span the antimeridian), or for the
+collections in hydro.THUMBNAIL_WORKUNIT one EDH work unit, to 3:2 in Web Mercator, draws the default style over the
 local PMTiles on the Esri World Light Gray canvas, and runs the skill's
 Gate 1: a probe with no basemap must differ from a blank render and be at
 least 15% larger. Only a render that passes replaces the thumbnail;
@@ -90,9 +91,7 @@ def frame(w: float, s: float, e: float, n: float, target=1.5, margin=0.05, max_c
     return inv_mx(x0), inv_my(y0), inv_mx(x1), inv_my(y1)
 
 
-# Collections that exist only in a few EDH work units: a CONUS frame shows two
-# specks, so frame the Pennsylvania work unit (the largest in CONUS) instead.
-FRAME_WORKUNIT = {"catchments": "300269", "network-locations": "300269"}
+FRAME_WORKUNIT = hydro.THUMBNAIL_WORKUNIT
 
 
 def workunit_bbox(data_dir: Path, cid: str, workunit: str) -> tuple:

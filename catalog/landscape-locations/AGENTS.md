@@ -43,13 +43,13 @@ ORDER BY km;
 - **Z is 0** on the NHD-sourced points (`workunitid = 'NHD'`) and is the elevation on the EDH points.
 - Two files: item `conus` (EPSG:6350) and item `alaska` (EPSG:3338).
 
-Z by source in Alaska (every NHD point has Z 0, every EDH point has an elevation):
+Alaska points whose Z contradicts their source, NHD points with a Z or EDH points without one (this returns 0):
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
-SELECT workunitid = 'NHD' AS from_nhd, count(*) AS points, count(*) FILTER (ST_Z(geometry) <> 0) AS with_z
-FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/landscape-locations/alaska/alaska.parquet')
-GROUP BY ALL ORDER BY ALL;
+SELECT count(*) FILTER ((workunitid = 'NHD') = (ST_Z(geometry) <> 0)) AS contradicting,
+       count(*) FILTER (workunitid = 'NHD') AS nhd_points, count(*) FILTER (workunitid <> 'NHD') AS edh_points
+FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/landscape-locations/alaska/alaska.parquet');
 ```
 
 ## Related collections

@@ -65,7 +65,7 @@ GROUP BY ALL ORDER BY workunitid;
 
 ## Upstream trace from a gage
 
-[USGS 01559000, Juniata River at Huntingdon, PA](https://waterdata.usgs.gov/monitoring-location/USGS-01559000/) sits in EDH work unit `300269`, in HUC2 02. Its position (-78.018867, 40.484738) is from the [USGS Water Data API](https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-01559000). The query takes the network of work unit `300269` with its one NHD connector in this file (the only NHD flowline of HUC2 02 with a `hydrosequence`, checked above), snaps the gage to the nearest flowline within 300 m, then follows `dnhydrosequence` upstream with a recursive CTE:
+[USGS 01559000, Juniata River at Huntingdon, PA](https://waterdata.usgs.gov/monitoring-location/USGS-01559000/) sits in EDH work unit `300269`, in HUC2 02. Its position (-78.018867, 40.484738) is from the [USGS Water Data API](https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-01559000). The query takes the network of work unit `300269` with its one NHD connector in this file (the only NHD flowline of HUC2 02 with a `hydrosequence`, checked above), snaps the gage to the nearest flowline within 300 m, then follows `dnhydrosequence` upstream with a recursive CTE. Its first column, `trace_mismatch`, returns 0 when the traced length equals `arbolatesum`:
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
@@ -86,7 +86,8 @@ WITH RECURSIVE up(hs) AS (
   SELECT wu.hydrosequence FROM wu JOIN up ON wu.dnhydrosequence = up.hs
 )
 SELECT wu.* FROM wu JOIN up ON wu.hydrosequence = up.hs;
-SELECT s.id3dhp AS gage_flowline, s.gnisidlabel, count(*) AS upstream_flowlines,
+SELECT CASE WHEN abs(sum(u.lengthkm) - any_value(s.arbolatesum)) <= 0.1 THEN 0 ELSE 1 END AS trace_mismatch,
+       s.id3dhp AS gage_flowline, s.gnisidlabel, count(*) AS upstream_flowlines,
        round(sum(u.lengthkm), 1) AS traced_km, round(any_value(s.arbolatesum), 1) AS arbolatesum_km,
        count(*) FILTER (u.startflag = 1) AS headwaters,
        (SELECT count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/catchments/conus/conus.parquet')
@@ -107,15 +108,16 @@ A downstream trace follows `dnhydrosequence` the other way (`JOIN down ON wu.hyd
 
 - **Geometry.** The source is XYZM. The geometry keeps X, Y and Z; `m_start` and `m_end` keep the M of the first and last vertex. On NHD flowlines M is the legacy NHD reach measure and Z is mostly 0, though some Alaska NHD flowlines carry Z; on EDH flowlines Z is the 3DEP-derived elevation and M is 0. The ReadMe defines `flowdirection` 1 as "Flow direction is in digitized direction, and z-values on vertices flow downslope".
 - **Waterbody connectors** (`featuretype` 5) are abstract paths through a waterbody, not mapped channels. Drop them, and the other connector types 4, 6 and 7, when you measure channel length.
-- **`lengthkm` is the USGS length.** `ST_Length(geometry) / 1000` (2D length in the file's CRS) agrees with it within 10 m on nearly every flowline (the query after this list counts the exceptions in Alaska).
+- **`lengthkm` is the USGS length.** `ST_Length(geometry) / 1000` (2D length in the file's CRS) agrees with it within 10 m on all but 13 of the 3,278,591 Alaska flowlines; the largest gap is 2.6 km (the query after this list). CONUS is not measured here.
 - **Names.** `gnisidlabel` is null where the flowline has no GNIS name.
 - **Tiles.** [flowlines.pmtiles](https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/flowlines.pmtiles) carries `mainstem_km`, the summed `lengthkm` of the flowline's mainstem, computed for the tiles only. It is not in the GeoParquet.
 
-Alaska flowlines whose `ST_Length` differs from `lengthkm` by more than 10 m, and the largest gap:
+Alaska flowlines whose `ST_Length` differs from `lengthkm` by more than 10 m beyond the 13 above, then the count, the largest gap and the total (the first column returns 0):
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
-SELECT count(*) FILTER (abs(ST_Length(geometry) / 1000 - lengthkm) > 0.01) AS over_10_m,
+SELECT greatest(count(*) FILTER (abs(ST_Length(geometry) / 1000 - lengthkm) > 0.01) - 13, 0) AS beyond_13,
+       count(*) FILTER (abs(ST_Length(geometry) / 1000 - lengthkm) > 0.01) AS over_10_m,
        round(max(abs(ST_Length(geometry) / 1000 - lengthkm)), 2) AS max_gap_km, count(*) AS flowlines
 FROM read_parquet('https://data.source.coop/portolan-mirrors/usgs-3dhp/flowlines/alaska/alaska.parquet');
 ```
